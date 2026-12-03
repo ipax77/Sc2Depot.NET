@@ -2,6 +2,9 @@
 
 ## Start here
 
+- Repository: `Sc2Depot.NET` at `https://github.com/ipax77/Sc2Depot.NET`.
+  Library package/namespace: `Sc2Depot`. CLI package: `Sc2Depot.Cli`;
+  command: `sc2depot`. The solution is `Sc2Depot.NET.slnx`.
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) for the project layout and validation commands.
 - Use [docs/roadmap.md](docs/roadmap.md) for implementation progress; keep slice IDs
   stable and mark work complete only when its completion criteria pass.

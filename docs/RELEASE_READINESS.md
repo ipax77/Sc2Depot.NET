@@ -2,7 +2,7 @@
 
 ## Agreed identity and policy
 
-On 3 December 2026 the maintainer approved package ID `Sc2GameSummary`, initial
+On 3 December 2026 the maintainer approved package ID `Sc2Depot`, initial
 version `0.1.0-preview.1`, author/maintainer `ipax77`, local/CI package validation,
 and manual publication only after a separate release decision. The project is
 MIT-licensed and targets .NET 10. This does not claim endorsement or ownership
@@ -15,9 +15,11 @@ candidate; decide the stable compatibility contract before a 1.0 release.
 No package has been published by this validation work. A configured `Authors`
 field is metadata, not proof of control of a NuGet.org account/package ID.
 
-At the 3 December 2026 local review, no Git remote was configured and package
-repository/Source Link metadata was not set. Before publishing a package, confirm the canonical source
-repository and registry owner, supply accurate repository metadata, review the
+The project is named `Sc2Depot.NET`, with library package/namespace `Sc2Depot`,
+tool package `Sc2Depot.Cli`, and CLI command `sc2depot`. The canonical source
+repository is [ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET).
+Shared build settings supply the repository URL, Git repository type, and package
+project URL. Before publishing a package, confirm the registry owner, review the
 candidate and hosted CI results, choose the publication channel, then obtain the
 separate publication decision. CI does not publish packages automatically.
 
@@ -33,7 +35,7 @@ Reviewed the public surface and documented contracts for the initial preview:
 | Statistic definitions/instances/series/samples and keys | Complete namespace/ID matching, duplicate definitions/instances, all sample positions and unknowns retained |
 | `SummaryLocalization`, locale/file/result models, `S2mlStringTable` | Caller-controlled resolution, no hidden I/O/cache, explicit provenance/fallback, bounded XML, single entity decoding and caller-owned streams documented |
 | Groups, graph selections, build orders | Optional view construction; no recursive group expansion; raw/source and ordered lists distinct; interpretation and evidence limits documented |
-| Assembly surface and dependencies | Public types are confined to `Sc2GameSummary`; schema/decoder/container implementation stays internal; no third-party runtime NuGet dependencies |
+| Assembly surface and dependencies | Public types are confined to `Sc2Depot`; schema/decoder/container implementation stays internal; no third-party runtime NuGet dependencies |
 
 No signature or runtime behavior changes were needed for this review. The
 expanded real observer fixture checks zero-payload Null choices and original
@@ -65,7 +67,7 @@ measurement. See `BENCHMARKS.md` for exact runs and limitations.
 
 ## Package and legal-content checks
 
-The generated `.nuspec` must identify `Sc2GameSummary` / `0.1.0-preview.1` /
+The generated `.nuspec` must identify `Sc2Depot` / `0.1.0-preview.1` /
 `ipax77`, declare SPDX `MIT`, point to the packaged README, and declare no runtime
 package dependencies. The archive allowlist includes the net10.0 DLL and XML
 documentation, README, project license, runtime notices, unchanged schema license,
@@ -83,10 +85,10 @@ fixture provenance. The package does not relicense third-party game data.
 From the repository root, with the selected SDK and restored development packages:
 
 ```powershell
-dotnet restore Sc2GameSummary.slnx
-dotnet build Sc2GameSummary.slnx -c Release --no-restore
-dotnet format Sc2GameSummary.slnx --verify-no-changes --no-restore
-dotnet test Sc2GameSummary.slnx -c Release --no-build
+dotnet restore Sc2Depot.NET.slnx
+dotnet build Sc2Depot.NET.slnx -c Release --no-restore
+dotnet format Sc2Depot.NET.slnx --verify-no-changes --no-restore
+dotnet test Sc2Depot.NET.slnx -c Release --no-build
 pwsh -NoProfile -File tools/package-smoke/verify.ps1
 python -B tools/reference/run.py
 python -B tools/reference/verify_views.py

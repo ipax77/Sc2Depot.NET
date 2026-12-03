@@ -1,4 +1,4 @@
-# Sc2GameSummary roadmap
+# Sc2Depot.NET roadmap
 
 A trackable sequence of implementation slices for a clean, standalone .NET 10
 library. This is a delivery checklist, not a full specification. Keep format
@@ -61,8 +61,8 @@ slice rather than expanding this document into a specification.
   - Done when: fixture integrity and baseline loading are checked offline without
     regenerating expected files or requiring Python for the .NET tests; the
     existing Python baseline verification remains a separate reference check.
-  - Evidence: [MSTest harness](../tests/Sc2GameSummary.Tests/FixtureVerificationTests.cs),
-    [fixture loader](../tests/Sc2GameSummary.Tests/Fixtures/FixtureFiles.cs), and
+  - Evidence: [MSTest harness](../tests/Sc2Depot.Tests/FixtureVerificationTests.cs),
+    [fixture loader](../tests/Sc2Depot.Tests/Fixtures/FixtureFiles.cs), and
     [usage and boundaries](../samples/README.md#net-fixture-verification).
     Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
     passed with zero warnings/errors; formatting verification passed; all 12 tests
@@ -79,9 +79,9 @@ slice rather than expanding this document into a specification.
   - Done when: all five fixtures load; malformed headers, truncation, corrupt
     compression, size mismatches, and resource limits have MSTest coverage.
     Add the first meaningful container benchmarks.
-  - Evidence: [reader](../src/Sc2GameSummary/Containers/ZpmcContainerReader.cs),
+  - Evidence: [reader](../src/Sc2Depot/Containers/ZpmcContainerReader.cs),
     [contract](FORMAT.md#container-reader-contract-s03),
-    [tests](../tests/Sc2GameSummary.Tests/ZpmcContainerReaderTests.cs), and
+    [tests](../tests/Sc2Depot.Tests/ZpmcContainerReaderTests.cs), and
     [initial benchmark measurements](BENCHMARKS.md).
     Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
     passed with zero warnings/errors; formatting verification passed; all 51
@@ -97,10 +97,10 @@ slice rather than expanding this document into a specification.
     unknown fields, keeping schema strictness separate from resource limits.
   - Done when: synthetic tests cover integer encoding, byte order, absent fields,
     zero-payload Null choices, unknown fields, invalid tags, and decoder limits.
-  - Evidence: [decoder and schema loader](../src/Sc2GameSummary/Bsn),
+  - Evidence: [decoder and schema loader](../src/Sc2Depot/Bsn),
     [contract and default-value limitations](BSN_DECODER.md),
-    [synthetic tests](../tests/Sc2GameSummary.Tests/BsnDecoderTests.cs), and
-    [schema tests](../tests/Sc2GameSummary.Tests/BsnSchemaTests.cs).
+    [synthetic tests](../tests/Sc2Depot.Tests/BsnDecoderTests.cs), and
+    [schema tests](../tests/Sc2Depot.Tests/BsnSchemaTests.cs).
     Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
     passed with zero warnings/errors; formatting verification passed; all 121
     MSTest cases passed. Python 3.13.2 separately passed its four self-tests and
@@ -115,8 +115,8 @@ slice rather than expanding this document into a specification.
   - Done when: all five fixtures match structural reference data, root boundaries,
     and exact input consumption (currently 15 roots per fixture). Record full
     decoding time and allocation baselines.
-  - Evidence: [sequence reader](../src/Sc2GameSummary/Bsn/S2gsStructuralReader.cs),
-    [structural tests](../tests/Sc2GameSummary.Tests/S2gsStructuralReaderTests.cs),
+  - Evidence: [sequence reader](../src/Sc2Depot/Bsn/S2gsStructuralReader.cs),
+    [structural tests](../tests/Sc2Depot.Tests/S2gsStructuralReaderTests.cs),
     [contract](BSN_DECODER.md#complete-s2gs-sequence-s05), and
     [decoding measurements](BENCHMARKS.md#s05-initial-structural-measurement--3-december-2026).
     Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
@@ -138,12 +138,12 @@ slice rather than expanding this document into a specification.
   - Done when: tests preserve original player slots, raw clocks, and unknown
     values, including empty/computer/observer cases; parsing failures and stream
     ownership are documented.
-  - Evidence: [public parser](../src/Sc2GameSummary/GameSummaryParser.cs),
-    [typed models](../src/Sc2GameSummary/GameSummary.cs),
-    [lossless raw views](../src/Sc2GameSummary/SummaryValue.cs),
+  - Evidence: [public parser](../src/Sc2Depot/GameSummaryParser.cs),
+    [typed models](../src/Sc2Depot/GameSummary.cs),
+    [lossless raw views](../src/Sc2Depot/SummaryValue.cs),
     [API and ownership contract](TYPED_SUMMARIES.md),
-    [model tests](../tests/Sc2GameSummary.Tests/GameSummaryTests.cs), and
-    [input/stream tests](../tests/Sc2GameSummary.Tests/GameSummaryParserTests.cs).
+    [model tests](../tests/Sc2Depot.Tests/GameSummaryTests.cs), and
+    [input/stream tests](../tests/Sc2Depot.Tests/GameSummaryParserTests.cs).
     Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
     passed with zero warnings/errors; formatting verification passed; all 177
     MSTest cases passed. All five fixtures' typed fields match preserved structural
@@ -161,8 +161,8 @@ slice rather than expanding this document into a specification.
   - Outcome: associate statistic definitions and samples by `(namespace, id)`.
   - Done when: tests show that custom statistics, unknown definitions, raw values,
     original player-slot associations, and every time-series sample are retained.
-  - Evidence: [statistics models/index](../src/Sc2GameSummary/SummaryStatistics.cs),
-    [contract](STATISTICS.md), [tests](../tests/Sc2GameSummary.Tests/SummaryStatisticsTests.cs),
+  - Evidence: [statistics models/index](../src/Sc2Depot/SummaryStatistics.cs),
+    [contract](STATISTICS.md), [tests](../tests/Sc2Depot.Tests/SummaryStatisticsTests.cs),
     and [benchmark comparison](BENCHMARKS.md).
     Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
     passed with zero warnings/errors; formatting verification passed; all 186
@@ -185,9 +185,9 @@ slice rather than expanding this document into a specification.
     interpretations, including real build-order events checked through an
     independent implementation rather than synthetic reference agreement alone.
   - Evidence: implementation and validation complete in
-    [localization](../src/Sc2GameSummary/SummaryLocalization.cs),
-    [bounded S2ML loading](../src/Sc2GameSummary/S2mlStringTable.cs),
-    [richer views](../src/Sc2GameSummary/SummaryStatisticViews.cs), and the
+    [localization](../src/Sc2Depot/SummaryLocalization.cs),
+    [bounded S2ML loading](../src/Sc2Depot/S2mlStringTable.cs),
+    [richer views](../src/Sc2Depot/SummaryStatisticViews.cs), and the
     [API/evidence contract](LOCALIZATION_AND_VIEWS.md).
     Four [real S2ML fixtures](../samples/localization/README.md) are hash-verified
     against original handles; every string agrees with an independent XML parser
@@ -225,11 +225,11 @@ slice rather than expanding this document into a specification.
     test passes.
   - Evidence: [release/API/performance review and agreed policy](RELEASE_READINESS.md),
     [support matrix](SUPPORTED_CASES.md),
-    [package metadata](../src/Sc2GameSummary/Sc2GameSummary.csproj),
+    [package metadata](../src/Sc2Depot/Sc2Depot.csproj),
     [runtime notices](PACKAGE_NOTICES.md),
     [packed-consumer verification](../tools/package-smoke/verify.ps1), and
     [expanded historical melee/observer fixture](../samples/release-readiness/README.md).
-    Maintainer-approved identity: `Sc2GameSummary`, `ipax77`, `0.1.0-preview.1`;
+    Maintainer-approved identity: `Sc2Depot`, `ipax77`, `0.1.0-preview.1`;
     publication requires a separate manual decision. Local Windows validation on
     3 December 2026 with SDK 10.0.403: Release build passed with zero warnings/errors;
     formatting verification and all 226 MSTest cases passed. Python 3.13.2 passed
@@ -244,10 +244,31 @@ slice rather than expanding this document into a specification.
     Existing performance measurements were reviewed; no new throughput promise
     or regression threshold is made. CI includes package verification on
     Windows/Linux and the new Python check; hosted results are still unobserved.
-    No package has been published; registry ownership and canonical repository
-    metadata remain publication prerequisites under the agreed policy.
+    At that review, registry ownership and canonical repository metadata remained
+    publication prerequisites. The repository metadata is now set as described below;
+    no package has been published.
+
+## Project rename — 3 December 2026
+
+Renamed the solution to `Sc2Depot.NET.slnx`, the library/package namespace to
+`Sc2Depot`, and the CLI package/command to `Sc2Depot.Cli` / `sc2depot`. Project
+references, embedded resource names, CI, package consumers, and documentation
+use the new names. Both packages carry the canonical GitHub repository metadata.
+
+Local validation: Release build passed with zero warnings/errors; formatting
+verification and all 238 MSTest cases passed. The isolated library-consumer and
+installed-CLI checks passed, including repository URLs, renamed assemblies,
+embedded resources, and all seven real summaries. The BenchmarkDotNet runner
+completed a Dry smoke job. Parser logic, fixtures, and pinned reference sources
+are unchanged; the rename adds no new format support or performance claim.
 
 ## Boundaries and later work
+
+The library/package namespace is now `Sc2Depot`, with canonical repository
+[ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET). Potential extensions
+include `.s2mh` map headers, `.s2mi` map information, and `.s2qh` matchmaker headers.
+These require separate implementation and fixture validation; current support
+remains S2GS and S2ML as described in the [scope](SCOPE.md#format-scope).
 
 Structural reference agreement is required; matching the Python semantic views
 alone does not establish correct units, labels, or Direct Strike commander data.

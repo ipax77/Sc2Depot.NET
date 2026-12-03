@@ -7,7 +7,7 @@ alongside the S06 map/player views. Statistics are projected from the dedicated
 mixed into this catalog. Both byte and stream entry points expose the same views.
 
 ```csharp
-using Sc2GameSummary;
+using Sc2Depot;
 
 GameSummary summary = GameSummaryParser.Parse(File.ReadAllBytes("match.s2gs"));
 foreach (SummaryStatistic statistic in summary.Statistics.ByKey.Values)

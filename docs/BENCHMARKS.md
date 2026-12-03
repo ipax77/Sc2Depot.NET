@@ -1,5 +1,9 @@
 # Parser benchmarks
 
+The recorded measurements predate the rename to `Sc2Depot.NET`. Original report
+filenames below retain `Sc2GameSummary`; commands use the current `Sc2Depot`
+project paths. These are historical measurements, not new performance claims.
+
 ## S03 initial measurement — 3 December 2026
 
 `ContainerBenchmarks.ReadContainer` validates the complete header and inflates one
@@ -31,7 +35,7 @@ to compare with; the S01 SHA-256 smoke workload is unrelated.
 From the repository root, after a Release build:
 
 ```powershell
-dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*ContainerBenchmarks*' --job Short --artifacts artifacts/benchmarks/s03
+dotnet run --project benchmarks/Sc2Depot.Benchmarks --configuration Release --no-build -- --filter '*ContainerBenchmarks*' --job Short --artifacts artifacts/benchmarks/s03
 ```
 
 Omit `--job Short` for the default full measurement job. Generated CSV, HTML,
@@ -84,7 +88,7 @@ with the same code reinforces the need for repeatable full runs before claims:
 Reproduce the combined run after a Release build:
 
 ```powershell
-dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' '*ContainerBenchmarks*' --job Short --artifacts artifacts/benchmarks/s05
+dotnet run --project benchmarks/Sc2Depot.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' '*ContainerBenchmarks*' --job Short --artifacts artifacts/benchmarks/s05
 ```
 
 All 15 measurements completed. Reports are ignored under
@@ -131,7 +135,7 @@ are noisy; they do not establish a speedup, slowdown, or exact projection overhe
 All 15 measurements completed using:
 
 ```powershell
-dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' --job Short --artifacts artifacts/benchmarks/s06
+dotnet run --project benchmarks/Sc2Depot.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' --job Short --artifacts artifacts/benchmarks/s06
 ```
 
 The report is ignored at
@@ -178,7 +182,7 @@ with inflation. Compare the S06 table above for the previous timing observations
 All 15 measurements completed using:
 
 ```powershell
-dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' --job Short --artifacts artifacts/benchmarks/s07
+dotnet run --project benchmarks/Sc2Depot.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' --job Short --artifacts artifacts/benchmarks/s07
 ```
 
 The ignored report is
@@ -226,7 +230,7 @@ conclusions. Structural allocations remain unchanged at reported precision:
 | us-commanders | 17.203 ms (0.0184 ms) | 17.068 ms (0.5982 ms) |
 
 ```powershell
-dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' --job Short --artifacts artifacts/benchmarks/s08
+dotnet run --project benchmarks/Sc2Depot.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' --job Short --artifacts artifacts/benchmarks/s08
 ```
 
 The ignored report is
@@ -259,7 +263,7 @@ very wide confidence interval and remains preliminary. Allocations are cumulativ
 managed allocations, not retained/peak memory. No regression threshold is inferred.
 
 ```powershell
-dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*BuildOrderBenchmarks*' --job Short --artifacts artifacts/benchmarks/s08-real
+dotnet run --project benchmarks/Sc2Depot.Benchmarks --configuration Release --no-build -- --filter '*BuildOrderBenchmarks*' --job Short --artifacts artifacts/benchmarks/s08-real
 ```
 
 The ignored report is

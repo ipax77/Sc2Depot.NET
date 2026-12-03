@@ -3,7 +3,7 @@
 From the repository root on Windows, with development packages already restored:
 
 ```powershell
-dotnet build benchmarks/Sc2GameSummary.Benchmarks -c Release --no-restore
+dotnet build benchmarks/Sc2Depot.Benchmarks -c Release --no-restore
 python -B tools/performance/compare.py
 ```
 

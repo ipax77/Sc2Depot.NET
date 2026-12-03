@@ -76,7 +76,7 @@ Matching replay files are included for the two PAX samples below.
 Run the offline MSTest harness after building the solution:
 
 ```powershell
-dotnet test tests/Sc2GameSummary.Tests --configuration Release --no-build --filter FullyQualifiedName~FixtureVerificationTests
+dotnet test tests/Sc2Depot.Tests --configuration Release --no-build --filter FullyQualifiedName~FixtureVerificationTests
 ```
 
 The test project copies the two manifests, five S2GS inputs, saved API responses,

@@ -1,8 +1,13 @@
-# Sc2GameSummary
+# Sc2Depot.NET
 
-A C#/.NET library and command-line tool for reading StarCraft II Battle.net game
-summaries (`.s2gs`). Extract map, player, result, and score-screen data, explore
-statistics and build orders, or export a summary to JSON.
+Offline .NET readers for StarCraft II Battle.net depot files. The current preview
+parses game summaries (`.s2gs`) and caller-supplied localization tables (`.s2ml`).
+Extract map, player, result, and score-screen data, explore statistics and build
+orders, or export a summary to JSON.
+
+The library package and namespace are `Sc2Depot`; the tool package is
+`Sc2Depot.Cli`, providing the `sc2depot` command.
+Source: [ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET).
 
 Parsing works offline, with no StarCraft II installation, Python, service access,
 or third-party runtime NuGet dependencies.
@@ -21,7 +26,7 @@ publication status.
 - Localization through caller-supplied S2ML string tables and explicit fallback.
 - Complete decoded raw data alongside typed views, including readable unknown fields.
 - Bounded decompression and decoding, with configurable resource limits.
-- A separate `sc2gs` CLI for JSON export, including optional raw data.
+- A separate `sc2depot` CLI for JSON export, including optional raw data.
 
 ## Quick start
 
@@ -29,8 +34,8 @@ Install the .NET 10 SDK selected by [global.json](global.json), then run these
 commands from the repository root:
 
 ```powershell
-dotnet restore Sc2GameSummary.slnx
-dotnet build Sc2GameSummary.slnx --configuration Release --no-restore
+dotnet restore Sc2Depot.NET.slnx
+dotnet build Sc2Depot.NET.slnx --configuration Release --no-restore
 ```
 
 ### Export a summary to JSON
@@ -38,13 +43,13 @@ dotnet build Sc2GameSummary.slnx --configuration Release --no-restore
 Run the CLI against your own `.s2gs` file:
 
 ```powershell
-dotnet run --project src/Sc2GameSummary.Cli --configuration Release --no-build -- match.s2gs
+dotnet run --project src/Sc2Depot.Cli --configuration Release --no-build -- match.s2gs
 ```
 
 To try it immediately with a checked-in Direct Strike sample:
 
 ```powershell
-dotnet run --project src/Sc2GameSummary.Cli --configuration Release --no-build -- samples/f832a479883421a26422d27535e4ee726bbefd04315f43f47af34038336cff85.s2gs
+dotnet run --project src/Sc2Depot.Cli --configuration Release --no-build -- samples/f832a479883421a26422d27535e4ee726bbefd04315f43f47af34038336cff85.s2gs
 ```
 
 Add `--raw` before the filename to include the full decoded tree. JSON goes to
@@ -53,16 +58,16 @@ for options, output conventions, and local tool packaging and installation.
 
 ### Use the library
 
-Reference `src/Sc2GameSummary/Sc2GameSummary.csproj` from a .NET 10 application:
+Reference `src/Sc2Depot/Sc2Depot.csproj` from a .NET 10 application:
 
 ```powershell
-dotnet add path/to/YourApp.csproj reference src/Sc2GameSummary/Sc2GameSummary.csproj
+dotnet add path/to/YourApp.csproj reference src/Sc2Depot/Sc2Depot.csproj
 ```
 
 Parse a file and inspect its player slots:
 
 ```csharp
-using Sc2GameSummary;
+using Sc2Depot;
 
 GameSummary summary = GameSummaryParser.Parse(File.ReadAllBytes("match.s2gs"));
 foreach (SummaryPlayer player in summary.Players)
@@ -81,6 +86,10 @@ See the [typed API](docs/TYPED_SUMMARIES.md), [statistics](docs/STATISTICS.md), 
 [localization and views](docs/LOCALIZATION_AND_VIEWS.md) guides for examples and contracts.
 
 ## Supported data and limits
+
+Map headers (`.s2mh`), map information (`.s2mi`), and matchmaker headers (`.s2qh`)
+are potential extensions, not implemented formats. See the [scope](docs/SCOPE.md)
+for the intended direction.
 
 Validation includes seven real summaries: five Direct Strike games, a 2019 co-op
 game, and a 2012 melee/observer game, plus synthetic edge cases. The parser uses an

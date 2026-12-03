@@ -8,7 +8,7 @@ The API is the initial preview contract; see the [release policy](RELEASE_READIN
 for compatibility and publication decisions.
 
 ```csharp
-using Sc2GameSummary;
+using Sc2Depot;
 
 byte[] bytes = File.ReadAllBytes("match.s2gs");
 GameSummary summary = GameSummaryParser.Parse(bytes);

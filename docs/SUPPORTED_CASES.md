@@ -1,6 +1,6 @@
 # Preview support and evidence
 
-This matrix defines the scope of `Sc2GameSummary` `0.1.0-preview.1` for .NET 10.
+This matrix defines the scope of `Sc2Depot` `0.1.0-preview.1` for .NET 10.
 It is a tested compatibility statement, not universal support for every SC2
 summary, build, game mode, locale, or operating system.
 
@@ -58,7 +58,7 @@ and [compiled catalog layout](https://github.com/sc2-arcade-watcher/sc2-file-for
 
 - The library has no replay reconstruction, writing/encoding API, JSON exporter,
   downloader/cache service, database integration, or dsstats rating logic.
-  JSON export is available through the separate `Sc2GameSummary.Cli` tool;
+  JSON export is available through the separate `Sc2Depot.Cli` tool;
   see the repository's `docs/CLI.md` for its output contract.
 - No Direct Strike commander inference, game-data label fallback, implicit map
   lookup, or promise that S2ML alone names every score row.

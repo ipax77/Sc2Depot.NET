@@ -1,12 +1,16 @@
-# Sc2GameSummary
+# Sc2Depot
 
-`Sc2GameSummary` is an offline .NET 10 library for reading StarCraft II Battle.net
-game summaries (`.s2gs`). This is preview `0.1.0-preview.1`, maintained by `ipax77`.
+`Sc2Depot` is the library package of
+[Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET), providing offline .NET 10
+readers for StarCraft II Battle.net depot files. This preview supports game
+summaries (`.s2gs`) and caller-supplied localization tables (`.s2ml`);
+map headers/information and matchmaker headers are future extensions.
+This is preview `0.1.0-preview.1`, maintained by `ipax77`.
 It has no third-party runtime package dependencies and does not require Python,
 network access, credentials, or an installed game.
 
 ```csharp
-using Sc2GameSummary;
+using Sc2Depot;
 
 GameSummary summary = GameSummaryParser.Parse(File.ReadAllBytes("match.s2gs"));
 foreach (SummaryPlayer player in summary.Players)

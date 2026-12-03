@@ -99,7 +99,7 @@ def main():
     coop = json.loads((ROOT / "samples/build-order/manifest.json").read_text())
     fixtures = [("Direct Strike", ROOT / "samples" / direct["file"], 15, 0, direct["sha256"]),
                 ("Co-op", ROOT / "samples/build-order" / coop["file"], 17, 128, coop["sha256"])]
-    dll = ROOT / "benchmarks/Sc2GameSummary.Benchmarks/bin/Release/net10.0/Sc2GameSummary.Benchmarks.dll"
+    dll = ROOT / "benchmarks/Sc2Depot.Benchmarks/bin/Release/net10.0/Sc2Depot.Benchmarks.dll"
     env = dict(os.environ, DOTNET_TieredCompilation="0", PYTHONDONTWRITEBYTECODE="1")
     runs = []
     for pass_index in range(2):

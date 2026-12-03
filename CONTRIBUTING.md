@@ -1,4 +1,4 @@
-# Contributing to Sc2GameSummary
+# Contributing to Sc2Depot.NET
 
 Development targets .NET 10. Start with the [roadmap](docs/roadmap.md) for completed
 work and follow-up areas, the [scope](docs/SCOPE.md) for architectural boundaries,
@@ -8,10 +8,10 @@ and [open questions](docs/OPEN_QUESTIONS.md) for unresolved research.
 
 | Path | Purpose |
 | --- | --- |
-| `src/Sc2GameSummary/` | Offline parser and public library APIs |
-| `src/Sc2GameSummary.Cli/` | `sc2gs` command-line JSON exporter |
-| `tests/Sc2GameSummary.Tests/` | MSTest unit and fixture checks |
-| `benchmarks/Sc2GameSummary.Benchmarks/` | BenchmarkDotNet workloads |
+| `src/Sc2Depot/` | Offline parser and public library APIs |
+| `src/Sc2Depot.Cli/` | `sc2depot` command-line JSON exporter |
+| `tests/Sc2Depot.Tests/` | MSTest unit and fixture checks |
+| `benchmarks/Sc2Depot.Benchmarks/` | BenchmarkDotNet workloads |
 | `samples/` | Preserved game data, provenance, and expected results |
 | `tools/` | Reference decoders, package smoke checks, and performance tooling |
 | `docs/` | API contracts, format research, support limits, and roadmap |
@@ -38,10 +38,10 @@ see [measurements and limitations](docs/BENCHMARKS.md).
 Install the .NET 10 SDK selected by `global.json`. From the repository root:
 
 ```powershell
-dotnet restore Sc2GameSummary.slnx
-dotnet build Sc2GameSummary.slnx --configuration Release --no-restore
-dotnet format Sc2GameSummary.slnx --verify-no-changes --no-restore
-dotnet test Sc2GameSummary.slnx --configuration Release --no-build
+dotnet restore Sc2Depot.NET.slnx
+dotnet build Sc2Depot.NET.slnx --configuration Release --no-restore
+dotnet format Sc2Depot.NET.slnx --verify-no-changes --no-restore
+dotnet test Sc2Depot.NET.slnx --configuration Release --no-build
 pwsh -NoProfile -File tools/package-smoke/verify.ps1
 pwsh -NoProfile -File tools/cli-smoke/verify.ps1
 ```
@@ -105,8 +105,8 @@ empty slots, and missing/unknown/raw values with synthetic wire fixtures.
 List available benchmarks, then exercise the runner with a short smoke job:
 
 ```powershell
-dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --list flat
-dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*RunnerSmokeBenchmarks*' --job Dry --artifacts artifacts/benchmarks
+dotnet run --project benchmarks/Sc2Depot.Benchmarks --configuration Release --no-build -- --list flat
+dotnet run --project benchmarks/Sc2Depot.Benchmarks --configuration Release --no-build -- --filter '*RunnerSmokeBenchmarks*' --job Dry --artifacts artifacts/benchmarks
 ```
 
 The SHA-256 smoke workload validates generated builds, execution, and allocation
@@ -115,13 +115,13 @@ measure header validation and inflation for all five real inputs, excluding file
 I/O. Run a short measurement or omit `--job Short` for the default full job:
 
 ```powershell
-dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*ContainerBenchmarks*' --job Short --artifacts artifacts/benchmarks/s03
+dotnet run --project benchmarks/Sc2Depot.Benchmarks --configuration Release --no-build -- --filter '*ContainerBenchmarks*' --job Short --artifacts artifacts/benchmarks/s03
 ```
 
 Measure structural and typed decoding with a warm schema, excluding file I/O:
 
 ```powershell
-dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' --job Short --artifacts artifacts/benchmarks/s08
+dotnet run --project benchmarks/Sc2Depot.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' --job Short --artifacts artifacts/benchmarks/s08
 ```
 
 `DecodePayload` measures BSN decoding alone; `InflateAndDecode` also includes the

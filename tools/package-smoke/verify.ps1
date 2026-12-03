@@ -25,7 +25,7 @@ $cache = Join-Path $runRoot 'packages'
 New-Item -ItemType Directory -Path $feed, $consumer, $cache -Force | Out-Null
 
 # Pack only an already validated Release build. Each invocation gets a fresh feed/cache.
-Invoke-Dotnet -Arguments @('pack', (Join-Path $repoRoot 'src/Sc2GameSummary/Sc2GameSummary.csproj'),
+Invoke-Dotnet -Arguments @('pack', (Join-Path $repoRoot 'src/Sc2Depot/Sc2Depot.csproj'),
     '-c', 'Release', '--no-build', '--no-restore', '-o', $feed)
 $packages = @(Get-ChildItem -LiteralPath $feed -Filter '*.nupkg')
 Require ($packages.Count -eq 1) 'Expected exactly one newly packed library.'
@@ -39,20 +39,23 @@ try {
     try { [xml] $nuspec = $reader.ReadToEnd() } finally { $reader.Dispose() }
     $metadata = $nuspec.package.metadata
     $version = [string] $metadata.version
-    Require ([string] $metadata.id -ceq 'Sc2GameSummary') 'Unexpected package ID.'
+    Require ([string] $metadata.id -ceq 'Sc2Depot') 'Unexpected package ID.'
     Require ($version -ceq '0.1.0-preview.1') 'Update the reviewed release contract before changing versions.'
     Require ([string] $metadata.authors -ceq 'ipax77') 'Unexpected authors.'
     Require ([string] $metadata.license.type -ceq 'expression' -and [string] $metadata.license.InnerText -ceq 'MIT') 'Expected SPDX MIT license metadata.'
     Require ([string] $metadata.readme -ceq 'README.md') 'Package README metadata missing.'
+    Require ([string] $metadata.projectUrl -ceq 'https://github.com/ipax77/Sc2Depot.NET') 'Unexpected package project URL.'
+    Require ([string] $metadata.repository.type -ceq 'git' -and
+        [string] $metadata.repository.url -ceq 'https://github.com/ipax77/Sc2Depot.NET') 'Unexpected repository metadata.'
     Require (@($metadata.SelectNodes('.//*[local-name()="dependency"]')).Count -eq 0) 'Unexpected runtime package dependency.'
 
-    $required = @('lib/net10.0/Sc2GameSummary.dll', 'lib/net10.0/Sc2GameSummary.xml', 'README.md',
+    $required = @('lib/net10.0/Sc2Depot.dll', 'lib/net10.0/Sc2Depot.xml', 'README.md',
         'LICENSE', 'THIRD-PARTY-NOTICES.md', 'licenses/LICENSE-MIT',
         'docs/TYPED_SUMMARIES.md', 'docs/STATISTICS.md', 'docs/LOCALIZATION_AND_VIEWS.md',
         'docs/SUPPORTED_CASES.md', 'docs/RELEASE_READINESS.md', 'docs/BENCHMARKS.md', 'docs/BSN_DECODER.md')
     foreach ($path in $required) { Require ($entries -ccontains $path) "Missing package content: $path" }
     foreach ($path in $entries) {
-        $allowed = $required -ccontains $path -or $path -ceq 'Sc2GameSummary.nuspec' -or
+        $allowed = $required -ccontains $path -or $path -ceq 'Sc2Depot.nuspec' -or
             $path -ceq '_rels/.rels' -or $path -ceq '[Content_Types].xml' -or
             $path -cmatch '^package/services/metadata/core-properties/(?:[0-9a-f]+|nuget)\.psmdcp$'
         Require $allowed "Unreviewed package content: $path"
@@ -83,9 +86,9 @@ Invoke-Dotnet -Arguments @('restore', $project, '--configfile', $config, '--pack
     '--source', $feed, '-p:NuGetAudit=false', "-p:SmokePackageVersion=$version")
 $assets = Get-Content -LiteralPath (Join-Path $consumer 'obj/project.assets.json') -Raw | ConvertFrom-Json
 $libraries = @($assets.libraries.PSObject.Properties)
-Require ($libraries.Count -eq 1 -and $libraries[0].Name -ceq "Sc2GameSummary/$version" -and
+Require ($libraries.Count -eq 1 -and $libraries[0].Name -ceq "Sc2Depot/$version" -and
     $libraries[0].Value.type -ceq 'package') 'Consumer did not resolve exactly the newly packed package.'
-$cachedPackage = Join-Path $cache "sc2gamesummary/$version/sc2gamesummary.$version.nupkg"
+$cachedPackage = Join-Path $cache "sc2depot/$version/sc2depot.$version.nupkg"
 Require ((Get-FileHash -LiteralPath $cachedPackage).Hash -ceq (Get-FileHash -LiteralPath $package).Hash) 'Restored package is not the package just built.'
 Invoke-Dotnet -Arguments @('build', $project, '-c', 'Release', '--no-restore', '-m:1', '-p:UseSharedCompilation=false', "-p:SmokePackageVersion=$version")
 $schemaHash = (Get-FileHash -LiteralPath (Join-Path $repoRoot 'tools/reference/upstream/data/bsn-versioned-schema-96921.json')).Hash.ToLowerInvariant()

@@ -5,6 +5,6 @@
     <SmokePackageVersion Condition="'$(SmokePackageVersion)' == ''">0.1.0-preview.1</SmokePackageVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Sc2GameSummary" Version="[$(SmokePackageVersion)]" />
+    <PackageReference Include="Sc2Depot" Version="[$(SmokePackageVersion)]" />
   </ItemGroup>
 </Project>

@@ -11,10 +11,29 @@ The library implements a schema-driven decoder with typed summary models,
 targeting .NET 10 under the [MIT license](../LICENSE). The
 [roadmap](roadmap.md) records implementation and validation milestones.
 S09 records the maintainer-approved package ID
-`Sc2GameSummary`, author/maintainer `ipax77`, initial version `0.1.0-preview.1`,
-and [manual publication policy](RELEASE_READINESS.md). Registry ownership and
-the canonical repository must be confirmed before a separate publication decision;
-these local choices do not imply Talv's approval.
+`Sc2Depot`, author/maintainer `ipax77`, initial version `0.1.0-preview.1`,
+and [manual publication policy](RELEASE_READINESS.md). The canonical repository is
+[ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET). Registry ownership
+and package publication remain separate release decisions; these local choices
+do not imply Talv's approval.
+
+## Format scope
+
+`Sc2Depot.NET` is the project name; `Sc2Depot` is the library package and namespace.
+The current preview supports S2GS summaries and S2ML localization. The broader
+name leaves room for additional depot records using the shared decoder:
+
+| Extension | Purpose | Status |
+| --- | --- | --- |
+| `.s2gs` | Game summaries | Implemented; see the support matrix |
+| `.s2ml` | Localization string tables | Implemented; caller supplies the files |
+| `.s2mh` | Map headers | Future extension |
+| `.s2mi` | Map information | Future extension |
+| `.s2qh` | Matchmaker headers | Future extension |
+
+Future formats require their own reader/model contracts and representative
+fixtures. A shared BSN codec alone does not establish support. The current
+[support matrix](SUPPORTED_CASES.md) remains the compatibility statement.
 
 ## Architecture and boundaries
 
@@ -24,7 +43,7 @@ these local choices do not imply Talv's approval.
 | BSN decoder | Load an explicit protocol schema and decode typed values, defaults and unknown fields |
 | S2GS models | Interpret roots as map, players, results, definitions and statistic samples |
 | Localization | Resolve S2ML references through a caller-supplied resolver |
-| CLI | JSON export through the separate `Sc2GameSummary.Cli` project |
+| CLI | JSON export through the separate `Sc2Depot.Cli` project |
 | Caller integrations | Network/depot access, caching, authentication, and storage |
 
 The parser, decoder, models, and localization live in one library assembly. The

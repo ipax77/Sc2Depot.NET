@@ -1,7 +1,7 @@
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text.Json;
-using Sc2GameSummary;
+using Sc2Depot;
 
 if (args.Length != 3)
 {
@@ -10,11 +10,11 @@ if (args.Length != 3)
 
 string fixtures = Path.GetFullPath(args[0]);
 Assembly assembly = typeof(GameSummary).Assembly;
-Require(assembly.GetExportedTypes().All(type => type.Namespace == "Sc2GameSummary"), "Unexpected public implementation namespace.");
+Require(assembly.GetExportedTypes().All(type => type.Namespace == "Sc2Depot"), "Unexpected public implementation namespace.");
 string[] resources = assembly.GetManifestResourceNames();
 Require(resources.Length == 2, "Unexpected embedded resource inventory.");
-CheckResource("Sc2GameSummary.Schema96921.json", args[1]);
-CheckResource("Sc2GameSummary.SchemaLicense.txt", args[2]);
+CheckResource("Sc2Depot.Schema96921.json", args[1]);
+CheckResource("Sc2Depot.SchemaLicense.txt", args[2]);
 
 using JsonDocument manifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(fixtures, "manifest.json")));
 int summaries = 0;

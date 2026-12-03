@@ -22,23 +22,26 @@ $toolPath = Join-Path $runRoot 'tools'
 $cache = Join-Path $runRoot 'packages'
 New-Item -ItemType Directory -Path $feed, $toolPath, $cache -Force | Out-Null
 
-Invoke-Dotnet -Arguments @('pack', (Join-Path $repoRoot 'src/Sc2GameSummary.Cli/Sc2GameSummary.Cli.csproj'),
+Invoke-Dotnet -Arguments @('pack', (Join-Path $repoRoot 'src/Sc2Depot.Cli/Sc2Depot.Cli.csproj'),
     '-c', 'Release', '--no-build', '--no-restore', '-o', $feed)
 $packages = @(Get-ChildItem -LiteralPath $feed -Filter '*.nupkg')
 Require ($packages.Count -eq 1) 'Expected exactly one newly packed CLI.'
 $package = $packages[0].FullName
 $archive = [IO.Compression.ZipFile]::OpenRead($package)
 try {
-    $reader = [IO.StreamReader]::new($archive.GetEntry('Sc2GameSummary.Cli.nuspec').Open())
+    $reader = [IO.StreamReader]::new($archive.GetEntry('Sc2Depot.Cli.nuspec').Open())
     try { [xml] $nuspec = $reader.ReadToEnd() } finally { $reader.Dispose() }
     $metadata = $nuspec.package.metadata
     $version = [string] $metadata.version
-    Require ([string] $metadata.id -ceq 'Sc2GameSummary.Cli') 'Unexpected package ID.'
+    Require ([string] $metadata.id -ceq 'Sc2Depot.Cli') 'Unexpected package ID.'
     Require ([string] $metadata.packageTypes.packageType.name -ceq 'DotnetTool') 'Expected a .NET tool package.'
     Require ([string] $metadata.license.InnerText -ceq 'MIT') 'Expected MIT license metadata.'
     Require ([string] $metadata.readme -ceq 'README.md') 'Package README metadata missing.'
-    foreach ($path in @('tools/net10.0/any/Sc2GameSummary.Cli.dll', 'tools/net10.0/any/Sc2GameSummary.dll',
-        'tools/net10.0/any/Sc2GameSummary.Cli.runtimeconfig.json', 'tools/net10.0/any/Sc2GameSummary.Cli.deps.json',
+    Require ([string] $metadata.projectUrl -ceq 'https://github.com/ipax77/Sc2Depot.NET') 'Unexpected package project URL.'
+    Require ([string] $metadata.repository.type -ceq 'git' -and
+        [string] $metadata.repository.url -ceq 'https://github.com/ipax77/Sc2Depot.NET') 'Unexpected repository metadata.'
+    foreach ($path in @('tools/net10.0/any/Sc2Depot.Cli.dll', 'tools/net10.0/any/Sc2Depot.dll',
+        'tools/net10.0/any/Sc2Depot.Cli.runtimeconfig.json', 'tools/net10.0/any/Sc2Depot.Cli.deps.json',
         'tools/net10.0/any/DotnetToolSettings.xml', 'README.md', 'LICENSE', 'THIRD-PARTY-NOTICES.md', 'licenses/LICENSE-MIT')) {
         Require ($null -ne $archive.GetEntry($path)) "Missing package content: $path"
     }
@@ -56,11 +59,11 @@ $config = Join-Path $runRoot 'NuGet.Config'
 $previousPackages = $env:NUGET_PACKAGES
 try {
     $env:NUGET_PACKAGES = $cache
-    Invoke-Dotnet -Arguments @('tool', 'install', 'Sc2GameSummary.Cli', '--version', $version,
+    Invoke-Dotnet -Arguments @('tool', 'install', 'Sc2Depot.Cli', '--version', $version,
         '--tool-path', $toolPath, '--configfile', $config, '--no-cache')
 } finally { $env:NUGET_PACKAGES = $previousPackages }
 
-$command = Join-Path $toolPath $(if ($IsWindows) { 'sc2gs.exe' } else { 'sc2gs' })
+$command = Join-Path $toolPath $(if ($IsWindows) { 'sc2depot.exe' } else { 'sc2depot' })
 function Invoke-Cli {
     param([string[]] $Arguments, [string] $InputFile)
     $start = [Diagnostics.ProcessStartInfo]::new($command)
@@ -87,7 +90,7 @@ function Invoke-Cli {
 }
 
 $help = Invoke-Cli -Arguments @('--help')
-Require ($help.Code -eq 0 -and $help.Out.Contains('Usage: sc2gs') -and $help.Err -eq '') 'Installed help failed.'
+Require ($help.Code -eq 0 -and $help.Out.Contains('Usage: sc2depot') -and $help.Err -eq '') 'Installed help failed.'
 $reportedVersion = Invoke-Cli -Arguments @('--version')
 Require ($reportedVersion.Code -eq 0 -and $reportedVersion.Out.Trim() -ceq $version) 'Installed version differs from the package.'
 $samples = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'samples') -Filter '*.s2gs') +

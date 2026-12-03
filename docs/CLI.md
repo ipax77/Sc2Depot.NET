@@ -1,50 +1,53 @@
-# Sc2GameSummary CLI
+# Sc2Depot CLI
 
-`Sc2GameSummary.Cli` is an offline .NET tool for exporting StarCraft II `.s2gs`
+`Sc2Depot.Cli` is an offline .NET tool for exporting StarCraft II `.s2gs`
 game summaries to JSON. It requires the .NET 10 runtime; building and installing
 with `dotnet tool` requires the .NET 10 SDK. The package is currently a local
 preview (`0.1.0-preview.1`), with no publication implied.
+
+Part of [Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET). The installed
+command is `sc2depot`; this preview exports S2GS summaries only.
 
 ## Build, pack, and install
 
 From the repository root:
 
 ```powershell
-dotnet pack src/Sc2GameSummary.Cli -c Release -o artifacts/cli-packages
-dotnet tool install --global Sc2GameSummary.Cli --version 0.1.0-preview.1 --add-source artifacts/cli-packages
-sc2gs --help
+dotnet pack src/Sc2Depot.Cli -c Release -o artifacts/cli-packages
+dotnet tool install --global Sc2Depot.Cli --version 0.1.0-preview.1 --add-source artifacts/cli-packages
+sc2depot --help
 ```
 
 For a repository-local installation instead of a global tool:
 
 ```powershell
-dotnet tool install --tool-path artifacts/cli-tools Sc2GameSummary.Cli --version 0.1.0-preview.1 --add-source artifacts/cli-packages
-./artifacts/cli-tools/sc2gs --help
+dotnet tool install --tool-path artifacts/cli-tools Sc2Depot.Cli --version 0.1.0-preview.1 --add-source artifacts/cli-packages
+./artifacts/cli-tools/sc2depot --help
 ```
 
 The tool package bundles the library and embedded schema; installing the library
 package separately is unnecessary. To run directly from source:
 
 ```powershell
-dotnet run --project src/Sc2GameSummary.Cli -- match.s2gs
+dotnet run --project src/Sc2Depot.Cli -- match.s2gs
 ```
 
 ## Usage
 
 ```text
-sc2gs [--raw] [--compact] [--strict] [--] <file.s2gs|->
-sc2gs --help
-sc2gs --version
+sc2depot [--raw] [--compact] [--strict] [--] <file.s2gs|->
+sc2depot --help
+sc2depot --version
 ```
 
 ```powershell
-sc2gs match.s2gs > match.json
-sc2gs --raw --compact match.s2gs > match.raw.json
-sc2gs -- --filename-starting-with-dashes.s2gs
+sc2depot match.s2gs > match.json
+sc2depot --raw --compact match.s2gs > match.raw.json
+sc2depot -- --filename-starting-with-dashes.s2gs
 ```
 
 Use `-` as the input path to consume a binary stream on standard input (for
-example, `cat match.s2gs | sc2gs -` in a POSIX shell). The input must be binary,
+example, `cat match.s2gs | sc2depot -` in a POSIX shell). The input must be binary,
 not a shell's decoded text. One invocation reads exactly one summary.
 
 JSON goes to stdout, diagnostics to stderr. Exit codes are `0` for success, `1`

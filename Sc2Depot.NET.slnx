@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sc2Depot/Sc2Depot.csproj" />
+    <Project Path="src/Sc2Depot.Cli/Sc2Depot.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Sc2Depot.Tests/Sc2Depot.Tests.csproj" />
+  </Folder>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/Sc2Depot.Benchmarks/Sc2Depot.Benchmarks.csproj" />
+  </Folder>
+</Solution>

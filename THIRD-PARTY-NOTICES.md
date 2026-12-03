@@ -4,7 +4,7 @@ The runtime assembly embeds the unchanged BSN schema
 `tools/reference/upstream/data/bsn-versioned-schema-96921.json` from
 sc2-arcade-watcher/sc2-file-format-docs, revision
 `47a4ad3951e36a66ecd78c12b98e0fd24a61e49f`, build 96921. Its original license is
-also embedded as `Sc2GameSummary.SchemaLicense.txt`. The pinned Python tooling
+also embedded as `Sc2Depot.SchemaLicense.txt`. The pinned Python tooling
 uses the same upstream license but is not part of the runtime library.
 
 ## Upstream schema and reference tooling

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>Sc2Depot</PackageId>
+    <Version>0.1.0-preview.1</Version>
+    <Authors>ipax77</Authors>
+    <Copyright>Copyright (c) 2026 ipax77</Copyright>
+    <Description>Offline .NET 10 readers for StarCraft II Battle.net depot files. Supports S2GS game summaries and S2ML localization, with lossless raw data, statistics, and build-order views.</Description>
+    <PackageTags>StarCraft2;BattleNet;depot;S2GS;S2ML;parser;game-summary</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>Initial preview. See docs/RELEASE_READINESS.md and docs/SUPPORTED_CASES.md in the package for validation scope and compatibility policy.</PackageReleaseNotes>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sc2Depot.Tests" />
+    <InternalsVisibleTo Include="Sc2Depot.Benchmarks" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../tools/reference/upstream/data/bsn-versioned-schema-96921.json"
+                      LogicalName="Sc2Depot.Schema96921.json" />
+    <EmbeddedResource Include="../../tools/reference/upstream/LICENSE-MIT"
+                      LogicalName="Sc2Depot.SchemaLicense.txt" />
+    <None Include="../../docs/PACKAGE_NOTICES.md" Pack="true" PackagePath="THIRD-PARTY-NOTICES.md" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="" />
+    <None Include="../../docs/PACKAGE_README.md" Pack="true" PackagePath="README.md" />
+    <None Include="../../tools/reference/upstream/LICENSE-MIT" Pack="true" PackagePath="licenses/" />
+    <None Include="../../docs/TYPED_SUMMARIES.md;../../docs/STATISTICS.md;../../docs/LOCALIZATION_AND_VIEWS.md;../../docs/SUPPORTED_CASES.md;../../docs/RELEASE_READINESS.md;../../docs/BENCHMARKS.md;../../docs/BSN_DECODER.md"
+          Pack="true" PackagePath="docs/" />
+  </ItemGroup>
+</Project>
