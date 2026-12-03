@@ -72,7 +72,7 @@ slice rather than expanding this document into a specification.
     passed. The separate Python 3.13.2 check passed four upstream self-tests and
     verified all 11 reference outputs without updating expectations. CI now runs
     that check in an independent job; a hosted run has not yet been observed.
-    Implementation commit: `7a963b4`.
+    Implementation commit: `a6071ae`.
 
 - [x] **S03 — ZpmC container reader**
   - Outcome: validate headers and inflate bounded payloads.
@@ -90,7 +90,7 @@ slice rather than expanding this document into a specification.
     fixtures (means 172.6–215.6 µs, managed allocations 188.54–188.89 KiB); results
     are preliminary, without regression thresholds. CI exercises the container
     benchmarks as Dry jobs; a hosted run has not yet been observed.
-    Implementation commit: `0f2cb2c`.
+    Implementation commit: `4e581c6`.
 
 - [x] **S04 — Schema-driven BSN decoder**
   - Outcome: use the pinned schema to decode values, defaults, choices, and
@@ -108,7 +108,7 @@ slice rather than expanding this document into a specification.
     are embedded; no runtime package was added. The schema provides no client
     defaults: absent fields remain explicit, with support for supplied typed
     defaults. Complete structural comparison and decoder benchmarks remain S05.
-    Implementation commit: `44feb66`.
+    Implementation commit: `5e2fc50`.
 
 - [x] **S05 — Complete structural decoding**
   - Outcome: decode the complete S2GS root sequence before interpreting it.
@@ -130,7 +130,7 @@ slice rather than expanding this document into a specification.
     17.16–17.83 ms / 17.98–18.00 MiB. These are preliminary warm-schema managed
     allocation/time baselines; container allocations are unchanged. The existing
     CI wildcard includes the new benchmarks; a hosted run has not yet been observed.
-    Implementation commit: `52f9ee6`.
+    Implementation commit: `cca3944`.
 
 - [x] **S06 — Typed summary models**
   - Outcome: expose map, player, and result data through byte/stream parsing
@@ -155,7 +155,7 @@ slice rather than expanding this document into a specification.
     17.24–17.83 ms / 18.00–18.02 MiB. Structural allocation baselines are unchanged
     at reported precision; timings remain preliminary. See [measurements](BENCHMARKS.md).
     The existing CI wildcard includes the new cases; a hosted run has not yet been observed.
-    Implementation commit: `2446f18`.
+    Implementation commit: `47af56d`.
 
 - [x] **S07 — Statistics**
   - Outcome: associate statistic definitions and samples by `(namespace, id)`.
