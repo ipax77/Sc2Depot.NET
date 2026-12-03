@@ -18,7 +18,7 @@ slice rather than expanding this document into a specification.
 - Target .NET 10 with nullable reference types enabled. Centralize build settings
   so the library, tests, and benchmarks use the same quality baseline.
 - Set `TreatWarningsAsErrors=true`, `CodeAnalysisTreatWarningsAsErrors=true`,
-  `EnableNETAnalyzers=true`, `RunAnalyzersDuringBuild=true`, `AnalysisLevel=10`,
+  `EnableNETAnalyzers=true`, `RunAnalyzersDuringBuild=true`, `AnalysisLevel=10.0`,
   `AnalysisMode=All`, and `EnforceCodeStyleInBuild=true`.
 - Configure build-enforced style rules in `.editorconfig`. Allow only narrowly
   scoped, documented analyzer exceptions; no blanket warning suppression or
@@ -42,12 +42,19 @@ slice rather than expanding this document into a specification.
   - Evidence: [fixtures](samples/README.md), [reference tooling](tools/reference/README.md),
     and [validation manifest](samples/reference/manifest.json).
 
-- [ ] **S01 — Engineering foundation**
+- [x] **S01 — Engineering foundation**
   - Outcome: add the library, MSTest, and BenchmarkDotNet projects to the solution.
   - Done when: shared build settings and formatting rules enforce the quality
     gates; CI restores/builds/tests the solution and verifies formatting; MSTest
     discovery is verified and the benchmark runner is wired up.
-  - Evidence: —
+  - Evidence: [shared settings](Directory.Build.props), [style rules](.editorconfig),
+    [CI workflow](.github/workflows/ci.yml), and [developer commands](README.md#build-and-validate).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: restore passed;
+    Release build passed with zero warnings/errors; formatting verification passed;
+    MSTest discovered and passed one foundation test; BenchmarkDotNet Dry job built
+    and executed one benchmark with allocation reporting. CI is configured for
+    Windows/Linux; a hosted run has not yet been observed. The smoke workload is
+    runner validation, not a parser performance baseline.
 
 - [ ] **S02 — Fixture verification harness**
   - Outcome: load checked-in inputs and structural expectations from MSTest.

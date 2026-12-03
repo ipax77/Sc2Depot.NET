@@ -4,6 +4,7 @@ obj/
 .vscode/
 .idea/
 artifacts/
+BenchmarkDotNet.Artifacts/
 TestResults/
 *.user
 *.suo

@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - name: Restore
+        run: dotnet restore Sc2GameSummary.slnx
+      - name: Release build
+        run: dotnet build Sc2GameSummary.slnx --configuration Release --no-restore
+      - name: Verify formatting
+        run: dotnet format Sc2GameSummary.slnx --verify-no-changes --no-restore
+      - name: Test
+        run: dotnet test Sc2GameSummary.slnx --configuration Release --no-build --logger trx --results-directory artifacts/test-results
+      - name: Benchmark runner smoke test
+        run: dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*RunnerSmokeBenchmarks*' --job Dry --artifacts artifacts/benchmarks
+      - name: Upload validation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-${{ matrix.os }}
+          path: artifacts/
+          if-no-files-found: warn
