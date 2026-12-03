@@ -1,0 +1,87 @@
+# Python reference decoder
+
+Tested with **Python 3.13.2** on Windows. The runner requires Python 3.13 or
+newer. No pip packages, virtual environment, installed StarCraft II, credentials,
+or network access are needed. Python is development/test tooling only.
+
+From the repository root:
+
+```powershell
+python --version
+python tools/reference/run.py
+```
+
+On this machine, `python` resolves to Python 3.13.2, but the old `py` launcher
+defaults to `C:\Python27`. Do not use Python 2.7. If PATH changes, use:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe" tools/reference/run.py
+```
+
+The runner works from any directory when invoked by its absolute path. It:
+
+1. Verifies the vendored files against upstream Git blob hashes.
+2. Runs all four upstream self-tests with temporary files under
+   `artifacts/reference/tmp`. Do not pass Python's `-O` option.
+3. Checks every sample's SHA-256, ZpmC header, bounded decompression and size.
+4. Decodes all roots and explicitly checks exact end-of-input consumption.
+5. Re-encodes each root from the raw tree and from named JSON, requiring both
+   to match the uncompressed input bytes exactly.
+6. Writes deterministic UTF-8/LF JSON to `artifacts/reference/` and compares
+   it byte-for-byte with `samples/reference/`. Failure returns exit code 1.
+
+To deliberately regenerate the expected outputs after reviewing a reference or
+fixture change:
+
+```powershell
+python tools/reference/run.py --update
+python tools/reference/run.py
+```
+
+Normal verification never updates expected outputs. Review regenerated files
+before committing them. The repository currently has five inputs and eleven
+expected JSON files: two per input plus a provenance/validation manifest.
+
+## Outputs and interpretation
+
+- `<sha256>.structure.json`: the schema-named `$roots` tree returned by upstream
+  `decode_file`, preserving all original slots, fields and statistic samples.
+- `<sha256>.summary.json`: upstream player, score, build-order and graph views,
+  with the full source filename. This is a convenience interpretation, not the
+  lossless comparison surface; upstream views filter empty slots and may use
+  inferred labels. Array order and original slot numbers are retained.
+- `manifest.json`: upstream revision/file hashes, schema build, output SHA-256s,
+  per-root byte spans, input hashes, roundtrip results and missing string counts.
+
+The wrapper calls the unmodified upstream decoder and view functions. It uses
+`enUS` and an explicitly unavailable string resolver, without local caches,
+map-title tables, game-data labels, downloads or upstream decode caching.
+All five samples currently contain 15 roots and have 13 unresolved enUS string
+file references each. Map names and many labels therefore remain null.
+
+Use the structural outputs first when implementing the C# decoder. Semantic
+agreement does not prove clock units, Direct Strike commander identification,
+or other map-specific interpretations. Roundtrips compare inflated BSN bytes;
+they do not require a recompressed zlib stream to be identical. No C# comparison
+command exists yet because the C# decoder has not been implemented.
+
+## Upstream provenance and license
+
+Source: [sc2-arcade-watcher/sc2-file-format-docs](https://github.com/sc2-arcade-watcher/sc2-file-format-docs/tree/47a4ad3951e36a66ecd78c12b98e0fd24a61e49f).
+Pinned revision: `47a4ad3951e36a66ecd78c12b98e0fd24a61e49f`.
+Schema: `bsn-versioned-schema-96921.json`, build 96921.
+
+`upstream/` contains the unmodified `bsn_versioned.py`, `s2gs_summary.py`,
+`bnet_cache.py`, `map_titles.py`, schema and [MIT license](upstream/LICENSE-MIT).
+The helper modules are needed by the summary reader. Their optional image,
+network and history features are not used by this workflow.
+
+`upstream.lock.json` records upstream Git blob hashes; verification tolerates
+CRLF checkout conversion for source files, while `.gitattributes` requests LF.
+To upgrade, replace the files and hashes from one reviewed upstream revision,
+then run `--update` and inspect the resulting differences. Do not edit the
+vendored implementation to make a local comparison pass.
+
+The upstream MIT notice applies to this vendored code/schema. Sample game data
+retains the provenance and rights described in `samples/README.md`; this setup
+does not choose a license for the future .NET library.

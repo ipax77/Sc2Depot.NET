@@ -1,0 +1,31 @@
+{
+  "repository": "https://github.com/sc2-arcade-watcher/sc2-file-format-docs",
+  "revision": "47a4ad3951e36a66ecd78c12b98e0fd24a61e49f",
+  "schemaBuild": 96921,
+  "files": [
+    {
+      "path": "scripts/bsn_versioned.py",
+      "gitBlobSha": "f9bb77b4e09ba66d67dcd4e914123b9563455d41"
+    },
+    {
+      "path": "scripts/s2gs_summary.py",
+      "gitBlobSha": "1b4aeddb4e05fffa51868f7f1d44cc92266450c1"
+    },
+    {
+      "path": "scripts/bnet_cache.py",
+      "gitBlobSha": "ef9710f5ad3a439b405560ffdeabd3554ffb1c6a"
+    },
+    {
+      "path": "scripts/map_titles.py",
+      "gitBlobSha": "88d4465d1c9d7be72b65e571070a0deeca735a8c"
+    },
+    {
+      "path": "data/bsn-versioned-schema-96921.json",
+      "gitBlobSha": "bd1c8507581141c26dc95b447dd7376c9eab5512"
+    },
+    {
+      "path": "LICENSE-MIT",
+      "gitBlobSha": "f8ca34367301734e35a48bd7577882e3cc20a456"
+    }
+  ]
+}

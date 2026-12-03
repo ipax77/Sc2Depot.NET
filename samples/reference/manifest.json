@@ -1,0 +1,485 @@
+{
+  "formatVersion": 1,
+  "locale": "enUS",
+  "localization": "unresolved; no external files or caches",
+  "outputs": {
+    "25639752cdd284290d9178e4ea1cc5f037c8356c1f24a407140780ce01e35cbd.structure.json": "360cff3232dfe9311acb84ba80525d36cd0786af652d832de2276f8ceb6fec8a",
+    "25639752cdd284290d9178e4ea1cc5f037c8356c1f24a407140780ce01e35cbd.summary.json": "e4a2122169c3a709c4b819860d3dc9efd6655de5a255f1aecc7c8d24519b2d67",
+    "3f768a2ed1074eee803a8f36c27af55e207d3884bf9d4e20871f0f592a8660e3.structure.json": "24a0a77a79fa20ffd80cfb50b8f626b0533fa1b600dc85c005462d5fef945efd",
+    "3f768a2ed1074eee803a8f36c27af55e207d3884bf9d4e20871f0f592a8660e3.summary.json": "3896ed44b71e7567898b0f62c6091b9791f141270cfe2160a11cb7ebec7416b1",
+    "6ab32c79c67c3450b3e0652387c2b1956bfb9b074b0a976900bcd37e0fad2b50.structure.json": "6d96a0db652e54adc201ceef39dc928fc91cbdc8b007ada98c1b8b8669ae6b58",
+    "6ab32c79c67c3450b3e0652387c2b1956bfb9b074b0a976900bcd37e0fad2b50.summary.json": "2a345f29efc8f0284505dd4ceba1b03e9ea01b1d4ab1bf4594963fd65ad3602c",
+    "787155199d95d1e9434d1e15b160a32cd35d16049dd8d5f05ef8df67d3690803.structure.json": "ff3f5234d59c52bd870f45ef25dd96515809f6183a9a3f02609a383b55f9bf4f",
+    "787155199d95d1e9434d1e15b160a32cd35d16049dd8d5f05ef8df67d3690803.summary.json": "aeb0ab9b12f5200b99ea0f1367f22482dd8a75c2682fe332f0a69006f0385fed",
+    "f832a479883421a26422d27535e4ee726bbefd04315f43f47af34038336cff85.structure.json": "d19af3c1536bde90070d6ff7e52e762925076f40484fc18b2e73b432d3cfd230",
+    "f832a479883421a26422d27535e4ee726bbefd04315f43f47af34038336cff85.summary.json": "b6315d3c4ef662f7ee912d9260a4b8b130260ed852c86d0d847ed1a9ae2b8536"
+  },
+  "samples": [
+    {
+      "consumedBytes": 193046,
+      "file": "f832a479883421a26422d27535e4ee726bbefd04315f43f47af34038336cff85.s2gs",
+      "inflatedBytes": 193046,
+      "label": "eu-talv-example",
+      "namedJsonRoundtrip": true,
+      "rawRoundtrip": true,
+      "roots": [
+        {
+          "end": 108475,
+          "offset": 0,
+          "type": "Battlenet::S2Game::Summary::Data"
+        },
+        {
+          "end": 170193,
+          "offset": 108475,
+          "type": "Battlenet::Result::DefinitionListContainer"
+        },
+        {
+          "end": 170624,
+          "offset": 170193,
+          "type": "Battlenet::Result::PlayerListContainer"
+        },
+        {
+          "end": 171831,
+          "offset": 170624,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 177848,
+          "offset": 171831,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 179060,
+          "offset": 177848,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 180270,
+          "offset": 179060,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 181471,
+          "offset": 180270,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 182681,
+          "offset": 181471,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 183891,
+          "offset": 182681,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 185091,
+          "offset": 183891,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 188763,
+          "offset": 185091,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 189963,
+          "offset": 188763,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 193041,
+          "offset": 189963,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 193046,
+          "offset": 193041,
+          "type": "Battlenet::Result::InstanceListContainer"
+        }
+      ],
+      "sha256": "f832a479883421a26422d27535e4ee726bbefd04315f43f47af34038336cff85",
+      "unresolvedStringFiles": 13
+    },
+    {
+      "consumedBytes": 192685,
+      "file": "6ab32c79c67c3450b3e0652387c2b1956bfb9b074b0a976900bcd37e0fad2b50.s2gs",
+      "inflatedBytes": 192685,
+      "label": "us-commanders",
+      "namedJsonRoundtrip": true,
+      "rawRoundtrip": true,
+      "roots": [
+        {
+          "end": 108284,
+          "offset": 0,
+          "type": "Battlenet::S2Game::Summary::Data"
+        },
+        {
+          "end": 170002,
+          "offset": 108284,
+          "type": "Battlenet::Result::DefinitionListContainer"
+        },
+        {
+          "end": 170434,
+          "offset": 170002,
+          "type": "Battlenet::Result::PlayerListContainer"
+        },
+        {
+          "end": 171641,
+          "offset": 170434,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 177644,
+          "offset": 171641,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 178851,
+          "offset": 177644,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 180056,
+          "offset": 178851,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 181257,
+          "offset": 180056,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 182465,
+          "offset": 181257,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 183673,
+          "offset": 182465,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 184879,
+          "offset": 183673,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 188418,
+          "offset": 184879,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 189618,
+          "offset": 188418,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 192680,
+          "offset": 189618,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 192685,
+          "offset": 192680,
+          "type": "Battlenet::Result::InstanceListContainer"
+        }
+      ],
+      "sha256": "6ab32c79c67c3450b3e0652387c2b1956bfb9b074b0a976900bcd37e0fad2b50",
+      "unresolvedStringFiles": 13
+    },
+    {
+      "consumedBytes": 192926,
+      "file": "787155199d95d1e9434d1e15b160a32cd35d16049dd8d5f05ef8df67d3690803.s2gs",
+      "inflatedBytes": 192926,
+      "label": "eu-commanders",
+      "namedJsonRoundtrip": true,
+      "rawRoundtrip": true,
+      "roots": [
+        {
+          "end": 108474,
+          "offset": 0,
+          "type": "Battlenet::S2Game::Summary::Data"
+        },
+        {
+          "end": 170192,
+          "offset": 108474,
+          "type": "Battlenet::Result::DefinitionListContainer"
+        },
+        {
+          "end": 170623,
+          "offset": 170192,
+          "type": "Battlenet::Result::PlayerListContainer"
+        },
+        {
+          "end": 171830,
+          "offset": 170623,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 177834,
+          "offset": 171830,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 179041,
+          "offset": 177834,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 180251,
+          "offset": 179041,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 181452,
+          "offset": 180251,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 182662,
+          "offset": 181452,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 183872,
+          "offset": 182662,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 185078,
+          "offset": 183872,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 188650,
+          "offset": 185078,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 189850,
+          "offset": 188650,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 192921,
+          "offset": 189850,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 192926,
+          "offset": 192921,
+          "type": "Battlenet::Result::InstanceListContainer"
+        }
+      ],
+      "sha256": "787155199d95d1e9434d1e15b160a32cd35d16049dd8d5f05ef8df67d3690803",
+      "unresolvedStringFiles": 13
+    },
+    {
+      "consumedBytes": 192941,
+      "file": "25639752cdd284290d9178e4ea1cc5f037c8356c1f24a407140780ce01e35cbd.s2gs",
+      "inflatedBytes": 192941,
+      "label": "eu-pax-11256",
+      "namedJsonRoundtrip": true,
+      "rawRoundtrip": true,
+      "roots": [
+        {
+          "end": 108477,
+          "offset": 0,
+          "type": "Battlenet::S2Game::Summary::Data"
+        },
+        {
+          "end": 170195,
+          "offset": 108477,
+          "type": "Battlenet::Result::DefinitionListContainer"
+        },
+        {
+          "end": 170628,
+          "offset": 170195,
+          "type": "Battlenet::Result::PlayerListContainer"
+        },
+        {
+          "end": 171835,
+          "offset": 170628,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 177860,
+          "offset": 171835,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 179067,
+          "offset": 177860,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 180277,
+          "offset": 179067,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 181478,
+          "offset": 180277,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 182688,
+          "offset": 181478,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 183898,
+          "offset": 182688,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 185098,
+          "offset": 183898,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 188665,
+          "offset": 185098,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 189865,
+          "offset": 188665,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 192936,
+          "offset": 189865,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 192941,
+          "offset": 192936,
+          "type": "Battlenet::Result::InstanceListContainer"
+        }
+      ],
+      "sha256": "25639752cdd284290d9178e4ea1cc5f037c8356c1f24a407140780ce01e35cbd",
+      "unresolvedStringFiles": 13
+    },
+    {
+      "consumedBytes": 193012,
+      "file": "3f768a2ed1074eee803a8f36c27af55e207d3884bf9d4e20871f0f592a8660e3.s2gs",
+      "inflatedBytes": 193012,
+      "label": "eu-pax-11257",
+      "namedJsonRoundtrip": true,
+      "rawRoundtrip": true,
+      "roots": [
+        {
+          "end": 108476,
+          "offset": 0,
+          "type": "Battlenet::S2Game::Summary::Data"
+        },
+        {
+          "end": 170194,
+          "offset": 108476,
+          "type": "Battlenet::Result::DefinitionListContainer"
+        },
+        {
+          "end": 170626,
+          "offset": 170194,
+          "type": "Battlenet::Result::PlayerListContainer"
+        },
+        {
+          "end": 171833,
+          "offset": 170626,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 177854,
+          "offset": 171833,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 179064,
+          "offset": 177854,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 180274,
+          "offset": 179064,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 181475,
+          "offset": 180274,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 182685,
+          "offset": 181475,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 183895,
+          "offset": 182685,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 185095,
+          "offset": 183895,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 188729,
+          "offset": 185095,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 189929,
+          "offset": 188729,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 193007,
+          "offset": 189929,
+          "type": "Battlenet::Result::InstanceListContainer"
+        },
+        {
+          "end": 193012,
+          "offset": 193007,
+          "type": "Battlenet::Result::InstanceListContainer"
+        }
+      ],
+      "sha256": "3f768a2ed1074eee803a8f36c27af55e207d3884bf9d4e20871f0f592a8660e3",
+      "unresolvedStringFiles": 13
+    }
+  ],
+  "upstream": {
+    "files": [
+      {
+        "gitBlobSha": "f9bb77b4e09ba66d67dcd4e914123b9563455d41",
+        "path": "scripts/bsn_versioned.py"
+      },
+      {
+        "gitBlobSha": "1b4aeddb4e05fffa51868f7f1d44cc92266450c1",
+        "path": "scripts/s2gs_summary.py"
+      },
+      {
+        "gitBlobSha": "ef9710f5ad3a439b405560ffdeabd3554ffb1c6a",
+        "path": "scripts/bnet_cache.py"
+      },
+      {
+        "gitBlobSha": "88d4465d1c9d7be72b65e571070a0deeca735a8c",
+        "path": "scripts/map_titles.py"
+      },
+      {
+        "gitBlobSha": "bd1c8507581141c26dc95b447dd7376c9eab5512",
+        "path": "data/bsn-versioned-schema-96921.json"
+      },
+      {
+        "gitBlobSha": "f8ca34367301734e35a48bd7577882e3cc20a456",
+        "path": "LICENSE-MIT"
+      }
+    ],
+    "repository": "https://github.com/sc2-arcade-watcher/sc2-file-format-docs",
+    "revision": "47a4ad3951e36a66ecd78c12b98e0fd24a61e49f",
+    "schemaBuild": 96921
+  }
+}

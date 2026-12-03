@@ -1,0 +1,3 @@
+/tools/reference/upstream/** text eol=lf
+/tools/reference/upstream.lock.json text eol=lf
+/samples/reference/**/*.json text eol=lf
