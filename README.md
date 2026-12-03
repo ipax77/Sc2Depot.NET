@@ -4,10 +4,11 @@ Starting point for a standalone C#/.NET library that reads StarCraft II Battle.n
 game summaries (`.s2gs`). Created on 3 December 2026 from the Talv discussion,
 published format research, and live API/depot checks.
 
-**Status: .NET 10 engineering foundation and five real binary samples.** The
+**Status: .NET 10 engineering foundation and offline fixture verification.** The
 solution contains a library, MSTest tests, and a BenchmarkDotNet runner under
-shared quality gates. The library has no parser or public API yet; fixture
-verification and parsing follow in the [roadmap](roadmap.md).
+shared quality gates. MSTest verifies the five real inputs and their saved
+structural baselines. The library has no parser or public API yet; container
+reading is next in the [roadmap](roadmap.md).
 
 ## Start here
 
@@ -41,8 +42,18 @@ The test and benchmark classes have documented, type-scoped `CA1515` exceptions
 for MSTest's default discovery and BenchmarkDotNet's generated assembly access.
 CI runs the same checks on Windows and Linux, plus a benchmark smoke run.
 
-The initial MSTest smoke test loads the library and checks its target framework,
-verifying discovery and the project reference. S02 adds offline fixture validation.
+MSTest loads the library and checks its target framework, then verifies fixture
+inventory, input/replay hashes and sizes, saved API match hashes, and all ten
+baseline hashes. Structural checks load all 15 roots per fixture and compare
+their types with the reference manifest's contiguous byte spans and consumption
+records. These checks validate preserved evidence; they do not decode S2GS bytes
+or independently establish the recorded roundtrips or semantic interpretations.
+
+The test build copies fixtures into `Fixtures/` beside the test assembly. Loading
+uses `AppContext.BaseDirectory`, so no repository discovery or particular working
+directory is required. Missing or changed evidence fails the tests; no test
+downloads files, invokes Python, or regenerates expectations. See the
+[fixture harness](samples/README.md#net-fixture-verification) for details.
 
 List available benchmarks, then exercise the runner with a short smoke job:
 
@@ -65,6 +76,10 @@ Verify the separate Python reference baseline with Python 3.13.2 (no pip depende
 ```powershell
 python tools/reference/run.py
 ```
+
+CI runs this command in a separate Python reference job. The .NET build and test
+jobs do not require Python. Normal verification writes only ignored artifacts;
+baseline regeneration is an explicit, reviewed reference-tooling operation.
 
 The parser should eventually accept bytes or a stream and return game-summary
 data. Network fetching, API authentication, database ingestion and dsstats ratings

@@ -56,12 +56,22 @@ slice rather than expanding this document into a specification.
     Windows/Linux; a hosted run has not yet been observed. The smoke workload is
     runner validation, not a parser performance baseline.
 
-- [ ] **S02 — Fixture verification harness**
+- [x] **S02 — Fixture verification harness**
   - Outcome: load checked-in inputs and structural expectations from MSTest.
   - Done when: fixture integrity and baseline loading are checked offline without
     regenerating expected files or requiring Python for the .NET tests; the
     existing Python baseline verification remains a separate reference check.
-  - Evidence: —
+  - Evidence: [MSTest harness](tests/Sc2GameSummary.Tests/FixtureVerificationTests.cs),
+    [fixture loader](tests/Sc2GameSummary.Tests/Fixtures/FixtureFiles.cs), and
+    [usage and boundaries](samples/README.md#net-fixture-verification).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
+    passed with zero warnings/errors; formatting verification passed; all 12 tests
+    passed (11 fixture cases plus the foundation test), including from another
+    working directory. Temporary build-output corruption of an input/baseline
+    and removal of a baseline each produced the expected failure; restored copies
+    passed. The separate Python 3.13.2 check passed four upstream self-tests and
+    verified all 11 reference outputs without updating expectations. CI now runs
+    that check in an independent job; a hosted run has not yet been observed.
 
 - [ ] **S03 — ZpmC container reader**
   - Outcome: validate headers and inflate bounded payloads.

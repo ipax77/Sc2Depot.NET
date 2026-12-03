@@ -61,6 +61,33 @@ The `validation` entries in the input manifest retain the original acquisition-t
 checks; the new results are recorded separately in `reference/manifest.json`.
 Matching replay files are included for the two PAX samples below.
 
+## .NET fixture verification
+
+Run the offline MSTest harness after building the solution:
+
+```powershell
+dotnet test tests/Sc2GameSummary.Tests --configuration Release --no-build --filter FullyQualifiedName~FixtureVerificationTests
+```
+
+The test project copies the two manifests, five S2GS inputs, saved API responses,
+two paired replays, and ten reference outputs beside the test assembly. The
+test-only `FixtureFiles` helper reads this copy through `AppContext.BaseDirectory`
+and exposes JSON trees for subsequent parser comparison tests. It never writes
+expected data or falls back to repository files, network access, or Python.
+
+The harness checks the complete five-label inventory, input/replay SHA-256s and
+sizes, API match hashes, and byte-exact hashes for both baseline types. It loads
+the structural trees and checks all 15 root types against the reference manifest,
+requiring contiguous positive byte spans ending at the recorded consumed and
+inflated sizes. A missing file, changed byte, duplicate entry, or incomplete
+catalog fails validation. Baseline JSON stays UTF-8/LF via `.gitattributes` so
+hashes are stable across Windows and Linux checkouts.
+
+This verifies the integrity and consistency of saved evidence. ZpmC validation
+and decompression belong to S03, and comparing decoded C# trees belongs to S05.
+The separately run Python check still performs decoding and both roundtrips;
+the .NET harness only checks that those results are recorded as successful.
+
 ## Paired PAX replays
 
 | Replay | S2GS | API lobby |

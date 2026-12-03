@@ -4,6 +4,11 @@ Tested with **Python 3.13.2** on Windows. The runner requires Python 3.13 or
 newer. No pip packages, virtual environment, installed StarCraft II, credentials,
 or network access are needed. Python is development/test tooling only.
 
+CI runs this verification in its own Python job. The separate
+[.NET fixture harness](../../samples/README.md#net-fixture-verification) loads and
+checks the preserved inputs and baselines without invoking this runner. Neither
+the .NET runtime library nor its tests depend on Python.
+
 From the repository root:
 
 ```powershell
