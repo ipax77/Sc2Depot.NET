@@ -83,10 +83,12 @@ inflated sizes. A missing file, changed byte, duplicate entry, or incomplete
 catalog fails validation. Baseline JSON stays UTF-8/LF via `.gitattributes` so
 hashes are stable across Windows and Linux checkouts.
 
-This verifies the integrity and consistency of saved evidence. ZpmC validation
-and decompression belong to S03, and comparing decoded C# trees belongs to S05.
-The separately run Python check still performs decoding and both roundtrips;
-the .NET harness only checks that those results are recorded as successful.
+This verifies the integrity and consistency of saved evidence. Separate S03
+tests validate and inflate containers. S05 structural tests decode all five
+fixtures and compare every serialized value with these unchanged baselines,
+including root types, contiguous spans, and exact consumption. They require no
+Python and never replace expected files. The separately run Python check still
+performs both roundtrips; C# encoding remains outside the current scope.
 
 ## Paired PAX replays
 

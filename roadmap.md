@@ -108,13 +108,28 @@ slice rather than expanding this document into a specification.
     are embedded; no runtime package was added. The schema provides no client
     defaults: absent fields remain explicit, with support for supplied typed
     defaults. Complete structural comparison and decoder benchmarks remain S05.
+    Implementation commit: `44feb66`.
 
-- [ ] **S05 — Complete structural decoding**
+- [x] **S05 — Complete structural decoding**
   - Outcome: decode the complete S2GS root sequence before interpreting it.
   - Done when: all five fixtures match structural reference data, root boundaries,
     and exact input consumption (currently 15 roots per fixture). Record full
     decoding time and allocation baselines.
-  - Evidence: —
+  - Evidence: [sequence reader](src/Sc2GameSummary/Bsn/S2gsStructuralReader.cs),
+    [structural tests](tests/Sc2GameSummary.Tests/S2gsStructuralReaderTests.cs),
+    [contract](docs/BSN_DECODER.md#complete-s2gs-sequence-s05), and
+    [decoding measurements](docs/BENCHMARKS.md#s05-initial-structural-measurement--3-december-2026).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
+    passed with zero warnings/errors; formatting verification passed; all 140
+    MSTest cases passed. All five complete trees match the unchanged structural
+    references, all 15 root types/spans per fixture, and exact input consumption.
+    Sequence tests cover missing/truncated roots, invalid suffixes, variable root
+    counts, cumulative limits, and optional schema bounds. BenchmarkDotNet ShortRun
+    completed ten structural measurements and five container comparisons:
+    payload decoding means 17.02–17.73 ms / 17.80–17.82 MiB; inflation plus decoding
+    17.16–17.83 ms / 17.98–18.00 MiB. These are preliminary warm-schema managed
+    allocation/time baselines; container allocations are unchanged. The existing
+    CI wildcard includes the new benchmarks; a hosted run has not yet been observed.
 
 - [ ] **S06 — Typed summary models**
   - Outcome: expose map, player, and result data through byte/stream parsing

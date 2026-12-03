@@ -4,13 +4,14 @@ Starting point for a standalone C#/.NET library that reads StarCraft II Battle.n
 game summaries (`.s2gs`). Created on 3 December 2026 from the Talv discussion,
 published format research, and live API/depot checks.
 
-**Status: bounded ZpmC inflation and an internal schema-driven BSN decoder.** The
+**Status: complete internal structural decoding of the five preserved S2GS fixtures.** The
 solution contains a library, MSTest tests, and a BenchmarkDotNet runner under
 shared quality gates. MSTest verifies the five real inputs and their saved
 structural baselines. An internal container reader validates headers, inflates
 bounded payloads, and rejects incomplete or trailing compressed data. The BSN
-decoder handles individual typed values using the embedded pinned schema. Complete
-structural fixture comparison and the public summary API follow in the [roadmap](roadmap.md).
+decoder reads the full root sequence using the embedded pinned schema. Every
+serialized value, root boundary, and consumed byte count matches the saved
+structural references. The public summary API follows in the [roadmap](roadmap.md).
 
 ## Start here
 
@@ -71,7 +72,13 @@ explicit defaults, unknown fields/variants, zero-byte Null choices, malformed
 values, and independent schema-bound/resource policies. The pinned schema and
 its license are embedded in the library; see [third-party notices](THIRD-PARTY-NOTICES.md).
 The schema has no client default values, so unresolved defaults are preserved
-explicitly. Full C# structural comparison remains S05 work.
+explicitly. `S2gsStructuralReader` reads the three required leading roots, then
+instance-list roots until end-of-input, using one cumulative decoder budget.
+The structural tests compare every decoded value directly with the unchanged
+Python JSON, including all 15 root types/spans and exact consumption per fixture.
+Malformed sequences, incomplete roots, variable root counts, and shared limits
+have additional coverage. JSON comparison is test-only; the library retains raw
+nodes and bytes without adding a JSON export API or interpreting game semantics.
 
 List available benchmarks, then exercise the runner with a short smoke job:
 
@@ -89,7 +96,14 @@ I/O. Run a short measurement or omit `--job Short` for the default full job:
 dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*ContainerBenchmarks*' --job Short --artifacts artifacts/benchmarks/s03
 ```
 
-See [container measurements](docs/BENCHMARKS.md) for the initial results and their
+Measure full structural decoding with a warm schema, excluding file I/O:
+
+```powershell
+dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' --job Short --artifacts artifacts/benchmarks/s05
+```
+
+`DecodePayload` measures BSN decoding alone; `InflateAndDecode` also includes the
+container reader. See [measurements](docs/BENCHMARKS.md) for the results and their
 limits. CI executes all benchmarks as Dry smoke jobs. Reports are ignored
 under `artifacts/`; the default `BenchmarkDotNet.Artifacts/` directory is also ignored.
 Package restore needs NuGet access or a populated package cache; the runtime

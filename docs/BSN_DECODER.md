@@ -1,9 +1,9 @@
-# BSN decoder contract (S04)
+# BSN decoder contract (S04–S05)
 
 The internal `BsnSchema`, `BsnDecoder`, and node types implement one-value decoding
-against an explicit catalog. They do not yet drive the complete S2GS root sequence
-or project nodes to the saved structural JSON. Those comparisons and full-decoding
-benchmarks belong to S05; the public summary API belongs to S06.
+against an explicit catalog. `S2gsStructuralReader` drives the complete S2GS root
+sequence, and tests compare its trees directly with the saved structural JSON.
+The public summary API belongs to S06.
 
 ## Schema selection and distribution
 
@@ -116,7 +116,35 @@ Malformed data and exceeded limits throw `InvalidDataException` with a byte
 offset. Invalid decoder configuration/type IDs throw argument exceptions; invalid
 schema definitions throw `InvalidDataException`. On decode failure, discard the
 decoder: its cursor/budget is not rolled back. Successful one-value reads do not
-require end-of-input; S05 will verify complete root-sequence consumption.
+require end-of-input; the complete root-sequence reader does.
+
+## Complete S2GS sequence (S05)
+
+`S2gsStructuralReader.Read` validates and inflates one complete ZpmC container,
+then decodes its entire payload. `ReadPayload` accepts already inflated memory.
+Both use the pinned `Battlenet_Client` catalog and resolve the root types by name:
+Summary::Data, Result::DefinitionListContainer, Result::PlayerListContainer,
+then zero or more Result::InstanceListContainer roots until end-of-input.
+The first three roots are mandatory. The current corpus has twelve instance
+lists, but their count is not hard-coded or interpreted as a player count.
+
+The returned `S2gsStructure` retains the payload, ordered roots, and consumed byte
+count. Root and nested node offsets are relative to the inflated payload. `Read`
+retains an owned inflated buffer; `ReadPayload` and its nodes borrow caller memory,
+which must remain unchanged. No schema defaults or game semantics are invented.
+
+One decoder shares its work budget across all roots; the root list is consequently
+bounded by the node budget. The input byte limit is also the inflation limit,
+checked before allocating that buffer. The compressed-container limit is separate
+and defaults to 16 MiB. Schema bounds remain optional and resource limits always
+apply. Incomplete mandatory roots, malformed/truncated later roots, and invalid
+trailing bytes throw `InvalidDataException`; no partially decoded result escapes.
+
+BSN roots carry no type identifier or sequence terminator. A trailing valid
+instance-list encoding is another root. Likewise, truncation exactly at an
+instance boundary cannot be detected from BSN alone; the ZpmC length/checksum and
+the independent fixture boundary/count expectations provide additional checks.
+Structs with the same wire shape cannot be distinguished by their intended name.
 
 ## Validation boundary
 
@@ -126,4 +154,12 @@ defaults, known Null choices, unknown nested fields and variants, invalid tags a
 ordering, and resource limits in both bounds modes. The real pinned Watcher
 variant is also exercised synthetically, and the embedded schema's SHA-256 is
 checked. The separate Python reference check still validates the preserved corpus.
-S04 does not establish agreement between complete C# trees and those baselines.
+S05 compares every serialized value in all five C# trees to the unchanged named
+JSON baselines, with exact root names, spans, and total consumption. The test-only
+comparator handles arrays, structs, choices, optionals, enum names/numbers, byte
+representations, and scalars without regenerating reference output. Every visited
+node's wire bytes match its payload slice. Separate sequence tests cover missing
+mandatory roots, varying instance counts, invalid suffixes, truncation inside each
+real root, and cumulative budgets. This establishes structural agreement for the
+current corpus, not independent correctness of semantic views or unrepresented
+historical/observer cases. See [full-decoding benchmarks](BENCHMARKS.md).
