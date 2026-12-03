@@ -19,7 +19,8 @@ The API may change during preview; see the [release policy](docs/RELEASE_READINE
 Source builds also include the unreleased [plain-BSN map-header reader](docs/MAP_HEADERS.md)
 and [CLI export](docs/CLI.md) for `.s2mh` files; these features are not in the
 published `0.1.0-preview.1` packages. Source builds also add the
-[map-information decoder](docs/MAP_INFO.md) and CLI export for `.s2mi` files.
+[map-information decoder](docs/MAP_INFO.md) and CLI export for `.s2mi` files,
+and [matchmaker-header decoding](docs/MATCHMAKER_HEADERS.md) and CLI export for `.s2qh`.
 
 ## Features
 
@@ -63,6 +64,7 @@ extension (case-insensitive):
 ```powershell
 dotnet run --project src/Sc2Depot.Cli -- map.s2mh > map.json
 dotnet run --project src/Sc2Depot.Cli -- map.s2mi > info.json
+dotnet run --project src/Sc2Depot.Cli -- queue.s2qh > queue.json
 ```
 
 Use `--format s2mh` or `--format s2mi` for renamed files or binary stdin; bare `-`

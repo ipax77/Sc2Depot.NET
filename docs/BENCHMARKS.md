@@ -387,3 +387,48 @@ borrowed case), even reversing the expected owned/borrowed ordering in that case
 These are preliminary allocation/time observations, not a speedup, regression
 threshold, cold-start result, stream benchmark, or throughput promise.
 Generated reports remain ignored under `artifacts/benchmarks/s13/`.
+
+## S15 matchmaker-header decoding — 3 December 2026
+
+`MatchmakerHeaderBenchmarks` compares borrowed single-root BSN decoding with the
+public owned S2QH byte overload for all four preserved fixtures. Setup checks
+hashes, sizes and complete consumption and warms the schema. File I/O, schema
+loading, linked resources, localization resolution and JSON export are excluded.
+Shared BSN, S2GS, S2MH and S2MI parsing logic is unchanged.
+
+```powershell
+dotnet run --project benchmarks/Sc2Depot.Benchmarks --configuration Release --no-build -- --filter '*MatchmakerHeaderBenchmarks*' '*MapHeaderBenchmarks*' --job Short --artifacts artifacts/benchmarks/s15
+```
+
+All 16 ShortRun measurements completed on Windows 11 / Intel i9-12900K,
+SDK 10.0.403 / .NET 10.0.15 x64 RyuJIT with BenchmarkDotNet 0.15.8, one launch,
+three warmups and three measurement iterations. Local worker communication
+required running outside the sandbox; NuGet audit lookup was disabled for the
+benchmark's generated build (`$env:NuGetAudit = 'false'`).
+
+| S15 fixture | Borrowed mean | Public owned mean | Borrowed allocated | Public allocated |
+| --- | ---: | ---: | ---: | ---: |
+| `commander-settings` | 118.11 µs | 129.81 µs | 419.29 KiB | 433.57 KiB |
+| `eu-smallest` | 17.71 µs | 20.91 µs | 64.59 KiB | 74.63 KiB |
+| `eu-tournament` | 62.39 µs | 60.54 µs | 157.30 KiB | 168.45 KiB |
+| `us-large-map-pool` | 3.407 ms | 3.425 ms | 7,755.21 KiB | 7,839.86 KiB |
+
+The established S2MH comparison means (borrowed/public) were 271.251/298.164 µs,
+7.861/8.747 µs, 7.402/8.545 µs and 25.947/25.363 ms in S11 table order. Seven
+allocation measurements matched the recorded S11/S13 values at reported precision.
+The large borrowed case reported 26,881.42 KiB against the recorded 25,667.39 KiB;
+its public owned case remained 26,110.52 KiB. A separate repeat is recorded below.
+
+Repeating all four borrowed S2MH operations with `--filter
+'*MapHeaderBenchmarks.DecodeBorrowedPayload*' --job Short` restored the large
+case's 25,667.39 KiB measurement; all four matched the recorded allocations.
+Repeat means were 299.521 µs, 7.433 µs, 7.787 µs and 23.212 ms. The initial
+allocation difference was not reproduced; its cause has not been established.
+These short runs do not establish an allocation or timing regression.
+
+These are preliminary warm-schema measurements, not a speedup or regression
+threshold. Wide timing intervals (including ±206.595 µs for the public tournament
+case) prevent ranking similar timings. Allocations cover the retained tree and
+temporary decoding work, not peak memory or input size. No cold-start, stream or
+CLI throughput claim is made. Reports remain ignored under
+`artifacts/benchmarks/s15/` and `artifacts/benchmarks/s15-repeat/`.

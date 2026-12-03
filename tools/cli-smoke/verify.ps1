@@ -199,5 +199,39 @@ foreach ($case in @(
     $result = Invoke-Cli -Arguments $case.Arguments
     Require ($result.Code -eq $case.Code -and $result.Out -eq '' -and $result.Err.Length -gt 0) 'S2MI failure exit/stream contract differs.'
 }
-Write-Output "Verified CLI package (seven summaries, four map headers, four map information files, raw/stdin exports and format selection): $package"
+$queueDirectory = Join-Path $repoRoot 'samples/matchmaker-headers'
+$queueManifest = Get-Content -LiteralPath (Join-Path $queueDirectory 'manifest.json') -Raw | ConvertFrom-Json
+Require ($queueManifest.samples.Count -eq 4) 'Expected four matchmaker-header fixtures.'
+foreach ($sample in $queueManifest.samples) {
+    $queuePath = Join-Path $queueDirectory $sample.file
+    $result = Invoke-Cli -Arguments @('--compact', $queuePath)
+    Require ($result.Code -eq 0 -and $result.Err -eq '') "S2QH export failed: $($result.Err)"
+    $json = $result.Out | ConvertFrom-Json -Depth 512
+    Require ($json.formatVersion -eq 1 -and $json.matchmakerHeader.id -ceq [string] $sample.observed.handle.m_id -and
+        $json.matchmakerHeader.version -ceq [string] $sample.observed.handle.m_version -and
+        $json.matchmakerHeader.maps.Count -eq $sample.observed.mapCount -and
+        $json.matchmakerHeader.consumedBytes -eq $sample.bytes) 'Incomplete S2QH JSON.'
+    Require ($json.matchmakerHeader.PSObject.Properties.Name -cnotcontains 'raw') 'Unexpected complete raw S2QH.'
+    $queueRaw = Invoke-Cli -Arguments @('--format', 's2qh', '--raw', '--compact', '-') -InputFile $queuePath
+    Require ($queueRaw.Code -eq 0 -and $queueRaw.Err -eq '') 'Raw S2QH stdin export failed.'
+    $rawBytes = [Convert]::FromBase64String(($queueRaw.Out | ConvertFrom-Json -Depth 512).matchmakerHeader.raw.wireBytes)
+    Require ([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($rawBytes)).ToLowerInvariant() -ceq $sample.sha256) 'Raw S2QH differs from original input.'
+}
+$uppercaseQueuePath = Join-Path $runRoot 'queue.S2QH'
+[IO.File]::Copy((Join-Path $queueDirectory $queueManifest.samples[0].file), $uppercaseQueuePath)
+$uppercaseQueue = Invoke-Cli -Arguments @('--compact', $uppercaseQueuePath)
+Require ($uppercaseQueue.Code -eq 0 -and $uppercaseQueue.Err -eq '') 'Uppercase S2QH selection failed.'
+$renamedQueuePath = Join-Path $runRoot 'queue.bin'
+[IO.File]::Copy($uppercaseQueuePath, $renamedQueuePath)
+$explicitQueue = Invoke-Cli -Arguments @('--format', 'S2QH', '--compact', $renamedQueuePath)
+Require ($explicitQueue.Code -eq 0 -and $explicitQueue.Err -eq '' -and $explicitQueue.Out -ceq $uppercaseQueue.Out) 'Explicit S2QH selection differs.'
+foreach ($case in @(
+    @{ Arguments = @('--allow-legacy-trailing-byte', $uppercaseQueuePath); Code = 2 },
+    @{ Arguments = @('--format', 's2qh', '--format', 's2qh', '-'); Code = 2 },
+    @{ Arguments = @('--format', 's2qh', '-'); Code = 1 },
+    @{ Arguments = @((Join-Path $runRoot 'missing.s2qh')); Code = 1 })) {
+    $result = Invoke-Cli -Arguments $case.Arguments
+    Require ($result.Code -eq $case.Code -and $result.Out -eq '' -and $result.Err.Length -gt 0) 'S2QH failure exit/stream contract differs.'
+}
+Write-Output "Verified CLI package (seven summaries, four map headers, four map information files, four matchmaker headers, raw/stdin exports and format selection): $package"
 Write-Output "SHA-256: $((Get-FileHash -LiteralPath $package).Hash.ToLowerInvariant())"

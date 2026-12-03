@@ -111,3 +111,18 @@ universal historical support. ZpmC-wrapped map information is unsupported, the
 CLI now exports S2MI in S14 source builds, and published `0.1.0-preview.1` lacks
 these additions.
 See [the API contract](MAP_INFO.md) and repository `samples/map-info/README.md`.
+
+## S2QH matchmaker headers (S15, unreleased)
+
+Source builds add `MatchmakerHeaderParser` and CLI export using the pinned
+`Battlenet_Client` catalog. Four hash-preserved cache fixtures cover small and
+large map pools, commander settings and enabled tournaments (1–180 map entries).
+Both public overloads match all pinned reference nodes, including floats. Queue
+metadata, raw configuration, duplicate lists, unknown fields and unresolved S2QL
+references remain intact. All trailing data and ZpmC wrappers are rejected.
+
+This is structural reference agreement, not independent semantic evidence,
+live matchmaking verification or universal build compatibility. Published
+`0.1.0-preview.1` does not include these additions. See
+[the API contract](MATCHMAKER_HEADERS.md) and repository
+`samples/matchmaker-headers/README.md`.

@@ -4,8 +4,9 @@
 [Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET), providing offline .NET 10
 readers for StarCraft II Battle.net depot files. This source build supports game
 summaries (`.s2gs`), plain-BSN map headers (`.s2mh`), map information (`.s2mi`),
-and caller-supplied localization tables (`.s2ml`). Matchmaker headers remain a future extension.
-Maintained by `ipax77`. S2MH and S2MI support are unreleased and not in the published
+and caller-supplied localization tables (`.s2ml`). Source builds also decode [S2QH matchmaker headers](docs/MATCHMAKER_HEADERS.md)
+with complete raw data and unresolved localization references.
+Maintained by `ipax77`. S2MH, S2MI and S2QH support are unreleased and not in the published
 `0.1.0-preview.1`; local validation retains that base version until the maintainer
 chooses a new release version. These local artifacts must not replace the published package.
 It has no third-party runtime package dependencies and does not require Python,

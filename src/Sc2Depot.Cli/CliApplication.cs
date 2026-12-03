@@ -5,14 +5,14 @@ namespace Sc2Depot.Cli;
 internal static class CliApplication
 {
     private const string Help = """
-        Usage: sc2depot [--format s2gs|s2mh|s2mi] [--raw] [--compact] [--strict]
+        Usage: sc2depot [--format s2gs|s2mh|s2mi|s2qh] [--raw] [--compact] [--strict]
                        [--allow-legacy-trailing-byte] [--] <file|->
 
-        Export one S2GS summary, plain-BSN S2MH header or S2MI map information file.
-        Select the format by file extension (.s2gs, .s2mh or .s2mi, case-insensitive).
+        Export one S2GS summary, plain-BSN S2MH header, S2MI map information or S2QH matchmaker header.
+        Select the format by file extension (.s2gs, .s2mh, .s2mi or .s2qh, case-insensitive).
         Use - for binary stdin (defaults to S2GS); select other formats with --format.
 
-          --format    Override the extension with s2gs, s2mh or s2mi, including for stdin.
+          --format    Override the extension with s2gs, s2mh, s2mi or s2qh, including for stdin.
           --raw       Include complete decoded roots and their original wire bytes.
           --compact   Write compact JSON instead of indented JSON.
           --strict    Enforce the pinned schema's bounds and string validity.
@@ -64,7 +64,7 @@ internal static class CliApplication
                     case "--format":
                         if (format is not null || index + 1 >= args.Length || !TryFormat(args[index + 1], out format))
                         {
-                            error.WriteLine("Specify --format once with s2gs, s2mh or s2mi. Use --help for usage.");
+                            error.WriteLine("Specify --format once with s2gs, s2mh, s2mi or s2qh. Use --help for usage.");
                             return 2;
                         }
 
@@ -105,7 +105,7 @@ internal static class CliApplication
                 }
                 else if (!TryFormat(extension.StartsWith('.') ? extension[1..] : extension, out format))
                 {
-                    error.WriteLine("Cannot select a format: use a .s2gs, .s2mh or .s2mi file, or specify --format s2gs|s2mh|s2mi.");
+                    error.WriteLine("Cannot select a format: use a .s2gs, .s2mh, .s2mi or .s2qh file, or specify --format s2gs|s2mh|s2mi|s2qh.");
                     return 2;
                 }
             }
@@ -142,7 +142,8 @@ internal static class CliApplication
     {
         format = value.Equals("s2gs", StringComparison.OrdinalIgnoreCase) ? "s2gs"
             : value.Equals("s2mh", StringComparison.OrdinalIgnoreCase) ? "s2mh"
-            : value.Equals("s2mi", StringComparison.OrdinalIgnoreCase) ? "s2mi" : null;
+            : value.Equals("s2mi", StringComparison.OrdinalIgnoreCase) ? "s2mi"
+            : value.Equals("s2qh", StringComparison.OrdinalIgnoreCase) ? "s2qh" : null;
         return format is not null;
     }
 
@@ -154,6 +155,7 @@ internal static class CliApplication
                 StrictSchemaBounds = strict,
                 AllowLegacyTrailingByte = allowLegacyTrailingByte,
             }), raw, compact),
+            "s2qh" => DepotJson.Serialize(MatchmakerHeaderParser.Parse(input, new() { StrictSchemaBounds = strict }), raw, compact),
             "s2mh" => DepotJson.Serialize(MapHeaderParser.Parse(input, new() { StrictSchemaBounds = strict }), raw, compact),
             _ => DepotJson.Serialize(GameSummaryParser.Parse(input, new() { StrictSchemaBounds = strict }), raw, compact),
         };

@@ -10,6 +10,7 @@
 *.s2gs binary
 *.s2mh binary
 *.s2mi binary
+*.s2qh binary
 *.SC2Replay binary
 /samples/views/*.json text eol=lf
 /samples/localization/*.json text eol=lf
@@ -18,3 +19,4 @@
 /samples/release-readiness/*.json text eol=lf
 /samples/map-headers/*.json text eol=lf
 /samples/map-info/*.json text eol=lf
+/samples/matchmaker-headers/*.json text eol=lf

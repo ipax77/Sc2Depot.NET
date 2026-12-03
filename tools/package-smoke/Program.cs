@@ -120,7 +120,25 @@ foreach (JsonElement entry in infoManifest.RootElement.GetProperty("samples").En
 }
 
 Require(informationFiles == 4, "Missing packaged-consumer S2MI cases.");
-Console.WriteLine($"Packed consumer passed: {summaries} real summaries, {headers} map headers, {informationFiles} map information files, six observer roles, 128 co-op and 128 historical build events, embedded schema/licenses, and stream ownership.");
+string queueDirectory = Path.Combine(fixtures, "matchmaker-headers");
+using JsonDocument queueManifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(queueDirectory, "manifest.json")));
+int queues = 0;
+foreach (JsonElement entry in queueManifest.RootElement.GetProperty("samples").EnumerateArray())
+{
+    byte[] bytes = File.ReadAllBytes(Path.Combine(queueDirectory, entry.GetProperty("file").GetString()!));
+    MatchmakerHeader header = MatchmakerHeaderParser.Parse(bytes, new() { MaxInputBytes = bytes.Length });
+    JsonElement observed = entry.GetProperty("observed");
+    Require(header.ConsumedBytes == bytes.Length && header.Raw.WireBytes.Span.SequenceEqual(bytes), "Packaged S2QH byte preservation failed.");
+    Require(header.Id == observed.GetProperty("handle").GetProperty("m_id").GetInt64()
+        && header.Version == observed.GetProperty("handle").GetProperty("m_version").GetInt64()
+        && header.Maps.Count == observed.GetProperty("mapCount").GetInt32(), "Packaged S2QH metadata failed.");
+    using MemoryStream stream = new(bytes);
+    Require(MatchmakerHeaderParser.Parse(stream).ConsumedBytes == header.ConsumedBytes && stream.CanRead, "S2QH stream API/ownership failed.");
+    queues++;
+}
+
+Require(queues == 4, "Missing packaged-consumer S2QH cases.");
+Console.WriteLine($"Packed consumer passed: {summaries} real summaries, {headers} map headers, {informationFiles} map information files, {queues} matchmaker headers, six observer roles, 128 co-op and 128 historical build events, embedded schema/licenses, and stream ownership.");
 Console.WriteLine($"Loaded package assembly: {assembly.Location}");
 
 static void Require(bool condition, string message)

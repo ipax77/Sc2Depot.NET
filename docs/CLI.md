@@ -1,14 +1,14 @@
 # Sc2Depot CLI
 
 `Sc2Depot.Cli` is an offline .NET tool for exporting StarCraft II `.s2gs`
-game summaries, plain-BSN `.s2mh` map headers and `.s2mi` map information to JSON.
+game summaries, plain-BSN `.s2mh` map headers, `.s2mi` map information and `.s2qh` matchmaker headers to JSON.
 It requires the .NET 10 runtime; building and installing with `dotnet tool`
 requires the .NET 10 SDK.
 Preview `0.1.0-preview.1` is
 [published on NuGet](https://www.nuget.org/packages/Sc2Depot.Cli/0.1.0-preview.1).
 
 Part of [Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET). The installed
-command is `sc2depot`. S2MH/S2MI export and format selection are unreleased source-build
+command is `sc2depot`. S2MH/S2MI/S2QH export and format selection are unreleased source-build
 features; the published `0.1.0-preview.1` tool exports S2GS summaries only. Local
 package validation retains that base version; choose a new version before publication.
 
@@ -33,7 +33,7 @@ package separately is unnecessary.
 ## Usage
 
 ```text
-sc2depot [--format s2gs|s2mh|s2mi] [--raw] [--compact] [--strict]
+sc2depot [--format s2gs|s2mh|s2mi|s2qh] [--raw] [--compact] [--strict]
          [--allow-legacy-trailing-byte] [--] <file|->
 sc2depot --help
 sc2depot --version
@@ -45,22 +45,24 @@ sc2depot --raw --compact match.s2gs > match.raw.json
 sc2depot map.s2mh > map.json
 sc2depot --raw --compact map.s2mh > map.raw.json
 sc2depot --format s2mh downloaded-header.bin > map.json
+sc2depot queue.s2qh > queue.json
+sc2depot --raw --compact queue.s2qh > queue.raw.json
 sc2depot map.s2mi > info.json
 sc2depot --raw --compact map.s2mi > info.raw.json
 sc2depot --allow-legacy-trailing-byte legacy.s2mi > legacy.json
 sc2depot -- --filename-starting-with-dashes.s2gs
 ```
 
-The final file extension selects `.s2gs`, `.s2mh` or `.s2mi`, case-insensitively. The CLI
+The final file extension selects `.s2gs`, `.s2mh`, `.s2mi` or `.s2qh`, case-insensitively. The CLI
 does not guess from the bytes or retry another decoder after a parse error.
 Missing or unsupported extensions are usage errors unless `--format s2gs`,
-`--format s2mh` or `--format s2mi` is supplied. This explicit option overrides the
+`--format s2mh`, `--format s2mi` or `--format s2qh` is supplied. This explicit option overrides the
 extension; format values are also case-insensitive. Specify it at most once, before `--`.
 The `--` marker makes subsequent arguments literal paths, not options.
 
 Use `-` as the input path to consume binary standard input. For compatibility,
 bare `-` defaults to S2GS; use `--format s2mh -` for a map header or
-`--format s2mi -` for map information. For example,
+`--format s2mi -` for map information or `--format s2qh -` for a matchmaker header. For example,
 in a POSIX shell:
 
 ```sh
@@ -169,3 +171,24 @@ four real map headers and four real map-information files, raw export, binary st
 legacy suffix preservation, case-insensitive extensions,
 explicit format overrides, help/version, and failure exit codes. CI runs it on
 Windows and Linux. It does not publish or install a global tool.
+
+## S2QH matchmaker-header export (S15, unreleased)
+
+S2QH output uses `{ "formatVersion": 1, "matchmakerHeader": { ... } }`.
+It includes queue region/ID/version, program and premade-team FourCCs, team counts,
+stored flags, unresolved name/short-name/description references, locale/file slots,
+map entries with complete links/deltas, tags, definition handles, visual files,
+and stored tournament/commander configurations. Integers use decimal strings;
+FourCCs retain NULs; bytes use base64. Missing values remain null.
+
+`--raw` adds `matchmakerHeader.raw`, including every configuration field, unknown
+value, missing-field record, exact span and original wire byte. Its root
+`wireBytes` reconstructs the complete original input. Raw floating-point fields
+use the existing JSON convention (finite numbers or named nonfinite strings);
+wire bytes preserve exact IEEE bits. Ordinary output omits the complete root.
+
+S2QL handles remain unresolved; the CLI neither downloads nor decodes those
+localization files. Stored active/tournament settings are not live service state.
+Only plain BSN is supported; all suffixes and additional roots are rejected.
+`--strict` enables pinned schema bounds; `--allow-legacy-trailing-byte` remains
+S2MI-only and is a usage error with S2QH. See [the API contract](https://github.com/ipax77/Sc2Depot.NET/blob/main/docs/MATCHMAKER_HEADERS.md).

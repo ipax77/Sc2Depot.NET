@@ -144,6 +144,7 @@ python -B tools/reference/verify_views.py
 python -B tools/reference/verify_release_fixture.py
 python -B tools/reference/verify_map_headers.py
 python -B tools/reference/verify_map_info.py
+python -B tools/reference/verify_matchmaker_headers.py
 ```
 
 These commands are manual development checks, outside automatic CI. Run them
@@ -164,6 +165,9 @@ S13 adds four S2MI fixtures and complete public byte/stream comparisons, includi
 a preserved legacy suffix. The separate S2MI reference check verifies both root
 roundtrips with the original suffix appended; see [the evidence](samples/map-info/README.md).
 The isolated package consumer exercises all four S2MI files as well.
+S15 adds four S2QH fixtures with full byte/stream tree comparisons, both reference
+roundtrips, library package consumption and installed CLI export checks. See
+[matchmaker-header evidence](samples/matchmaker-headers/README.md).
 The .NET build and test
 jobs do not require Python. Normal verification writes only ignored artifacts;
 baseline regeneration is an explicit, reviewed reference-tooling operation.

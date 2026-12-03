@@ -13,6 +13,17 @@ publication remains a manual maintainer action.
 
 ## Agreed identity and policy
 
+### Unreleased S15 matchmaker-header support
+
+Source builds add `MatchmakerHeaderParser`, `MatchmakerHeaderParseOptions` and
+`MatchmakerHeader`, plus CLI extension selection and `--format s2qh`. The
+[API contract](MATCHMAKER_HEADERS.md) describes the pinned catalog, bounded
+single-root decoding, owned input, raw fidelity and unresolved S2QL references.
+Four preserved real headers have full reference comparisons and byte-exact
+roundtrips. Isolated package-consumer and installed-tool checks exercise all four.
+Package versions remain unchanged; choose a new version before publication.
+No package publication is part of S15. Validation evidence is in the roadmap.
+
 ### Unreleased S11 source changes
 
 Source builds add `MapHeaderParser`, `MapHeaderParseOptions`, `MapHeader`, and

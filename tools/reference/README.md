@@ -152,3 +152,11 @@ Run `python -B tools/reference/verify_map_info.py` for the separate offline S2MI
 check. It verifies the four preserved inputs, pinned catalog identity, full trees,
 root boundaries, exact legacy suffix and both roundtrips with the suffix retained.
 See [fixture provenance and baseline policy](../../samples/map-info/README.md).
+
+## S15 matchmaker headers
+
+Run `python -B tools/reference/verify_matchmaker_headers.py` for four preserved
+S2QH inputs, pinned catalog identity, full trees, exact consumption and both
+byte-exact roundtrips. Normal validation is offline and leaves expectations
+unchanged. Explicit `--update` only replaces this corpus's structural JSON and
+reference manifest. See [provenance and policy](../../samples/matchmaker-headers/README.md).

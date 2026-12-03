@@ -1,0 +1,333 @@
+{
+  "$roots": [
+    {
+      "$type": "Battlenet::MatchMaker::Header",
+      "value": {
+        "HeaderBase": {
+          "m_active": true,
+          "m_aiDifficultyRuleConfig": null,
+          "m_alliedCommanderSettings": null,
+          "m_allowLeavers": true,
+          "m_allowedGroupTypeList": [],
+          "m_allowsArrangedTeams": true,
+          "m_computerTeamCount": 1,
+          "m_countLeavers": false,
+          "m_cutoffs": null,
+          "m_decrementLeaveCount": false,
+          "m_definitionHandleList": [
+            {
+              "m_id": 3001,
+              "m_nameSpace": 999
+            }
+          ],
+          "m_description": {
+            "m_colorHint": null,
+            "m_fileIndex": 0,
+            "m_id": 2
+          },
+          "m_draftDefinitionHandleList": [],
+          "m_forbiddenLicenses": [],
+          "m_gameCountRuleConfig": null,
+          "m_icon": {
+            "m_height": 4,
+            "m_left": 0,
+            "m_top": 1,
+            "m_visualFileIndex": 0,
+            "m_width": 4
+          },
+          "m_initialVariance": 1.0,
+          "m_isCountsTowardPopularity": false,
+          "m_jitterOptions": {
+            "m_cutoff": 4.5,
+            "m_distance": 0.5,
+            "m_proportion": 20
+          },
+          "m_locales": [
+            {
+              "m_locale": "deDE",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c0000455533015d59a4abe00aa3d4bb548b4b4f57ae739e7cf2ad0ea7caf9711294e546b2"
+                }
+              ]
+            },
+            {
+              "m_locale": "enGB",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c0000455593a537c7beb842e02b7fd1c77821514c944641c94c049c4156cd930c867db346"
+                }
+              ]
+            },
+            {
+              "m_locale": "enUS",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c000045559e22eeb76247fde4faa12a961bd5f6219caa431a8adc38c6d8ffb3b11efe5ce3"
+                }
+              ]
+            },
+            {
+              "m_locale": "esES",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c00004555b5c4372277623aaa9459aca731fc0403e8ecec1ea4ab4daab83153d889ce4daa"
+                }
+              ]
+            },
+            {
+              "m_locale": "esMX",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c00004555e1dd1ad11199da697a86780d00ac9dce471892bd65cf4e84b28b2c591cf4fc0f"
+                }
+              ]
+            },
+            {
+              "m_locale": "frFR",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c00004555a401add9257cd4a1dd5917daa0138b4ead87fc7e2027c073d2b9b1be2ae1b754"
+                }
+              ]
+            },
+            {
+              "m_locale": "itIT",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c00004555328b3deac2465c6bf9bd32a4a42e6d54ca2e58f08c2eabe1b9acae46fa0d734c"
+                }
+              ]
+            },
+            {
+              "m_locale": "koKR",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c00004555f2700f082953ac03e842a8bb31f0644b56427b01079b1434443b8009a04fe087"
+                }
+              ]
+            },
+            {
+              "m_locale": "plPL",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c00004555c7755d7b2082b749d613fe9776f2637daec604affb7b2ac4dd1bbfaa49a76cbe"
+                }
+              ]
+            },
+            {
+              "m_locale": "ptBR",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c00004555493472c8297238d501a68d5b44e29944997b47626e6a3dd16d4462c65e94dced"
+                }
+              ]
+            },
+            {
+              "m_locale": "ruRU",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c00004555372bb94f81d07f825e4c9b609eeec624fc4a70e4b57893964022f522b41d143c"
+                }
+              ]
+            },
+            {
+              "m_locale": "zhCN",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c0000455570d7ef1edbee8eba2bd0f2144c10ce7e65bfebe4bc928ce3537dabdbd202ad4f"
+                }
+              ]
+            },
+            {
+              "m_locale": "zhTW",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c00004555fd226254737dfc1968f276a2f54f5851ab5cb7959949f8220d351c11058ae10c"
+                }
+              ]
+            }
+          ],
+          "m_mapRotationSettings": {
+            "m_enabled": false,
+            "m_rotations": []
+          },
+          "m_minVariance": 0.10000000149011612,
+          "m_name": {
+            "m_colorHint": null,
+            "m_fileIndex": 0,
+            "m_id": 0
+          },
+          "m_optimizerConfig": {
+            "m_coeffHiddenRatingScalar": 0,
+            "m_coeffHiddenUncertaintyScalar": 0,
+            "m_coeffIllegalGame": 0,
+            "m_coeffInGameBase": 0,
+            "m_coeffInGameStackingBonusMax": 0,
+            "m_coeffInGameStackingBonusPerSecond": 0,
+            "m_coeffRatingSpreadMax": 0,
+            "m_coeffRatingSpreadQuadraticDivisor": 0,
+            "m_coeffRatingVarianceSpreadMax": 0,
+            "m_coeffRatingVarianceSpreadQuadraticDivisor": 0,
+            "m_coeffUncertaintySpreadMax": 0,
+            "m_disablePreferredGameSiteAboveMMRValue": 8388608.0,
+            "m_maxLatencyWithoutPenalty": 0,
+            "m_maxLegalLatency": 0,
+            "m_maxTimeForLatencyPenalty": 0,
+            "m_maxTimeInLeaverQueue": 0,
+            "m_maxTimeInQueue": 0,
+            "m_requiredPercentOfReservation": -8388608.0,
+            "m_reservationPadMultiplier": -8388608.0,
+            "m_selfEvaluationMapExperienced": -8388608.0,
+            "m_selfEvaluationMapExpert": -8388608.0,
+            "m_selfEvaluationMapNew": -8388608.0,
+            "m_selfEvaluationMapTrainee": -8388608.0,
+            "m_selfEvaluationMapUnanswered": -8388608.0,
+            "m_weightLinearUtility": 0,
+            "m_weightNormalizedUtility": 0
+          },
+          "m_partyLeagueDifferenceMax": null,
+          "m_premadeTeamsAttribute": "\u00001v1",
+          "m_rankDifferenceRuleConfig": null,
+          "m_requiredPermissions": [],
+          "m_requiredUnlocks": [],
+          "m_shortName": {
+            "m_colorHint": null,
+            "m_fileIndex": 0,
+            "m_id": 1
+          },
+          "m_tags": [
+            "Tadp",
+            "LotV",
+            "Trn3"
+          ],
+          "m_teamCount": 2,
+          "m_teamSize": 1,
+          "m_tournamentConfig": {
+            "m_finalRoundGameDurationIndex": 0,
+            "m_gameDurationIndex": 0,
+            "m_isEnabled": false,
+            "m_ladderQueue": {
+              "m_id": 0,
+              "m_programId": "\u0000\u0000\u0000\u0000",
+              "m_region": 99
+            },
+            "m_settings": {
+              "m_bracketLockSeconds": 0,
+              "m_bracketMatchFinalNumberGames": 0,
+              "m_bracketMatchNumberGames": 0,
+              "m_bracketPlaySeconds": 0,
+              "m_entrantLockSeconds": 0,
+              "m_entrantRegistrationSeconds": 0,
+              "m_firstPlaceTrophyDefinitionId": 0,
+              "m_groupLockSeconds": 0,
+              "m_groupMatchNumberGames": 0,
+              "m_groupPlaySeconds": 0,
+              "m_groupStageEliminationCount": 0,
+              "m_maxEntrants": 0,
+              "m_maxEntrantsPerGroup": 0,
+              "m_maxGroupSelection": 0,
+              "m_minEntrants": 0,
+              "m_pointsDraw": 0,
+              "m_pointsWin": 0,
+              "m_portalConfirmRegistrationSeconds": 0,
+              "m_portalTotalRegistrationSeconds": 0,
+              "m_secondPlaceTrophyDefinitionId": 0,
+              "m_waitBracketEntrantSeconds": 0,
+              "m_waitBracketResultSeconds": 0,
+              "m_waitFinalRoundResultSeconds": 0,
+              "m_waitForRegistrationSeconds": 0,
+              "m_waitGroupEntrantSeconds": 0,
+              "m_waitGroupResultSeconds": 0
+            }
+          },
+          "m_uiSortOrder": 3,
+          "m_visualFiles": []
+        },
+        "m_handle": {
+          "m_id": 283,
+          "m_programId": "\u0000\u0000S2",
+          "m_region": 2,
+          "m_version": 147
+        },
+        "m_maps": [
+          {
+            "m_deltas": [
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT1",
+                      "value": 0
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT2",
+                      "value": 1
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT2",
+                      "value": 1
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              }
+            ],
+            "m_link": {
+              "m_extraEntries": [
+                {
+                  "m_handle": {
+                    "m_id": 185990,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "PRIMARY",
+                    "value": 0
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 185978,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "OPTIONAL",
+                    "value": 1
+                  }
+                }
+              ],
+              "m_speed": "Norm",
+              "m_variantIndex": 0
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

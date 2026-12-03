@@ -170,3 +170,10 @@ fixture integrity aid, not the .NET parser's input-validation design.
 Four additional [S2MI fixtures](map-info/README.md) preserve map information,
 including a historical single-byte suffix. Their independent corpus manifest and
 pinned structural baselines support the public [S2MI API](../docs/MAP_INFO.md).
+
+## Matchmaker headers (S15)
+
+Four additional [S2QH fixtures](matchmaker-headers/README.md) preserve queue headers
+with small and large map pools, commander settings and enabled tournaments.
+Their acquisition manifest and full structural baselines support the public
+[S2QH API and CLI export](../docs/MATCHMAKER_HEADERS.md).

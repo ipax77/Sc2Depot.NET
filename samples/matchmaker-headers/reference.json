@@ -1,0 +1,102 @@
+{
+  "formatVersion": 1,
+  "reference": {
+    "catalog": "Battlenet_Client",
+    "decoderGitBlobSha": "f9bb77b4e09ba66d67dcd4e914123b9563455d41",
+    "repository": "https://github.com/sc2-arcade-watcher/sc2-file-format-docs",
+    "revision": "47a4ad3951e36a66ecd78c12b98e0fd24a61e49f",
+    "rootType": "Battlenet::MatchMaker::Header",
+    "schemaBuild": 96921,
+    "schemaGitBlobSha": "bd1c8507581141c26dc95b447dd7376c9eab5512"
+  },
+  "samples": [
+    {
+      "bytes": 1263,
+      "consumedBytes": 1263,
+      "file": "114b22a83e8e536d559de2bd386db4958c41cea8a8a4ea5088aa920dce43d79b.s2qh",
+      "label": "eu-smallest",
+      "namedJsonRoundtrip": true,
+      "rawRoundtrip": true,
+      "roots": [
+        {
+          "end": 1263,
+          "offset": 0,
+          "type": "Battlenet::MatchMaker::Header"
+        }
+      ],
+      "sha256": "114b22a83e8e536d559de2bd386db4958c41cea8a8a4ea5088aa920dce43d79b",
+      "structure": {
+        "bytes": 10671,
+        "file": "114b22a83e8e536d559de2bd386db4958c41cea8a8a4ea5088aa920dce43d79b.structure.json",
+        "sha256": "deb1f7147eb26315741c0fe3b10562a10a5f315f2a45424b9d740532692a0c11"
+      },
+      "trailingHex": ""
+    },
+    {
+      "bytes": 71308,
+      "consumedBytes": 71308,
+      "file": "05ac2dad452a38b26301c0d4a638c23fbce8bed90ea3b9980d65d8de01a84514.s2qh",
+      "label": "us-large-map-pool",
+      "namedJsonRoundtrip": true,
+      "rawRoundtrip": true,
+      "roots": [
+        {
+          "end": 71308,
+          "offset": 0,
+          "type": "Battlenet::MatchMaker::Header"
+        }
+      ],
+      "sha256": "05ac2dad452a38b26301c0d4a638c23fbce8bed90ea3b9980d65d8de01a84514",
+      "structure": {
+        "bytes": 1212628,
+        "file": "05ac2dad452a38b26301c0d4a638c23fbce8bed90ea3b9980d65d8de01a84514.structure.json",
+        "sha256": "1723918c02483b390113e13a60dfc17f0f622436a549cda0bcef25e1cbc145ce"
+      },
+      "trailingHex": ""
+    },
+    {
+      "bytes": 4530,
+      "consumedBytes": 4530,
+      "file": "1714be4dde3d2b42a143c3569a342a39f07440d4b8f86e74e5843ddf347277f2.s2qh",
+      "label": "commander-settings",
+      "namedJsonRoundtrip": true,
+      "rawRoundtrip": true,
+      "roots": [
+        {
+          "end": 4530,
+          "offset": 0,
+          "type": "Battlenet::MatchMaker::Header"
+        }
+      ],
+      "sha256": "1714be4dde3d2b42a143c3569a342a39f07440d4b8f86e74e5843ddf347277f2",
+      "structure": {
+        "bytes": 61989,
+        "file": "1714be4dde3d2b42a143c3569a342a39f07440d4b8f86e74e5843ddf347277f2.structure.json",
+        "sha256": "c129e3a527bb8b86d581968c630a83e665868272e92aa2d2adcebb6f869fa5f5"
+      },
+      "trailingHex": ""
+    },
+    {
+      "bytes": 2107,
+      "consumedBytes": 2107,
+      "file": "b29305f19e76182aeb81ad360950f86ba77dd161b848f830d084683da6eb4067.s2qh",
+      "label": "eu-tournament",
+      "namedJsonRoundtrip": true,
+      "rawRoundtrip": true,
+      "roots": [
+        {
+          "end": 2107,
+          "offset": 0,
+          "type": "Battlenet::MatchMaker::Header"
+        }
+      ],
+      "sha256": "b29305f19e76182aeb81ad360950f86ba77dd161b848f830d084683da6eb4067",
+      "structure": {
+        "bytes": 23797,
+        "file": "b29305f19e76182aeb81ad360950f86ba77dd161b848f830d084683da6eb4067.structure.json",
+        "sha256": "500b6feb71482a0b1e9a65be626b57309b47ad1398719e88e9d64a7d6960c54b"
+      },
+      "trailingHex": ""
+    }
+  ]
+}

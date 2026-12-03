@@ -350,6 +350,33 @@ slice rather than expanding this document into a specification.
     Runtime parsers and preserved baselines are unchanged; this adds no parsing
     benchmark or performance claim. Package versions are unchanged; nothing was published.
 
+- [x] **S15 — Matchmaker-header decoding and CLI export**
+  - Outcome: offline byte/stream plain-BSN S2QH decoding with typed queue metadata,
+    complete raw access and extension/explicit-format CLI JSON export.
+  - Done when: preserved real fixtures match pinned full-tree references through
+    both overloads; resource limits, raw fidelity, malformed/trailing data, stream
+    ownership and CLI contracts pass; Release/format/package checks and benchmark
+    comparisons pass with evidence recorded.
+  - Evidence: [API contract](MATCHMAKER_HEADERS.md),
+    [fixtures](../samples/matchmaker-headers/README.md),
+    [parser tests](../tests/Sc2Depot.Tests/MatchmakerHeaderParserTests.cs),
+    [CLI tests](../tests/Sc2Depot.Tests/MatchmakerHeaderCliTests.cs), and
+    [reference verifier](../tools/reference/verify_matchmaker_headers.py).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: restore and
+    Release build passed with zero warnings/errors; formatting verification and
+    all 428 MSTest cases passed, including 61 new S2QH cases. Four unchanged cache
+    fixtures match every pinned reference node through both public overloads;
+    the separate Python check verifies exact consumption and both byte-exact
+    roundtrips. All existing Python reference checks pass without baseline changes.
+    Both package checks passed, including isolated library consumption and installed
+    CLI file/stdin exports for all four headers. All 16 ShortRun benchmark cases
+    and four focused repeat cases completed; [measurements and limitations](BENCHMARKS.md#s15-matchmaker-header-decoding--3-december-2026)
+    record an unreproduced S2MH allocation difference without a performance claim.
+    Documentation links resolve, fixture binaries are Git-marked binary and new
+    structural JSON uses LF. Shared parsing behavior and existing baselines are
+    unchanged. S2QL handles remain unresolved; this is structural evidence, not
+    independent semantic validation. Package versions are unchanged; nothing was published.
+
 ## Project rename — 3 December 2026
 
 Renamed the solution to `Sc2Depot.NET.slnx`, the library/package namespace to
@@ -372,9 +399,9 @@ on Windows and Linux. Python reference verification is now manual; see
 entries record the CI configuration used at those milestones.
 
 The library/package namespace is now `Sc2Depot`, with canonical repository
-[ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET). Potential extensions
-include `.s2qh` matchmaker headers, requiring separate implementation and fixture
-validation. S11 and S13 source builds add plain-BSN `.s2mh` and `.s2mi` parsing;
+[ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET). S15 source builds add plain-BSN `.s2qh` matchmaker-header parsing and CLI export;
+S2QL localization decoding remains future work. S11 and S13 source builds add
+plain-BSN `.s2mh` and `.s2mi` parsing;
 published preview support remains S2GS and S2ML
 as described in the [scope](SCOPE.md#format-scope).
 

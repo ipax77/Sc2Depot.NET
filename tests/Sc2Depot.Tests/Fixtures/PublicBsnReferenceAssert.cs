@@ -61,6 +61,10 @@ internal static class PublicBsnReferenceAssert
         {
             Assert.AreEqual(expected.GetBoolean(), boolean);
         }
+        else if (actual.FloatingPoint is double floatingPoint)
+        {
+            Assert.AreEqual(expected.GetDouble(), floatingPoint);
+        }
         else if (actual.BitCount is int count)
         {
             Assert.AreEqual(2, expected.EnumerateObject().Count());
