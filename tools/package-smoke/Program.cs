@@ -66,7 +66,27 @@ catch (InvalidDataException)
     // The documented package error contract is observable by an ordinary consumer.
 }
 
-Console.WriteLine($"Packed consumer passed: {summaries} real summaries, six observer roles, 128 co-op and 128 historical build events, embedded schema/licenses, and stream ownership.");
+string mapDirectory = Path.Combine(fixtures, "map-headers");
+using JsonDocument mapManifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(mapDirectory, "manifest.json")));
+int headers = 0;
+foreach (JsonElement entry in mapManifest.RootElement.GetProperty("samples").EnumerateArray())
+{
+    byte[] bytes = File.ReadAllBytes(Path.Combine(mapDirectory, entry.GetProperty("file").GetString()!));
+    MapHeader result = MapHeaderParser.Parse(bytes, new() { MaxInputBytes = bytes.Length });
+    JsonElement observed = entry.GetProperty("observed");
+    Require(result.ConsumedBytes == bytes.Length && result.Raw.WireBytes.Span.SequenceEqual(bytes), "Packaged map-header consumption failed.");
+    Require(result.Id == observed.GetProperty("mapId").GetInt64()
+        && result.Version == observed.GetProperty("rawVersion").GetInt64()
+        && result.FileName == observed.GetProperty("filename").GetString()
+        && result.ResultDefinitions.Count == observed.GetProperty("resultDefinitionCount").GetInt32(), "Packaged map metadata failed.");
+    Require(result.ArchiveHandle?.Usage == new FourCC(0x73326D61), "Packaged archive handle failed.");
+    using MemoryStream stream = new(bytes);
+    Require(MapHeaderParser.Parse(stream).ConsumedBytes == result.ConsumedBytes && stream.CanRead, "Map-header stream API/ownership failed.");
+    headers++;
+}
+
+Require(headers == 4, "Missing packaged-consumer map-header cases.");
+Console.WriteLine($"Packed consumer passed: {summaries} real summaries, {headers} map headers, six observer roles, 128 co-op and 128 historical build events, embedded schema/licenses, and stream ownership.");
 Console.WriteLine($"Loaded package assembly: {assembly.Location}");
 
 static void Require(bool condition, string message)

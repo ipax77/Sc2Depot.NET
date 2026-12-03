@@ -156,6 +156,9 @@ The S10 check verifies four plain-BSN map headers against the pinned `Battlenet`
 catalog, with complete single-root consumption and both byte-exact roundtrips.
 Its .NET tests check preserved fixture integrity only; see the
 [map-header evidence](samples/map-headers/README.md).
+S11 adds separate public decoder tests comparing every S2MH tree node through
+both byte/stream overloads with those unchanged baselines, plus boundary cases.
+The isolated package consumer also parses all four map headers.
 The .NET build and test
 jobs do not require Python. Normal verification writes only ignored artifacts;
 baseline regeneration is an explicit, reviewed reference-tooling operation.

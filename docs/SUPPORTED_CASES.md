@@ -22,9 +22,25 @@ and 14, and participant events at slots 10 and 11. It is the upstream sc2reader
 historical unknown map-link field is preserved. Its localization files were not
 collected, so no localized map/unit label claim is made for that file.
 
+## Unreleased S2MH support in source builds (S11)
+
+`MapHeaderParser` decodes plain-BSN map headers using the pinned `Battlenet`
+catalog. All four unchanged S10 fixtures match their complete preserved Python
+trees through byte and stream entry points, including exact spans and consumption.
+They cover two small mods, multiple variants/locales, and a 2,728-entry result
+definition list. Synthetic cases check missing/unknown values, duplicate entries,
+separate locale tables, malformed/zero handles, text validity, resource budgets,
+trailing/truncated input and stream ownership. Package-consumer checks exercise
+all four headers. See [the API contract](MAP_HEADERS.md).
+
+This is structural reference agreement, not independent semantic validation or
+universal map-header compatibility. ZpmC-wrapped S2MH is unsupported. The CLI still
+exports S2GS only; the published `0.1.0-preview.1` packages do not contain this API.
+
 ## BSN schema compatibility
 
-The decoder always uses embedded `Battlenet_Client` build-96921 schema data.
+The S2GS decoder always uses embedded `Battlenet_Client` build-96921 schema data.
+The source-build S2MH reader explicitly uses `Battlenet` from the same bundle.
 This remains the current policy; automatic build detection and multiple-schema
 selection are not implemented.
 

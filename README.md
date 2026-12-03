@@ -16,6 +16,8 @@ or third-party runtime NuGet dependencies.
 
 **Preview:** targets .NET 10; version `0.1.0-preview.1` is published on NuGet.
 The API may change during preview; see the [release policy](docs/RELEASE_READINESS.md).
+Source builds also include the unreleased [plain-BSN map-header reader](docs/MAP_HEADERS.md)
+for `.s2mh` files; it is not in the published `0.1.0-preview.1` packages.
 
 ## Features
 
@@ -84,9 +86,11 @@ See the [typed API](docs/TYPED_SUMMARIES.md), [statistics](docs/STATISTICS.md), 
 
 ## Supported data and limits
 
-Map headers (`.s2mh`), map information (`.s2mi`), and matchmaker headers (`.s2qh`)
-are potential extensions, not implemented formats. See the [scope](docs/SCOPE.md)
-for the intended direction.
+Source builds can parse plain-BSN map headers (`.s2mh`) using
+`MapHeaderParser.Parse(File.ReadAllBytes("map.s2mh"))`. The result exposes map
+metadata, archive references, variant/dependency lists and the complete raw tree.
+Four preserved map headers validate this reader; see the [API contract](docs/MAP_HEADERS.md).
+Map information (`.s2mi`) and matchmaker headers (`.s2qh`) remain future extensions.
 
 Validation includes seven real summaries: five Direct Strike games, a 2019 co-op
 game, and a 2012 melee/observer game, plus synthetic edge cases. The parser uses an

@@ -142,5 +142,6 @@ The acquisition manifest, binaries, existing baselines, and upstream snapshot
 are never regenerated. Review any baseline changes before committing.
 See [provenance and limits](../../samples/map-headers/README.md).
 This is structural reference evidence, not independent semantic validation or
-public .NET S2MH decoder support. Python verification remains a manual check,
-separate from the offline .NET fixture-integrity tests.
+public .NET S2MH decoder support by itself. S11 adds separate
+[public decoder comparisons](../../docs/MAP_HEADERS.md) against these unchanged
+baselines. Python verification remains a manual check, separate from .NET tests.

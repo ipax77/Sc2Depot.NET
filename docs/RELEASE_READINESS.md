@@ -13,6 +13,21 @@ publication remains a manual maintainer action.
 
 ## Agreed identity and policy
 
+### Unreleased S11 source changes
+
+Source builds add `MapHeaderParser`, `MapHeaderParseOptions`, `MapHeader`, and
+`DepotCacheHandle`, reusing the existing public raw-value and localization types.
+The [map-header contract](MAP_HEADERS.md) describes the additive API and the four
+real fixtures used for validation. Plain-BSN headers are supported; the CLI is
+unchanged. The library package includes the new contract, and its isolated consumer
+check exercises all four headers as well as the existing seven summaries.
+
+These additions are not in the published `0.1.0-preview.1` packages. Local package
+checks retain the existing version; choose a new version before any publication.
+No package publication is part of S11.
+
+### Existing release policy
+
 On 3 December 2026 the maintainer approved package ID `Sc2Depot`, initial
 version `0.1.0-preview.1`, author/maintainer `ipax77`, local/CI package validation,
 and manual publication only after a separate release decision. The project is

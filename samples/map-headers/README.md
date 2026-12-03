@@ -6,8 +6,9 @@ bytes under `%ProgramData%\Blizzard Entertainment\Battle.net\Cache`. The selecte
 files total 373,137 bytes. No network request, authentication, or dependency
 download was needed.
 
-This is a fixture and reference-validation milestone. The .NET library and CLI
-do not yet expose S2MH decoding; current support remains S2GS and S2ML.
+S10 was a fixture and reference-validation milestone. S11 source builds now expose
+the public [S2MH decoder](../../docs/MAP_HEADERS.md), validated against these
+unchanged baselines. This API is unreleased; the CLI still exports S2GS only.
 
 ## Corpus and provenance
 
@@ -89,6 +90,7 @@ client cache, fetch resources, regenerate expectations, or decode S2MH through .
 
 Successful roundtrips and structural agreement with this reference are not an
 independent implementation check or semantic validation. No broader historical,
-compressed-header, or universal map-header compatibility is established. A future
-public reader needs its own API contract, bounded-input behavior, real decoding
-comparisons, malformed-input tests, and performance evidence.
+compressed-header, or universal map-header compatibility is established. The S11
+public reader adds its own API contract, bounded-input behavior, complete tree
+comparisons, malformed-input tests, and performance evidence. Those tests are
+separate from the S10 integrity checks described above.

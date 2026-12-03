@@ -314,3 +314,37 @@ regression thresholds; the existing BenchmarkDotNet measurements remain separate
 [Harness and reproduction commands](../tools/performance/README.md).
 Raw batches, runtime versions, fixture/source hashes and configuration are in
 `artifacts/benchmarks/python-comparison/results.json` (ignored local artifact).
+
+## S11 map-header decoding — 3 December 2026
+
+`MapHeaderBenchmarks` compares the new borrowed single-root structural reader
+with the public `MapHeaderParser.Parse` byte overload, which additionally copies
+the input and constructs metadata, ordered raw lists and locale views. This is
+an initial comparison of two new S2MH operations, not a before/after speedup claim.
+Existing S2GS decoding and shared BSN logic were not changed.
+
+```powershell
+dotnet run --project benchmarks/Sc2Depot.Benchmarks --configuration Release --no-build -- --filter '*MapHeaderBenchmarks*' --job Short --artifacts artifacts/benchmarks/s11
+```
+
+Local BenchmarkDotNet 0.15.8 ShortRun on Windows 11, Intel i9-12900K, SDK 10.0.403,
+.NET 10.0.15 x64 RyuJIT, workstation GC: one launch, three warmups and three
+measurement iterations per operation/fixture. Setup checks hashes and complete
+consumption and warms the schema; timing excludes file I/O, schema loading,
+localization resolution, and JSON export.
+
+| S10 fixture | Borrowed mean | Public owned mean | Borrowed allocated | Public allocated |
+| --- | ---: | ---: | ---: | ---: |
+| `eu-multiple-variants` | 225.934 µs | 233.433 µs | 929.77 KiB | 943.87 KiB |
+| `eu-small-mod` | 6.283 µs | 7.455 µs | 25.77 KiB | 29.19 KiB |
+| `eu-small-mod-optionals` | 6.784 µs | 7.484 µs | 25.88 KiB | 29.28 KiB |
+| `us-large-result-table` | 19.071 ms | 20.806 ms | 25,667.39 KiB | 26,110.52 KiB |
+
+All eight measurements completed. Allocations cover the retained full tree and
+temporary decoding work, not just file size or peak process memory. Public parsing
+includes ownership and views, so the two operations have different contracts.
+ShortRun's timing intervals are wide (the large public case has a 99.9% error
+estimate of ±9.348 ms); these preliminary results establish no regression threshold
+or throughput promise. No cold-start or stream-performance claim is made.
+Generated logs and CSV/Markdown/HTML reports remain ignored under
+`artifacts/benchmarks/s11/`.

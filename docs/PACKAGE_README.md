@@ -2,10 +2,12 @@
 
 `Sc2Depot` is the library package of
 [Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET), providing offline .NET 10
-readers for StarCraft II Battle.net depot files. This preview supports game
-summaries (`.s2gs`) and caller-supplied localization tables (`.s2ml`);
-map headers/information and matchmaker headers are future extensions.
-This is preview `0.1.0-preview.1`, maintained by `ipax77`.
+readers for StarCraft II Battle.net depot files. This source build supports game
+summaries (`.s2gs`), plain-BSN map headers (`.s2mh`) and caller-supplied localization
+tables (`.s2ml`). Map information and matchmaker headers remain future extensions.
+Maintained by `ipax77`. S2MH support is unreleased and not in the published
+`0.1.0-preview.1`; local validation retains that base version until the maintainer
+chooses a new release version. These local artifacts must not replace the published package.
 It has no third-party runtime package dependencies and does not require Python,
 network access, credentials, or an installed game.
 
@@ -30,7 +32,7 @@ foreach (SummaryBuildOrder build in views.BuildOrders)
 }
 ```
 
-The parser reads one complete ZpmC container using the embedded build-96921
+The summary parser reads one complete ZpmC container using the embedded build-96921
 schema. It preserves raw roots, unknown values, original player slots, and all
 statistic samples. Resource limits apply independently of optional schema bounds.
 Input/data-limit failures throw `InvalidDataException`; invalid arguments throw
@@ -39,6 +41,11 @@ argument exceptions. Returned data is independent of the source buffer/stream.
 `S2mlStringTable.Parse` reads a bounded XML table from a caller-owned stream.
 `summary.Localization.Resolve` uses caller-selected locales and a caller-supplied
 table resolver. Missing references retain their indices and remain unresolved.
+
+`MapHeaderParser.Parse` accepts bytes or a caller-owned stream containing one
+plain-BSN header. It uses the embedded `Battlenet` catalog and exposes typed
+metadata, complete raw values, archive handles and separate locale tables.
+ZpmC-wrapped headers are not supported. See [the map-header contract](docs/MAP_HEADERS.md).
 
 The preview targets the verified cases described in `docs/SUPPORTED_CASES.md`.
 S2GS has no known replay-style game-build identifier for automatic schema selection.

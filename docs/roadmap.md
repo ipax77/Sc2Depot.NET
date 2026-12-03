@@ -266,6 +266,27 @@ slice rather than expanding this document into a specification.
     Local documentation links resolve. This slice adds no public S2MH reader or
     CLI support, changes no runtime parsing path, and makes no performance claim.
 
+- [x] **S11 — Public plain-BSN map-header decoder**
+  - Outcome: offline byte/stream S2MH parsing with typed metadata and complete raw access.
+  - Done when: all four unchanged S10 reference trees match through both public
+    overloads; resource limits, malformed/trailing data, raw fidelity, localization
+    tables and stream ownership pass tests; Release/format/package checks and
+    benchmark comparisons pass with evidence recorded.
+  - Evidence: [API contract](MAP_HEADERS.md),
+    [tests](../tests/Sc2Depot.Tests/MapHeaderParserTests.cs), and
+    [measurements](BENCHMARKS.md#s11-map-header-decoding--3-december-2026).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: restore and
+    Release build passed with zero warnings/errors; formatting verification and
+    all 279 MSTest cases passed, including 32 new decoder cases. Every node and
+    span in all four real headers matches the unchanged Python reference through
+    both public overloads. The separate Python fixture/roundtrip check passed.
+    Isolated library-package consumption passed for all seven summaries and four
+    headers; installed-CLI package checks passed. Eight BenchmarkDotNet ShortRun
+    comparisons completed with owned/borrowed time and allocation results recorded.
+    Local documentation links resolve. Shared BSN and S2GS parsing behavior and
+    preserved baselines are unchanged. This is unreleased source support; the CLI
+    remains S2GS-only, package versions are unchanged, and nothing was published.
+
 ## Project rename — 3 December 2026
 
 Renamed the solution to `Sc2Depot.NET.slnx`, the library/package namespace to
@@ -289,9 +310,10 @@ entries record the CI configuration used at those milestones.
 
 The library/package namespace is now `Sc2Depot`, with canonical repository
 [ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET). Potential extensions
-include `.s2mh` map headers, `.s2mi` map information, and `.s2qh` matchmaker headers.
-These require separate implementation and fixture validation; current support
-remains S2GS and S2ML as described in the [scope](SCOPE.md#format-scope).
+include `.s2mi` map information and `.s2qh` matchmaker headers.
+These require separate implementation and fixture validation. S11 source builds
+add plain-BSN `.s2mh` parsing; published preview support remains S2GS and S2ML
+as described in the [scope](SCOPE.md#format-scope).
 
 Structural reference agreement is required; matching the Python semantic views
 alone does not establish correct units, labels, or Direct Strike commander data.
