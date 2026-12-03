@@ -2,35 +2,29 @@
 
 `Sc2Depot.Cli` is an offline .NET tool for exporting StarCraft II `.s2gs`
 game summaries to JSON. It requires the .NET 10 runtime; building and installing
-with `dotnet tool` requires the .NET 10 SDK. The package is currently a local
-preview (`0.1.0-preview.1`), with no publication implied.
+with `dotnet tool` requires the .NET 10 SDK. Preview `0.1.0-preview.1` is
+[published on NuGet](https://www.nuget.org/packages/Sc2Depot.Cli/0.1.0-preview.1).
 
 Part of [Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET). The installed
 command is `sc2depot`; this preview exports S2GS summaries only.
 
-## Build, pack, and install
+## Install from NuGet
 
-From the repository root:
+Install the published tool:
 
 ```powershell
-dotnet pack src/Sc2Depot.Cli -c Release -o artifacts/cli-packages
-dotnet tool install --global Sc2Depot.Cli --version 0.1.0-preview.1 --add-source artifacts/cli-packages
+dotnet tool install --global Sc2Depot.Cli --version 0.1.0-preview.1
 sc2depot --help
 ```
 
-For a repository-local installation instead of a global tool:
+To update an existing global installation to this version:
 
 ```powershell
-dotnet tool install --tool-path artifacts/cli-tools Sc2Depot.Cli --version 0.1.0-preview.1 --add-source artifacts/cli-packages
-./artifacts/cli-tools/sc2depot --help
+dotnet tool update --global Sc2Depot.Cli --version 0.1.0-preview.1
 ```
 
 The tool package bundles the library and embedded schema; installing the library
-package separately is unnecessary. To run directly from source:
-
-```powershell
-dotnet run --project src/Sc2Depot.Cli -- match.s2gs
-```
+package separately is unnecessary.
 
 ## Usage
 
@@ -80,6 +74,18 @@ Clocks are not converted to dates or seconds, and localization references are
 not resolved or downloaded. This preview follows the bundled library's support
 limits: pinned build-96921 schema, offline parsing, and no inferred player names
 or game-specific interpretation. Export shape may evolve during preview.
+
+## Build from source
+
+From the repository root, run the CLI directly or build a local package:
+
+```powershell
+dotnet run --project src/Sc2Depot.Cli -- match.s2gs
+dotnet pack src/Sc2Depot.Cli -c Release -o artifacts/cli-packages
+```
+
+Use the isolated package verification below to test a locally built package
+without resolving the published version from NuGet.
 
 ## Package verification
 

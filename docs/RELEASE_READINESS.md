@@ -1,5 +1,16 @@
 # Release readiness: 0.1.0-preview.1
 
+## Publication status
+
+The maintainer published both preview packages on NuGet on 3 December 2026:
+
+- [Sc2Depot 0.1.0-preview.1](https://www.nuget.org/packages/Sc2Depot/0.1.0-preview.1)
+- [Sc2Depot.Cli 0.1.0-preview.1](https://www.nuget.org/packages/Sc2Depot.Cli/0.1.0-preview.1)
+
+The [Windows/Linux CI run](https://github.com/ipax77/Sc2Depot.NET/actions/runs/47154235459)
+passed. The local validation record below describes the earlier readiness review;
+publication remains a manual maintainer action.
+
 ## Agreed identity and policy
 
 On 3 December 2026 the maintainer approved package ID `Sc2Depot`, initial
@@ -12,8 +23,7 @@ This is a preview API. Later preview versions may change signatures and behavior
 changes must be described in release notes. Do not silently replace an already
 published package version. Stable 1.0 compatibility is not promised by this
 candidate; decide the stable compatibility contract before a 1.0 release.
-No package has been published by this validation work. A configured `Authors`
-field is metadata, not proof of control of a NuGet.org account/package ID.
+Validation commands build and check local artifacts; they do not publish packages.
 
 The project is named `Sc2Depot.NET`, with library package/namespace `Sc2Depot`,
 tool package `Sc2Depot.Cli`, and CLI command `sc2depot`. The canonical source

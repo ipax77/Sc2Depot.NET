@@ -172,6 +172,6 @@ Research context and source attribution live in [Sources](docs/SOURCES.md);
 implementation milestones and their validation evidence live in the
 [roadmap](docs/roadmap.md).
 
-The local preview version is `0.1.0-preview.1`. Packaging and smoke checks do not
-publish packages. Follow the [release policy](docs/RELEASE_READINESS.md) for a
+The published preview version is `0.1.0-preview.1`. Packaging and smoke checks do
+not publish packages. Follow the [release policy](docs/RELEASE_READINESS.md) for a
 release; publication is a separate manual decision.

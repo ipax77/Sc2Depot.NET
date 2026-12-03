@@ -5,17 +5,17 @@ parses game summaries (`.s2gs`) and caller-supplied localization tables (`.s2ml`
 Extract map, player, result, and score-screen data, explore statistics and build
 orders, or export a summary to JSON.
 
-The library package and namespace are `Sc2Depot`; the tool package is
-`Sc2Depot.Cli`, providing the `sc2depot` command.
+The library package and namespace are
+[`Sc2Depot`](https://www.nuget.org/packages/Sc2Depot/0.1.0-preview.1); the tool package is
+[`Sc2Depot.Cli`](https://www.nuget.org/packages/Sc2Depot.Cli/0.1.0-preview.1),
+providing the `sc2depot` command.
 Source: [ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET).
 
 Parsing works offline, with no StarCraft II installation, Python, service access,
 or third-party runtime NuGet dependencies.
 
-**Preview:** targets .NET 10; current local package version is
-`0.1.0-preview.1`. The API may change during preview. Build from source using the
-instructions below; see the [release policy](docs/RELEASE_READINESS.md) for package
-publication status.
+**Preview:** targets .NET 10; version `0.1.0-preview.1` is published on NuGet.
+The API may change during preview; see the [release policy](docs/RELEASE_READINESS.md).
 
 ## Features
 
@@ -30,38 +30,35 @@ publication status.
 
 ## Quick start
 
-Install the .NET 10 SDK selected by [global.json](global.json), then run these
-commands from the repository root:
-
-```powershell
-dotnet restore Sc2Depot.NET.slnx
-dotnet build Sc2Depot.NET.slnx --configuration Release --no-restore
-```
+The examples below require the .NET 10 SDK. For building from source, see
+[CONTRIBUTING.md](CONTRIBUTING.md#build-and-validate).
 
 ### Export a summary to JSON
 
-Run the CLI against your own `.s2gs` file:
+Install the CLI from NuGet, then run it against your own `.s2gs` file:
 
 ```powershell
-dotnet run --project src/Sc2Depot.Cli --configuration Release --no-build -- match.s2gs
+dotnet tool install --global Sc2Depot.Cli --version 0.1.0-preview.1
+sc2depot match.s2gs > match.json
 ```
 
-To try it immediately with a checked-in Direct Strike sample:
+If you have checked out this repository, you can also try a Direct Strike sample
+from the repository root:
 
 ```powershell
-dotnet run --project src/Sc2Depot.Cli --configuration Release --no-build -- samples/f832a479883421a26422d27535e4ee726bbefd04315f43f47af34038336cff85.s2gs
+sc2depot samples/f832a479883421a26422d27535e4ee726bbefd04315f43f47af34038336cff85.s2gs
 ```
 
 Add `--raw` before the filename to include the full decoded tree. JSON goes to
 standard output and diagnostics to standard error. See the [CLI guide](docs/CLI.md)
-for options, output conventions, and local tool packaging and installation.
+for options, output conventions, and source-build instructions.
 
 ### Use the library
 
-Reference `src/Sc2Depot/Sc2Depot.csproj` from a .NET 10 application:
+From your .NET 10 application's project directory, add the library from NuGet:
 
 ```powershell
-dotnet add path/to/YourApp.csproj reference src/Sc2Depot/Sc2Depot.csproj
+dotnet add package Sc2Depot --version 0.1.0-preview.1
 ```
 
 Parse a file and inspect its player slots:
