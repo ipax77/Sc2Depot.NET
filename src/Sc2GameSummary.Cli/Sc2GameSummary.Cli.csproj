@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>sc2gs</ToolCommandName>
+    <PackageId>Sc2GameSummary.Cli</PackageId>
+    <Version>0.1.0-preview.1</Version>
+    <Authors>ipax77</Authors>
+    <Description>Offline command-line JSON export for StarCraft II S2GS game summaries.</Description>
+    <PackageTags>StarCraft2;S2GS;cli;dotnet-tool</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Sc2GameSummary/Sc2GameSummary.csproj" />
+    <InternalsVisibleTo Include="Sc2GameSummary.Tests" />
+    <None Include="../../docs/CLI.md" Pack="true" PackagePath="README.md" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="" />
+    <None Include="../../docs/PACKAGE_NOTICES.md" Pack="true" PackagePath="THIRD-PARTY-NOTICES.md" />
+    <None Include="../../tools/reference/upstream/LICENSE-MIT" Pack="true" PackagePath="licenses/" />
+  </ItemGroup>
+</Project>

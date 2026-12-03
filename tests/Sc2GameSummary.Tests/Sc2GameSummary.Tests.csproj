@@ -11,6 +11,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/Sc2GameSummary/Sc2GameSummary.csproj" />
+    <ProjectReference Include="../../src/Sc2GameSummary.Cli/Sc2GameSummary.Cli.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Include="../../samples/manifest.json;../../samples/*.s2gs;../../samples/*.match.json;../../samples/*.SC2Replay"

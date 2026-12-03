@@ -5,7 +5,7 @@ game summaries (`.s2gs`). Created on 3 December 2026 from the Talv discussion,
 published format research, and live API/depot checks.
 
 **Status: S09 release readiness; local preview package `0.1.0-preview.1`.** The
-solution contains a library, MSTest tests, and a BenchmarkDotNet runner under
+solution contains a library, a packagable CLI, MSTest tests, and a BenchmarkDotNet runner under
 shared quality gates. MSTest verifies five Direct Strike inputs, a real co-op
 build-order fixture, and a historical melee/observer fixture against their saved
 structural baselines. An internal container reader validates headers, inflates
@@ -31,6 +31,7 @@ and [release policy and review](docs/RELEASE_READINESS.md).
 - [Binary format notes](docs/FORMAT.md): container, decoder, statistics and pitfalls.
 - [BSN decoder contract](docs/BSN_DECODER.md): values, defaults, schema selection, and limits.
 - [Typed summary API](docs/TYPED_SUMMARIES.md): usage, models, raw access, errors, and stream ownership.
+- [Command-line tool](docs/CLI.md): package/install `Sc2GameSummary.Cli` and export summaries with `sc2gs`.
 - [Statistics API](docs/STATISTICS.md): namespace/ID associations, duplicate keys, slots, and complete raw samples.
 - [Localization and richer views](docs/LOCALIZATION_AND_VIEWS.md): S2ML resolution, groups, graphs, build orders, and evidence limits.
 - [Preview support matrix](docs/SUPPORTED_CASES.md): verified cases and explicit limits.
@@ -85,10 +86,11 @@ dotnet build Sc2GameSummary.slnx --configuration Release --no-restore
 dotnet format Sc2GameSummary.slnx --verify-no-changes --no-restore
 dotnet test Sc2GameSummary.slnx --configuration Release --no-build
 pwsh -NoProfile -File tools/package-smoke/verify.ps1
+pwsh -NoProfile -File tools/cli-smoke/verify.ps1
 ```
 
 `Directory.Build.props` applies nullable reference types, .NET analyzers, style
-enforcement, and warnings as errors to all three projects. `.editorconfig` defines
+enforcement, and warnings as errors to all four projects. `.editorconfig` defines
 the build-enforced C# style. Public library APIs must have XML documentation;
 all projects emit documentation files (also required for unused-using enforcement).
 The test and benchmark classes have documented, type-scoped `CA1515` exceptions
@@ -130,8 +132,8 @@ instance-list roots until end-of-input, using one cumulative decoder budget.
 The structural tests compare every decoded value directly with the unchanged
 Python JSON, including all 15 root types/spans and exact consumption per fixture.
 Malformed sequences, incomplete roots, variable root counts, and shared limits
-have additional coverage. JSON comparison is test-only; the library retains raw
-nodes and bytes without adding a JSON export API. Public typed-view tests compare
+have additional coverage. The library retains raw nodes and bytes without adding
+a JSON export API; JSON export is provided by the separate CLI. Public typed-view tests compare
 all five fixtures' map, player, and result fields and exercise synthetic unknown,
 empty/computer/observer cases. Byte and stream parsing share limits; tests cover
 short reads, current positions, EOF, ownership on failure, and input independence.

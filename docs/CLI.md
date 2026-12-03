@@ -1,0 +1,92 @@
+# Sc2GameSummary CLI
+
+`Sc2GameSummary.Cli` is an offline .NET tool for exporting StarCraft II `.s2gs`
+game summaries to JSON. It requires the .NET 10 runtime; building and installing
+with `dotnet tool` requires the .NET 10 SDK. The package is currently a local
+preview (`0.1.0-preview.1`), with no publication implied.
+
+## Build, pack, and install
+
+From the repository root:
+
+```powershell
+dotnet pack src/Sc2GameSummary.Cli -c Release -o artifacts/cli-packages
+dotnet tool install --global Sc2GameSummary.Cli --version 0.1.0-preview.1 --add-source artifacts/cli-packages
+sc2gs --help
+```
+
+For a repository-local installation instead of a global tool:
+
+```powershell
+dotnet tool install --tool-path artifacts/cli-tools Sc2GameSummary.Cli --version 0.1.0-preview.1 --add-source artifacts/cli-packages
+./artifacts/cli-tools/sc2gs --help
+```
+
+The tool package bundles the library and embedded schema; installing the library
+package separately is unnecessary. To run directly from source:
+
+```powershell
+dotnet run --project src/Sc2GameSummary.Cli -- match.s2gs
+```
+
+## Usage
+
+```text
+sc2gs [--raw] [--compact] [--strict] [--] <file.s2gs|->
+sc2gs --help
+sc2gs --version
+```
+
+```powershell
+sc2gs match.s2gs > match.json
+sc2gs --raw --compact match.s2gs > match.raw.json
+sc2gs -- --filename-starting-with-dashes.s2gs
+```
+
+Use `-` as the input path to consume a binary stream on standard input (for
+example, `cat match.s2gs | sc2gs -` in a POSIX shell). The input must be binary,
+not a shell's decoded text. One invocation reads exactly one summary.
+
+JSON goes to stdout, diagnostics to stderr. Exit codes are `0` for success, `1`
+for input/parse/output errors, and `2` for invalid command-line arguments.
+`--compact` removes indentation. `--strict` enables the pinned schema's bounds
+and string validation. The library's default resource limits always apply.
+Malformed input is fully parsed before any JSON is written.
+
+## JSON contract (preview)
+
+The envelope contains `formatVersion: 1` and `summary`. The summary includes map
+and instance metadata, raw clocks, every player slot, the separate result-player
+list, statistic definitions and instances with every sample, localization file
+references, and consumed inflated byte count. Shared raw properties and the
+redundant statistics lookup index are omitted.
+
+`--raw` additionally includes `summary.roots`: complete decoded values, unknown
+fields, missing-field names, offsets, and original wire bytes. This can produce
+substantially larger output. Numeric enum values and variant tags remain
+available alongside their optional names.
+
+- Arbitrary-precision integers are decimal **strings**, avoiding precision loss
+  in JSON consumers. Ordinary counts and offsets remain JSON numbers.
+- FourCC values are exactly four Latin-1 characters, with NULs escaped in JSON.
+- Byte buffers (including wire bytes and localization handles) are Base64.
+- Missing values are `null`; empty slots and repeated statistics are retained.
+- Non-finite raw floating-point values use `"NaN"`, `"Infinity"`, or `"-Infinity"`.
+
+Clocks are not converted to dates or seconds, and localization references are
+not resolved or downloaded. This preview follows the bundled library's support
+limits: pinned build-96921 schema, offline parsing, and no inferred player names
+or game-specific interpretation. Export shape may evolve during preview.
+
+## Package verification
+
+After a Release solution build, run:
+
+```powershell
+pwsh -NoProfile -File tools/cli-smoke/verify.ps1
+```
+
+This packs the tool, installs from an isolated local feed into a fresh tool path
+and package cache, and exercises the installed command against the seven real
+fixtures, raw export, stdin, help/version, and failure exit codes. CI runs it on
+Windows and Linux. It does not publish or install a global tool.

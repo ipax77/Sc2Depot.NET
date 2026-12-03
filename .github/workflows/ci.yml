@@ -44,6 +44,9 @@ jobs:
       - name: Verify packed library consumer
         shell: pwsh
         run: ./tools/package-smoke/verify.ps1
+      - name: Verify installed CLI package
+        shell: pwsh
+        run: ./tools/cli-smoke/verify.ps1
       - name: Benchmark runner smoke test
         run: dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*' --job Dry --artifacts artifacts/benchmarks
       - name: Upload validation reports
