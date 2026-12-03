@@ -136,5 +136,6 @@ Local validation now covers hashes, compression integrity, Python reference root
 decoding with exact input consumption, and byte-identical raw/named-JSON roundtrips
 for all five samples. Reference semantic views are saved under `samples/reference`.
 Complete C# trees now match all five preserved structural references, root spans,
-and exact consumption. Independent statistic interpretation and localization
-remain future work. See [reference setup](../tools/reference/README.md).
+and exact consumption. S08 adds [real localization evidence and richer views](LOCALIZATION_AND_VIEWS.md).
+Independent real-game build-order validation remains outstanding.
+See [reference setup](../tools/reference/README.md).

@@ -182,8 +182,30 @@ slice rather than expanding this document into a specification.
     build orders.
   - Done when: missing locales/handles retain indices and unresolved references;
     additional verified localization and semantic fixtures support the exposed
-    interpretations. The current corpus has no S2ML files and cannot prove these.
-  - Evidence: —
+    interpretations. Real build-order evidence is still required; synthetic
+    reference agreement alone does not establish real-game correctness.
+  - Evidence: implementation and partial validation complete in
+    [localization](src/Sc2GameSummary/SummaryLocalization.cs),
+    [bounded S2ML loading](src/Sc2GameSummary/S2mlStringTable.cs),
+    [richer views](src/Sc2GameSummary/SummaryStatisticViews.cs), and the
+    [API/evidence contract](docs/LOCALIZATION_AND_VIEWS.md).
+    Four [real S2ML fixtures](samples/localization/README.md) are hash-verified
+    against original handles; every string agrees with an independent XML parser
+    and pinned Python. [Additional semantic expectations](samples/views/README.md)
+    cover localized real score/graphs and synthetic build-order conversion/sorting.
+    All five fixtures retain every locale/file slot and parent relationship.
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
+    passed with zero warnings/errors; formatting verification passed; all 219
+    MSTest cases passed. Original Python self-tests and all 11 baselines remain
+    unchanged and pass; the new offline S08 verifier also passes and is in CI.
+    All 20 ShortRun benchmarks completed: typed parsing allocated 19.53–19.55 MiB;
+    parsing plus richer views allocated 19.88–19.90 MiB. Structural allocations
+    are unchanged at reported precision; timings showed substantial variation
+    and do not establish a performance improvement. See [measurements](docs/BENCHMARKS.md).
+    **Remaining gate:** preserve a real build-order-bearing summary with
+    independently checked expected events. Current Direct Strike inputs contain
+    no build samples. S08 remains unchecked until that evidence is available.
+    A hosted CI run has not yet been observed.
 
 - [ ] **S09 — Release readiness**
   - Outcome: prepare a documented, validated library package.

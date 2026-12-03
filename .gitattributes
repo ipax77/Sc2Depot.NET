@@ -6,3 +6,6 @@
 /tools/reference/upstream/** text eol=lf
 /tools/reference/upstream.lock.json text eol=lf
 /samples/reference/**/*.json text eol=lf
+*.s2ml binary
+/samples/views/*.json text eol=lf
+/samples/localization/*.json text eol=lf

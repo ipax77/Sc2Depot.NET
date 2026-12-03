@@ -1,5 +1,9 @@
 # S2GS samples
 
+S08 adds [four real localization files](localization/README.md) and
+[richer-view expectations plus a synthetic build-order binary](views/README.md).
+The original five summaries and their S00 reference outputs remain unchanged.
+
 Five real Direct Strike summaries were downloaded anonymously on 3 December
 2026. Each `.s2gs` is stored under its complete lowercase SHA-256, unchanged from
 Blizzard's depot. The adjacent `.match.json` is the response body from SC2 Arcade's
@@ -54,8 +58,10 @@ contains 15 roots; both raw-tree and named-JSON roundtrips reproduce its complet
 inflated payload. Run `python tools/reference/run.py` from the repository root to
 verify them; see [reference setup](../tools/reference/README.md).
 
-S2ML localization dependencies are not included: each sample has 13 unresolved
-enUS string file references. Semantic views reflect the upstream interpretation,
+The original S00 reference run deliberately resolves no S2ML: each sample has 13
+unresolved enUS string file references in those unchanged baselines. S08's partial
+localization set and expectations are recorded separately under `localization/`
+and `views/`. The original semantic views reflect the upstream interpretation,
 not independently verified Direct Strike labels, clock units or commander data.
 The `validation` entries in the input manifest retain the original acquisition-time
 checks; the new results are recorded separately in `reference/manifest.json`.

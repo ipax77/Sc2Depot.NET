@@ -18,6 +18,8 @@ jobs:
           python-version: '3.13.2'
       - name: Verify preserved reference outputs
         run: python tools/reference/run.py
+      - name: Verify localization and richer-view evidence
+        run: python tools/reference/verify_views.py
 
   build:
     strategy:

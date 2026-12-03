@@ -1,4 +1,4 @@
-# Typed summary API (S06–S07)
+# Typed summary API (S06–S08)
 
 `GameSummaryParser` is the public, synchronous entry point for one complete S2GS
 container. It runs bounded ZpmC inflation, complete structural decoding, and typed
@@ -75,6 +75,7 @@ instance roots cannot be identified by BSN alone. See the
 | `Players` | Every original summary-player position, object, role, participant result, optional raw race |
 | `ResultPlayers` | The separate result-player object list, in its own original order |
 | `Statistics` | All definitions, instances, slots, and samples, indexed by namespace/ID; see [statistics contract](STATISTICS.md) |
+| `Localization` | Original locale/file slots and caller-supplied resolution; see [S08 contract](LOCALIZATION_AND_VIEWS.md) |
 | `Roots` | Every complete raw root, including definitions and all result-instance lists |
 
 `Players[slot].Slot` is the original zero-based array position. Empty slots are
@@ -154,6 +155,7 @@ ownership, compressed limits, and every public decoder-limit setting.
 
 This establishes structural field projection for the current corpus. Real
 observer, historical, melee, and co-op coverage is still missing. S07 now provides
-[statistic association and every raw sample](STATISTICS.md); localization, score
-groups, graphs, and build orders belong to S08. No Direct Strike commander interpretation, display
+[statistic association and every raw sample](STATISTICS.md); S08 provides
+[caller-supplied localization and richer views](LOCALIZATION_AND_VIEWS.md), with real
+build-order validation still outstanding. No Direct Strike commander interpretation, inferred display
 names, teams inferred from lobby attributes, or semantic JSON export is promised.

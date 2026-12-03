@@ -185,3 +185,52 @@ The ignored report is
 `artifacts/benchmarks/s07/results/Sc2GameSummary.Benchmarks.StructuralDecodingBenchmarks-report-github.md`.
 CI's existing wildcard Dry job exercises the updated typed parser automatically;
 a hosted run has not yet been observed.
+
+## S08 localization metadata and richer views — 3 December 2026
+
+All 20 ShortRun measurements completed on Windows 11 / i9-12900K, SDK 10.0.403,
+.NET 10.0.15, BenchmarkDotNet 0.15.8 (one launch, three warmups, three measured
+iterations). The existing structural methods are controls. `ParseTypedSummary`
+now also projects parent relationships and original locale/file handles.
+`ParseSummaryAndViews` additionally builds the optional group, graph, and build
+selections. No S2ML parsing, resolver calls, file I/O, or cold schema loading is
+included. The five real summaries have no build events, so the new benchmark
+measures empty build selection rather than event-heavy sorting. No builds/tests
+were launched during measurement; formatting verification overlapped startup.
+
+| Fixture | S07 typed allocation | S08 typed mean (std. dev.) | S08 typed allocation | Parse + views mean (std. dev.) | Parse + views allocation |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| eu-commanders | 19.29 MiB | 20.181 ms (0.1093 ms) | 19.55 MiB | 21.093 ms (0.7001 ms) | 19.90 MiB |
+| eu-pax-11256 | 19.29 MiB | 11.530 ms (0.3011 ms) | 19.55 MiB | 12.794 ms (0.0715 ms) | 19.90 MiB |
+| eu-pax-11257 | 19.38 MiB | 11.690 ms (0.0767 ms) | 19.55 MiB | 12.691 ms (0.2051 ms) | 19.90 MiB |
+| eu-talv-example | 19.29 MiB | 11.594 ms (0.0855 ms) | 19.55 MiB | 21.343 ms (0.1639 ms) | 19.90 MiB |
+| us-commanders | 19.27 MiB | 20.015 ms (0.3971 ms) | 19.53 MiB | 21.737 ms (0.2403 ms) | 19.88 MiB |
+
+Allocations are cumulative managed allocations per operation, not retained or
+peak memory. Richer views add about 0.35 MiB per operation over typed parsing in
+this run. This comparison does not isolate a precise execution-time overhead.
+
+The unmodified controls also showed a large timing discontinuity during this
+run, so the faster observations must **not** be presented as a speedup. ShortRun
+confidence intervals are wide; scheduling/system variability was not isolated.
+A controlled longer run is required before drawing timing or regression-threshold
+conclusions. Structural allocations remain unchanged at reported precision:
+17.80–17.82 MiB decode-only; 17.98–18.00 MiB with inflation.
+
+| Fixture | Decode mean (std. dev.) | Inflate + decode mean (std. dev.) |
+| --- | ---: | ---: |
+| eu-commanders | 17.721 ms (0.3874 ms) | 17.331 ms (0.6610 ms) |
+| eu-pax-11256 | 17.489 ms (0.2829 ms) | 10.841 ms (0.6293 ms) |
+| eu-pax-11257 | 10.365 ms (0.0691 ms) | 10.408 ms (0.0858 ms) |
+| eu-talv-example | 10.325 ms (0.4037 ms) | 9.996 ms (0.0525 ms) |
+| us-commanders | 17.203 ms (0.0184 ms) | 17.068 ms (0.5982 ms) |
+
+```powershell
+dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' --job Short --artifacts artifacts/benchmarks/s08
+```
+
+The ignored report is
+`artifacts/benchmarks/s08/results/Sc2GameSummary.Benchmarks.StructuralDecodingBenchmarks-report-github.md`.
+CI's wildcard Dry job includes the richer-view cases; a hosted run has not yet
+been observed. The reports label binary allocation units as MB; tables here use
+MiB consistently with earlier measurements.

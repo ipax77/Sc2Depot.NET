@@ -54,6 +54,10 @@ public sealed class SummaryStatistics
     /// Incomplete handles remain in the ordered lists; dictionary iteration order is unspecified.
     /// </summary>
     public IReadOnlyDictionary<StatisticKey, SummaryStatistic> ByKey { get; }
+
+    /// <summary>Creates score groups, graph selections, and build orders without modifying raw statistics.</summary>
+    /// <returns>A new read-only projection; no localization or external lookup is performed.</returns>
+    public SummaryStatisticViews CreateViews() => new(this);
 }
 
 /// <summary>All definitions and instances sharing one complete namespace/ID pair.</summary>
@@ -90,6 +94,8 @@ public sealed class SummaryStatisticDefinition
         Flags = raw.GetField("m_flags")?.Number;
         UniqueTag = raw.GetField("m_uniqueTag")?.Child?.FourCC;
         TextReference = raw.GetField("m_visual")?.GetField("m_text")?.Child is SummaryValue text ? new(text) : null;
+        Containers = Array.AsReadOnly((raw.GetField("m_containers")?.Items ?? [])
+            .Select((container, position) => new SummaryStatisticContainer(position, container)).ToArray());
     }
 
     /// <summary>Gets the zero-based original position in the definition list.</summary>
@@ -115,6 +121,33 @@ public sealed class SummaryStatisticDefinition
 
     /// <summary>Gets the optional unresolved visual text reference without changing its file index.</summary>
     public SummaryStringReference? TextReference { get; }
+
+    /// <summary>Gets every parent relationship in wire order, including duplicate or unresolved handles.</summary>
+    public IReadOnlyList<SummaryStatisticContainer> Containers { get; }
+}
+
+/// <summary>An original parent relationship and its optional ordering hint.</summary>
+public sealed class SummaryStatisticContainer
+{
+    internal SummaryStatisticContainer(int index, SummaryValue raw)
+    {
+        Index = index;
+        Raw = raw;
+        Key = StatisticKey.Read(raw);
+        OrderHint = raw.GetField("m_orderHint")?.Number;
+    }
+
+    /// <summary>Gets the original position in the definition's container list.</summary>
+    public int Index { get; }
+
+    /// <summary>Gets the original relationship, including incomplete handles and unknown fields.</summary>
+    public SummaryValue Raw { get; }
+
+    /// <summary>Gets the complete parent key, or null for an incomplete handle.</summary>
+    public StatisticKey? Key { get; }
+
+    /// <summary>Gets the original order hint, or null when absent.</summary>
+    public BigInteger? OrderHint { get; }
 }
 
 /// <summary>One original instance and its complete per-slot value lists.</summary>

@@ -90,3 +90,14 @@ vendored implementation to make a local comparison pass.
 The upstream MIT notice applies to this vendored code/schema. Sample game data
 retains the provenance and rights described in `samples/README.md`; this setup
 does not choose a license for the future .NET library.
+
+## S08 localization and richer-view evidence
+
+Run `python -B tools/reference/verify_views.py` to verify four hash-addressed S2ML
+files, their original summary slots, every string against both ElementTree and
+the pinned loader, localized real score/graph views, and a synthetic build-order
+fixture. See [provenance](../../samples/localization/README.md) and
+[evidence boundaries](../../samples/views/README.md). CI runs this offline check
+separately from the unchanged original baselines. `--update` explicitly replaces
+only `samples/views/expected.json`; normal runs write actual output under ignored
+`artifacts/reference`. It never downloads data or modifies upstream tooling.

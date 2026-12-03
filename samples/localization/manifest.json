@@ -1,0 +1,38 @@
+{
+  "sourceSummary": "25639752cdd284290d9178e4ea1cc5f037c8356c1f24a407140780ce01e35cbd",
+  "retrieved": "2026-12-03",
+  "files": [
+    {
+      "locale": "enUS",
+      "fileIndex": 0,
+      "handle": "73326d6c000045555c64cd37b25a3a570c01202e6fc3d5a37ad00a31d8fc1f5f4acdc6bd98aa69a0",
+      "sha256": "5c64cd37b25a3a570c01202e6fc3d5a37ad00a31d8fc1f5f4acdc6bd98aa69a0",
+      "bytes": 10238,
+      "url": "http://eu-s2-depot.classic.blizzard.com:80/5c64cd37b25a3a570c01202e6fc3d5a37ad00a31d8fc1f5f4acdc6bd98aa69a0.s2ml"
+    },
+    {
+      "locale": "enUS",
+      "fileIndex": 3,
+      "handle": "73326d6c00004555ce55da44ed1453c86d51f19f9283d9fb322aa15b623a1d626df06d116c084992",
+      "sha256": "ce55da44ed1453c86d51f19f9283d9fb322aa15b623a1d626df06d116c084992",
+      "bytes": 72551,
+      "url": "http://eu-s2-depot.classic.blizzard.com:80/ce55da44ed1453c86d51f19f9283d9fb322aa15b623a1d626df06d116c084992.s2ml"
+    },
+    {
+      "locale": "enUS",
+      "fileIndex": 12,
+      "handle": "73326d6c000045555b44ae248c7068c78683be88776e13796f5f614104da8e0456de02d0dc9148e4",
+      "sha256": "5b44ae248c7068c78683be88776e13796f5f614104da8e0456de02d0dc9148e4",
+      "bytes": 10102,
+      "url": "http://eu-s2-depot.classic.blizzard.com:80/5b44ae248c7068c78683be88776e13796f5f614104da8e0456de02d0dc9148e4.s2ml"
+    },
+    {
+      "locale": "deDE",
+      "fileIndex": 0,
+      "handle": "73326d6c0000455534476866da050258728387e360f62c2b04c7444c90106e2ae53f5f3df8182dc5",
+      "sha256": "34476866da050258728387e360f62c2b04c7444c90106e2ae53f5f3df8182dc5",
+      "bytes": 10388,
+      "url": "http://eu-s2-depot.classic.blizzard.com:80/34476866da050258728387e360f62c2b04c7444c90106e2ae53f5f3df8182dc5.s2ml"
+    }
+  ]
+}

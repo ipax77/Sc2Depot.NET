@@ -1,0 +1,239 @@
+{
+  "$roots": [
+    {
+      "$type": "Battlenet::S2Game::Summary::Data",
+      "value": {
+        "m_playerList": [
+          {
+            "m_playerObject": {
+              "m_playerObjectType": {
+                "Empty": false
+              }
+            }
+          },
+          {
+            "m_playerObject": {
+              "m_playerObjectType": {
+                "Computer": true
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "$type": "Battlenet::Result::DefinitionListContainer",
+      "value": {
+        "m_definitionList": [
+          {
+            "m_containers": [],
+            "m_form": {
+              "$enum": "SCORE_TEMPLATE",
+              "value": 0
+            },
+            "m_handle": {
+              "m_id": 100,
+              "m_nameSpace": 999
+            }
+          },
+          {
+            "m_containers": [],
+            "m_form": {
+              "$enum": "GRAPH_TEMPLATE",
+              "value": 10
+            },
+            "m_handle": {
+              "m_id": 101,
+              "m_nameSpace": 999
+            }
+          },
+          {
+            "m_containers": [],
+            "m_form": {
+              "$enum": "BUILD_ORDER_TEMPLATE",
+              "value": 5
+            },
+            "m_handle": {
+              "m_id": 102,
+              "m_nameSpace": 999
+            }
+          },
+          {
+            "m_containers": [
+              {
+                "m_handle": {
+                  "m_id": 100,
+                  "m_nameSpace": 999
+                },
+                "m_orderHint": 0
+              }
+            ],
+            "m_form": {
+              "$enum": "VALUE",
+              "value": 3
+            },
+            "m_handle": {
+              "m_id": 7,
+              "m_nameSpace": 999
+            }
+          },
+          {
+            "m_containers": [
+              {
+                "m_handle": {
+                  "m_id": 101,
+                  "m_nameSpace": 999
+                },
+                "m_orderHint": 0
+              }
+            ],
+            "m_form": {
+              "$enum": "VALUE",
+              "value": 3
+            },
+            "m_handle": {
+              "m_id": 8,
+              "m_nameSpace": 999
+            }
+          },
+          {
+            "m_containers": [
+              {
+                "m_handle": {
+                  "m_id": 102,
+                  "m_nameSpace": 999
+                },
+                "m_orderHint": 0
+              }
+            ],
+            "m_form": {
+              "$enum": "EVENT",
+              "value": 4
+            },
+            "m_handle": {
+              "m_id": 9,
+              "m_nameSpace": 999
+            }
+          },
+          {
+            "m_containers": [
+              {
+                "m_handle": {
+                  "m_id": 102,
+                  "m_nameSpace": 999
+                },
+                "m_orderHint": 0
+              }
+            ],
+            "m_form": {
+              "$enum": "EVENT",
+              "value": 4
+            },
+            "m_handle": {
+              "m_id": 10,
+              "m_nameSpace": 999
+            }
+          }
+        ]
+      }
+    },
+    {
+      "$type": "Battlenet::Result::PlayerListContainer",
+      "value": {
+        "m_playerList": [
+          {
+            "m_playerObjectType": {
+              "Empty": false
+            }
+          },
+          {
+            "m_playerObjectType": {
+              "Computer": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "$type": "Battlenet::Result::InstanceListContainer",
+      "value": {
+        "m_instanceList": [
+          {
+            "m_handle": {
+              "m_id": 7,
+              "m_nameSpace": 999
+            },
+            "m_values": [
+              [],
+              [
+                {
+                  "m_maxValue": null,
+                  "m_time": 0,
+                  "m_value": 0
+                },
+                {
+                  "m_maxValue": null,
+                  "m_time": 12,
+                  "m_value": 24
+                }
+              ]
+            ]
+          },
+          {
+            "m_handle": {
+              "m_id": 8,
+              "m_nameSpace": 999
+            },
+            "m_values": [
+              [],
+              [
+                {
+                  "m_maxValue": null,
+                  "m_time": 0,
+                  "m_value": 100
+                },
+                {
+                  "m_maxValue": null,
+                  "m_time": 12,
+                  "m_value": 250
+                }
+              ]
+            ]
+          },
+          {
+            "m_handle": {
+              "m_id": 9,
+              "m_nameSpace": 999
+            },
+            "m_values": [
+              [],
+              [
+                {
+                  "m_maxValue": 65551,
+                  "m_time": 53247,
+                  "m_value": 14
+                }
+              ]
+            ]
+          },
+          {
+            "m_handle": {
+              "m_id": 10,
+              "m_nameSpace": 999
+            },
+            "m_values": [
+              [],
+              [
+                {
+                  "m_maxValue": 15,
+                  "m_time": 0,
+                  "m_value": 13
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

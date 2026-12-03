@@ -47,4 +47,9 @@ public class StructuralDecodingBenchmarks
     /// <returns>The owned typed summary.</returns>
     [Benchmark]
     public GameSummary ParseTypedSummary() => GameSummaryParser.Parse(container);
+
+    /// <summary>Parses a complete summary and constructs the optional score/graph/build-order views.</summary>
+    /// <returns>The richer views, retaining their underlying source statistics.</returns>
+    [Benchmark]
+    public SummaryStatisticViews ParseSummaryAndViews() => GameSummaryParser.Parse(container).Statistics.CreateViews();
 }

@@ -97,16 +97,16 @@ optional unique FourCC, and optional unresolved visual text reference. Unknown
 form numbers, unknown flag bits, non-UTF-8 name bytes in lenient mode, and NUL or
 non-ASCII FourCC bytes are preserved. `NameBytes` is schema data, not a promise of
 a localized display label. No replacement text or game-data label is invented.
-Container relationships and order hints, art/tip metadata, achievement fields,
-and other unprojected fields remain in `Raw`.
+Container relationships and order hints are now exposed in `Containers` (S08).
+Art/tip metadata, achievement fields, and other unprojected fields remain in `Raw`.
 
 Statistics construction is eager and bounded by the already decoded collection
 and node counts. It adds typed objects and the key index to the retained raw tree;
 managed allocations are measured in [BENCHMARKS.md](BENCHMARKS.md). Collections are
 read-only and byte views follow the S06 owned-payload rules.
 
-S08 will address localized labels, score-group hierarchy, graph views, and build
-orders. S07 does not assign units based on form, unpack supply/order pairs, infer
+S08 adds [localized labels, score groups, graph views, and build orders](LOCALIZATION_AND_VIEWS.md).
+The base statistics API does not assign units based on form, unpack supply/order pairs, infer
 Direct Strike commanders, identify duplicate score rows, or promise independent
 semantic correctness from matching the Python structural representation.
 

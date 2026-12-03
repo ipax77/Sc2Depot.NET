@@ -4,7 +4,7 @@ Starting point for a standalone C#/.NET library that reads StarCraft II Battle.n
 game summaries (`.s2gs`). Created on 3 December 2026 from the Talv discussion,
 published format research, and live API/depot checks.
 
-**Status: public parsing with typed map, player, result, and statistics views.** The
+**Status: public parsing, caller-supplied localization, and richer statistic views.** The
 solution contains a library, MSTest tests, and a BenchmarkDotNet runner under
 shared quality gates. MSTest verifies the five real inputs and their saved
 structural baselines. An internal container reader validates headers, inflates
@@ -14,7 +14,9 @@ serialized value, root boundary, and consumed byte count matches the saved
 structural references. Typed views preserve original slots, raw clocks, and
 unknown values; complete raw roots remain accessible. Statistics associate all
 definitions and samples by namespace/ID without losing unknown definitions or
-empty value slots. Localization and richer views follow in the [roadmap](roadmap.md).
+empty value slots. S08 adds bounded S2ML loading, explicit locale fallback, score
+groups, graphs, and build-order projections. Real build-order validation remains
+open in the [roadmap](roadmap.md).
 
 ## Start here
 
@@ -24,6 +26,7 @@ empty value slots. Localization and richer views follow in the [roadmap](roadmap
 - [BSN decoder contract](docs/BSN_DECODER.md): values, defaults, schema selection, and limits.
 - [Typed summary API](docs/TYPED_SUMMARIES.md): usage, models, raw access, errors, and stream ownership.
 - [Statistics API](docs/STATISTICS.md): namespace/ID associations, duplicate keys, slots, and complete raw samples.
+- [Localization and richer views](docs/LOCALIZATION_AND_VIEWS.md): S2ML resolution, groups, graphs, build orders, and evidence limits.
 - [API and raw file access](docs/API_ACCESS.md): verified acquisition path and draft differences.
 - [Open questions](docs/OPEN_QUESTIONS.md): decisions and evidence still needed.
 - [Sources](docs/SOURCES.md): primary references and validation evidence.
@@ -58,6 +61,11 @@ units or handling missing fields and unknown values.
 definitions and instances, including repeated keys. Each instance retains every
 player-value slot and sample; an unknown definition never discards data. See the
 [statistics contract](docs/STATISTICS.md) for positional associations and raw clocks.
+
+`summary.Localization` preserves locale/file indices and resolves references using
+caller-loaded `S2mlStringTable` objects. `summary.Statistics.CreateViews()` creates
+optional score groups, graph selections, and build orders while retaining original
+samples. See [usage and contracts](docs/LOCALIZATION_AND_VIEWS.md).
 
 ## Build and validate
 
@@ -137,12 +145,13 @@ dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Releas
 Measure structural and typed decoding with a warm schema, excluding file I/O:
 
 ```powershell
-dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' --job Short --artifacts artifacts/benchmarks/s07
+dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' --job Short --artifacts artifacts/benchmarks/s08
 ```
 
 `DecodePayload` measures BSN decoding alone; `InflateAndDecode` also includes the
 container reader; `ParseTypedSummary` also constructs public typed views and the
-statistics index. See
+statistics index, parent references, and locale slots. `ParseSummaryAndViews` also
+constructs the optional richer views. Neither method loads S2ML or invokes a resolver. See
 [measurements](docs/BENCHMARKS.md) for the results and their
 limits. CI executes all benchmarks as Dry smoke jobs. Reports are ignored
 under `artifacts/`; the default `BenchmarkDotNet.Artifacts/` directory is also ignored.
@@ -155,9 +164,12 @@ Verify the separate Python reference baseline with Python 3.13.2 (no pip depende
 
 ```powershell
 python tools/reference/run.py
+python -B tools/reference/verify_views.py
 ```
 
-CI runs this command in a separate Python reference job. The .NET build and test
+CI runs these commands in a separate Python reference job. The S08 check verifies
+four real S2ML files and the additional semantic fixtures without network access.
+The .NET build and test
 jobs do not require Python. Normal verification writes only ignored artifacts;
 baseline regeneration is an explicit, reviewed reference-tooling operation.
 

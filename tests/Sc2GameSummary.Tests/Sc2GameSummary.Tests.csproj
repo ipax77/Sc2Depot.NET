@@ -19,5 +19,11 @@
     <None Include="../../samples/reference/*.json"
           Link="Fixtures/reference/%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/localization/*.s2ml;../../samples/localization/*.json"
+          Link="Fixtures/localization/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/views/*.s2gs;../../samples/views/*.json"
+          Link="Fixtures/views/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

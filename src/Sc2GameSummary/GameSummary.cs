@@ -20,6 +20,7 @@ public sealed class GameSummary
         ResultPlayers = Array.AsReadOnly((Roots[2].GetField("m_playerList")?.Items ?? [])
             .Select(player => new SummaryPlayerObject(player)).ToArray());
         Statistics = new(Roots, ResultPlayers);
+        Localization = new(data.GetField("m_workingSet"));
         ConsumedBytes = structure.ConsumedBytes;
     }
 
@@ -46,6 +47,9 @@ public sealed class GameSummary
 
     /// <summary>Gets statistic definitions, instances, and every sample, associated by namespace and ID.</summary>
     public SummaryStatistics Statistics { get; }
+
+    /// <summary>Gets original locale/file tables and caller-supplied localization support.</summary>
+    public SummaryLocalization Localization { get; }
 
     /// <summary>Gets every complete raw root, including definitions and all instance lists.</summary>
     public IReadOnlyList<SummaryValue> Roots { get; }
