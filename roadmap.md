@@ -1,0 +1,121 @@
+# Sc2GameSummary roadmap
+
+A trackable sequence of implementation slices for a clean, standalone .NET 10
+library. This is a delivery checklist, not a full specification. Keep format
+details in [FORMAT.md](docs/FORMAT.md), boundaries in [SCOPE.md](docs/SCOPE.md),
+and unresolved design questions in [OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md).
+
+## Tracking
+
+Work in dependency order. Keep slice IDs stable; mark a checkbox complete only
+when its completion criteria and the shared quality gates pass. Use each evidence
+line for PR/commit links and validation results. Record work in progress or blockers
+there without checking the box. Resolve detailed design questions in the relevant
+slice rather than expanding this document into a specification.
+
+## Quality gates
+
+- Target .NET 10 with nullable reference types enabled. Centralize build settings
+  so the library, tests, and benchmarks use the same quality baseline.
+- Set `TreatWarningsAsErrors=true`, `CodeAnalysisTreatWarningsAsErrors=true`,
+  `EnableNETAnalyzers=true`, `RunAnalyzersDuringBuild=true`, `AnalysisLevel=10`,
+  `AnalysisMode=All`, and `EnforceCodeStyleInBuild=true`.
+- Configure build-enforced style rules in `.editorconfig`. Allow only narrowly
+  scoped, documented analyzer exceptions; no blanket warning suppression or
+  analyzer-warning opt-out.
+- Use MSTest for unit, fixture, and integration tests. Require relevant tests and
+  a clean Release build for every implementation slice.
+- Use a separate BenchmarkDotNet project to measure execution time and
+  allocations. Compare established benchmarks when changing parsing paths;
+  introduce numeric regression thresholds only after measurements are repeatable.
+  Keep generated reports under ignored build artifacts.
+- Update public API documentation and slice evidence with the implementation.
+  Keep the runtime library offline and independent of Python, dsstats, network
+  access, credentials, and an installed StarCraft II client.
+
+## Implementation slices
+
+- [x] **S00 — Research and reference baseline**
+  - Outcome: preserve real inputs, pinned reference tooling, and expected output.
+  - Done when: five fixtures have provenance and structural baselines, with exact
+    input consumption and Python roundtrips recorded.
+  - Evidence: [fixtures](samples/README.md), [reference tooling](tools/reference/README.md),
+    and [validation manifest](samples/reference/manifest.json).
+
+- [ ] **S01 — Engineering foundation**
+  - Outcome: add the library, MSTest, and BenchmarkDotNet projects to the solution.
+  - Done when: shared build settings and formatting rules enforce the quality
+    gates; CI restores/builds/tests the solution and verifies formatting; MSTest
+    discovery is verified and the benchmark runner is wired up.
+  - Evidence: —
+
+- [ ] **S02 — Fixture verification harness**
+  - Outcome: load checked-in inputs and structural expectations from MSTest.
+  - Done when: fixture integrity and baseline loading are checked offline without
+    regenerating expected files or requiring Python for the .NET tests; the
+    existing Python baseline verification remains a separate reference check.
+  - Evidence: —
+
+- [ ] **S03 — ZpmC container reader**
+  - Outcome: validate headers and inflate bounded payloads.
+  - Done when: all five fixtures load; malformed headers, truncation, corrupt
+    compression, size mismatches, and resource limits have MSTest coverage.
+    Add the first meaningful container benchmarks.
+  - Evidence: —
+
+- [ ] **S04 — Schema-driven BSN decoder**
+  - Outcome: use the pinned schema to decode values, defaults, choices, and
+    unknown fields, keeping schema strictness separate from resource limits.
+  - Done when: synthetic tests cover integer encoding, byte order, absent fields,
+    zero-payload Null choices, unknown fields, invalid tags, and decoder limits.
+  - Evidence: —
+
+- [ ] **S05 — Complete structural decoding**
+  - Outcome: decode the complete S2GS root sequence before interpreting it.
+  - Done when: all five fixtures match structural reference data, root boundaries,
+    and exact input consumption (currently 15 roots per fixture). Record full
+    decoding time and allocation baselines.
+  - Evidence: —
+
+- [ ] **S06 — Typed summary models**
+  - Outcome: expose map, player, and result data through byte/stream parsing
+    entry points.
+  - Done when: tests preserve original player slots, raw clocks, and unknown
+    values, including empty/computer/observer cases; parsing failures and stream
+    ownership are documented.
+  - Evidence: —
+
+- [ ] **S07 — Statistics**
+  - Outcome: associate statistic definitions and samples by `(namespace, id)`.
+  - Done when: tests show that custom statistics, unknown definitions, raw values,
+    original player-slot associations, and every time-series sample are retained.
+  - Evidence: —
+
+- [ ] **S08 — Localization and richer views**
+  - Outcome: support caller-supplied S2ML localization, score groups, graphs, and
+    build orders.
+  - Done when: missing locales/handles retain indices and unresolved references;
+    additional verified localization and semantic fixtures support the exposed
+    interpretations. The current corpus has no S2ML files and cannot prove these.
+  - Evidence: —
+
+- [ ] **S09 — Release readiness**
+  - Outcome: prepare a documented, validated library package.
+  - Done when: public API and documentation are reviewed; fixture coverage is
+    expanded and supported cases documented; performance is reviewed; package
+    identity, ownership, and release policy are agreed; [MIT license](LICENSE)
+    metadata and third-party notices are verified; a packed-library consumer smoke
+    test passes.
+  - Evidence: —
+
+## Boundaries and later work
+
+Structural reference agreement is required; matching the Python semantic views
+alone does not establish correct units, labels, or Direct Strike commander data.
+Real observer, melee/co-op, and historical-build coverage is still missing. Use
+synthetic cases for parser edge conditions while collecting broader evidence.
+
+API signatures and detailed compatibility policies belong to their implementation
+slices. CLI/JSON export tooling, network/cache adapters, C# encoding/roundtripping,
+and dsstats integration remain later backlog items. Full replay reconstruction
+and rating/database work are outside the initial library scope.

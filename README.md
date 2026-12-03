@@ -4,13 +4,14 @@ Starting point for a standalone C#/.NET library that reads StarCraft II Battle.n
 game summaries (`.s2gs`). Created on 3 December 2026 from the Talv discussion,
 published format research, and live API/depot checks.
 
-**Status: documentation, buildable .NET 10 project scaffold, and five real binary
-samples. No parser or public API has been implemented.** The project has no package
-dependencies and is not yet packable or included in the server solution.
+**Status: documentation, an empty solution, and five real binary samples. No C#
+project, parser, or public API has been implemented.** The roadmap starts with a
+.NET 10 library, MSTest tests, and a BenchmarkDotNet project under shared quality gates.
 
 ## Start here
 
-- [Scope and implementation plan](docs/SCOPE.md): proposed boundaries and priorities.
+- [Implementation roadmap](roadmap.md): trackable slices, quality gates, and completion criteria.
+- [Scope and boundaries](docs/SCOPE.md): library purpose and research guidance.
 - [Binary format notes](docs/FORMAT.md): container, decoder, statistics and pitfalls.
 - [API and raw file access](docs/API_ACCESS.md): verified acquisition path and draft differences.
 - [Open questions](docs/OPEN_QUESTIONS.md): decisions and evidence still needed.
@@ -26,12 +27,6 @@ Verify the Python reference baseline with Python 3.13.2 (no pip dependencies):
 python tools/reference/run.py
 ```
 
-Build the scaffold from the repository root:
-
-```powershell
-dotnet build Sc2GameSummary.csproj
-```
-
 The parser should eventually accept bytes or a stream and return game-summary
 data. Network fetching, API authentication, database ingestion and dsstats ratings
 belong outside its core. The `src/tools/sc2arcade.v2test` tool in the dsstats repository investigates API
@@ -43,5 +38,6 @@ and our proposed design. See the dated evidence before relying on an API detail.
 ## Repository origin
 
 Copied from the dsstats repository's `src/tools/Sc2GameSummary` folder on
-3 December 2026. This repository builds independently; dsstats is not required.
-The original folder remains in dsstats as a snapshot.
+3 December 2026. This repository is independent of dsstats; .NET implementation
+starts with the roadmap's engineering foundation slice. The original folder
+remains in dsstats as a snapshot.
