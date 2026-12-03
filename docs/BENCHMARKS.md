@@ -266,3 +266,47 @@ The ignored report is
 `artifacts/benchmarks/s08-real/results/Sc2GameSummary.Benchmarks.BuildOrderBenchmarks-report-github.md`.
 CI's existing wildcard Dry run includes both new cases; a hosted run has not yet
 been observed.
+
+## Python/.NET quick comparison — 3 December 2026
+
+Compared the pinned Python reference (CPython 3.13.2, upstream revision
+`47a4ad3951e36a66ecd78c12b98e0fd24a61e49f`) with the current Release library
+(.NET 10.0.15 / SDK 10.0.403) on the same Windows 11 / i9-12900K machine.
+Both processes were pinned to logical CPU 0 (affinity mask 1). No builds/tests
+ran during measurement. .NET tiered compilation was disabled for this quick
+experiment so optimized JIT code was used after warmup.
+
+| Fixture / operation | Python median | .NET median | Python time / .NET time |
+| --- | ---: | ---: | ---: |
+| Direct Strike: inflate + structural decode | 77.93 ms | 12.79 ms | 6.09× |
+| Co-op: inflate + structural decode | 88.39 ms | 16.24 ms | 5.44× |
+| Direct Strike: parse + views | 108.44 ms | 18.55 ms | 5.85× |
+| Co-op: parse + views | 122.83 ms | 32.89 ms | 3.73× |
+
+The Direct Strike input is `eu-talv-example` (15 roots, no build events); co-op
+is the S08 Oblivion Express fixture (17 roots, 128 build events). Both implementations
+validate these counts outside timing. Structural measurements retain all decoded
+roots and exclude named-JSON conversion in Python. The .NET path additionally
+enforces its container/resource validation. Higher-level workflows are useful
+application comparisons but have different output contracts: Python materializes
+named dictionaries and applies its semantic filtering/aliases, whereas .NET
+retains typed models and original samples. Neither loads localization files.
+
+Each reported median covers 14 batch means, five operations each, across two
+fresh-process passes with reversed runtime/fixture order. Each worker first runs
+five warmup operations. Timing excludes startup, I/O, imports, schema loading,
+and JSON-text serialization. GC remains enabled; output is consumed/discarded
+on each operation. Individual batch-mean ranges were 72.67–87.67 vs 11.52–14.30 ms
+for Direct Strike structure, 84.80–91.50 vs 14.19–17.21 ms for co-op structure,
+104.80–115.73 vs 14.70–21.54 ms for Direct Strike views, and 120.67–134.19 vs
+30.15–36.23 ms for co-op views (Python vs .NET). Both passes agreed on direction.
+
+In this warm, single-core sample .NET took about one-sixth to one-fifth the time
+for structural decoding, and one-sixth to one-quarter for the complete workflows.
+This is not a universal language speed ratio, cold-start result, memory comparison,
+or performance guarantee. Two fixtures and a short custom harness do not establish
+regression thresholds; the existing BenchmarkDotNet measurements remain separate.
+
+[Harness and reproduction commands](../tools/performance/README.md).
+Raw batches, runtime versions, fixture/source hashes and configuration are in
+`artifacts/benchmarks/python-comparison/results.json` (ignored local artifact).
