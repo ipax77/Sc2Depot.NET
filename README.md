@@ -4,11 +4,12 @@ Starting point for a standalone C#/.NET library that reads StarCraft II Battle.n
 game summaries (`.s2gs`). Created on 3 December 2026 from the Talv discussion,
 published format research, and live API/depot checks.
 
-**Status: .NET 10 engineering foundation and offline fixture verification.** The
+**Status: bounded ZpmC container inflation and offline fixture verification.** The
 solution contains a library, MSTest tests, and a BenchmarkDotNet runner under
 shared quality gates. MSTest verifies the five real inputs and their saved
-structural baselines. The library has no parser or public API yet; container
-reading is next in the [roadmap](roadmap.md).
+structural baselines. An internal container reader validates headers, inflates
+bounded payloads, and rejects incomplete or trailing compressed data. BSN decoding
+and the public summary API follow in the [roadmap](roadmap.md).
 
 ## Start here
 
@@ -40,20 +41,28 @@ the build-enforced C# style. Public library APIs must have XML documentation;
 all projects emit documentation files (also required for unused-using enforcement).
 The test and benchmark classes have documented, type-scoped `CA1515` exceptions
 for MSTest's default discovery and BenchmarkDotNet's generated assembly access.
+The synthetic container test-data helper has a method-scoped `CA5394` exception
+for deliberately reproducible pseudo-random bytes; runtime code has no analyzer suppressions.
 CI runs the same checks on Windows and Linux, plus a benchmark smoke run.
 
 MSTest loads the library and checks its target framework, then verifies fixture
 inventory, input/replay hashes and sizes, saved API match hashes, and all ten
 baseline hashes. Structural checks load all 15 roots per fixture and compare
 their types with the reference manifest's contiguous byte spans and consumption
-records. These checks validate preserved evidence; they do not decode S2GS bytes
-or independently establish the recorded roundtrips or semantic interpretations.
+records. These fixture checks validate preserved evidence; they do not decode
+S2GS bytes or independently establish the recorded roundtrips or semantic interpretations.
 
 The test build copies fixtures into `Fixtures/` beside the test assembly. Loading
 uses `AppContext.BaseDirectory`, so no repository discovery or particular working
 directory is required. Missing or changed evidence fails the tests; no test
 downloads files, invokes Python, or regenerates expectations. See the
 [fixture harness](samples/README.md#net-fixture-verification) for details.
+
+Container tests compare the full inflated fixture payloads with independently
+recorded Python zlib SHA-256s. Synthetic tests exercise empty payloads, truncated
+headers/streams/checksums, invalid zlib data, unsupported versions/dictionaries,
+size mismatches, trailing/concatenated streams, and compressed/inflated limits.
+See the [container contract](docs/FORMAT.md#container-reader-contract-s03).
 
 List available benchmarks, then exercise the runner with a short smoke job:
 
@@ -63,8 +72,16 @@ dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Releas
 ```
 
 The SHA-256 smoke workload validates generated builds, execution, and allocation
-reporting; its timings are not a parser performance baseline. S03 introduces
-container benchmarks. Omit `--job Dry` for full measurements. Reports are ignored
+reporting; its timings are not a parser performance baseline. Container benchmarks
+measure header validation and inflation for all five real inputs, excluding file
+I/O. Run a short measurement or omit `--job Short` for the default full job:
+
+```powershell
+dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*ContainerBenchmarks*' --job Short --artifacts artifacts/benchmarks/s03
+```
+
+See [container measurements](docs/BENCHMARKS.md) for the initial results and their
+limits. CI executes all benchmarks as Dry smoke jobs. Reports are ignored
 under `artifacts/`; the default `BenchmarkDotNet.Artifacts/` directory is also ignored.
 Package restore needs NuGet access or a populated package cache; the runtime
 library and .NET tests require neither network access nor Python.

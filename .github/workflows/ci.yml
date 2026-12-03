@@ -38,7 +38,7 @@ jobs:
       - name: Test
         run: dotnet test Sc2GameSummary.slnx --configuration Release --no-build --logger trx --results-directory artifacts/test-results
       - name: Benchmark runner smoke test
-        run: dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*RunnerSmokeBenchmarks*' --job Dry --artifacts artifacts/benchmarks
+        run: dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*' --job Dry --artifacts artifacts/benchmarks
       - name: Upload validation reports
         if: always()
         uses: actions/upload-artifact@v4

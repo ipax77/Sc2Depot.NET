@@ -1,2 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sc2GameSummary.Tests" />
+    <InternalsVisibleTo Include="Sc2GameSummary.Benchmarks" />
+  </ItemGroup>
 </Project>

@@ -72,13 +72,24 @@ slice rather than expanding this document into a specification.
     passed. The separate Python 3.13.2 check passed four upstream self-tests and
     verified all 11 reference outputs without updating expectations. CI now runs
     that check in an independent job; a hosted run has not yet been observed.
+    Implementation commit: `7a963b4`.
 
-- [ ] **S03 — ZpmC container reader**
+- [x] **S03 — ZpmC container reader**
   - Outcome: validate headers and inflate bounded payloads.
   - Done when: all five fixtures load; malformed headers, truncation, corrupt
     compression, size mismatches, and resource limits have MSTest coverage.
     Add the first meaningful container benchmarks.
-  - Evidence: —
+  - Evidence: [reader](src/Sc2GameSummary/Containers/ZpmcContainerReader.cs),
+    [contract](docs/FORMAT.md#container-reader-contract-s03),
+    [tests](tests/Sc2GameSummary.Tests/ZpmcContainerReaderTests.cs), and
+    [initial benchmark measurements](docs/BENCHMARKS.md).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
+    passed with zero warnings/errors; formatting verification passed; all 51
+    MSTest cases passed. All five inflated fixture hashes match independently
+    recorded Python zlib results. BenchmarkDotNet ShortRun completed for all five
+    fixtures (means 172.6–215.6 µs, managed allocations 188.54–188.89 KiB); results
+    are preliminary, without regression thresholds. CI exercises the container
+    benchmarks as Dry jobs; a hosted run has not yet been observed.
 
 - [ ] **S04 — Schema-driven BSN decoder**
   - Outcome: use the pinned schema to decode values, defaults, choices, and

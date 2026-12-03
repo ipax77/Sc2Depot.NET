@@ -9,4 +9,9 @@
   <ItemGroup>
     <ProjectReference Include="../../src/Sc2GameSummary/Sc2GameSummary.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="../../samples/manifest.json;../../samples/*.s2gs"
+          Link="Fixtures/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
