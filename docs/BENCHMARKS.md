@@ -348,3 +348,42 @@ estimate of ±9.348 ms); these preliminary results establish no regression thres
 or throughput promise. No cold-start or stream-performance claim is made.
 Generated logs and CSV/Markdown/HTML reports remain ignored under
 `artifacts/benchmarks/s11/`.
+
+## S13 map-information decoding — 3 December 2026
+
+`MapInfoBenchmarks` compares borrowed structural decoding with public owned
+S2MI parsing for the four preserved fixtures. Both paths explicitly allow the
+single legacy suffix; setup checks file hashes/sizes and warms the schema.
+File I/O, schema loading, linked-header fetching and JSON export are excluded.
+No shared BSN, S2GS or S2MH decoding logic changed.
+
+```powershell
+dotnet run --project benchmarks/Sc2Depot.Benchmarks --configuration Release --no-build -- --filter '*MapInfoBenchmarks*' '*MapHeaderBenchmarks*' --job Short --artifacts artifacts/benchmarks/s13
+```
+
+All 16 ShortRun measurements completed on Windows 11 / Intel i9-12900K,
+SDK 10.0.403 / .NET 10.0.15 x64 RyuJIT with BenchmarkDotNet 0.15.8, one launch,
+three warmups and three measurement iterations. NuGet vulnerability lookup was
+disabled for this local run (`$env:NuGetAudit = 'false'`) because the sandbox
+could not reach the feed; test-host/build-host process communication also required
+running the tool outside the sandbox. No repository validation policy was changed.
+
+| S13 fixture | Borrowed mean | Public owned mean | Borrowed allocated | Public allocated |
+| --- | ---: | ---: | ---: | ---: |
+| `cn-legacy-suffix` | 4.320 µs | 5.906 µs | 12.72 KiB | 14.15 KiB |
+| `eu-direct-strike` | 4.548 µs | 4.875 µs | 13.09 KiB | 14.58 KiB |
+| `eu-long-name` | 6.247 µs | 4.816 µs | 13.16 KiB | 14.75 KiB |
+| `eu-official-mod` | 5.171 µs | 5.718 µs | 13.30 KiB | 14.88 KiB |
+
+The eight established S2MH comparison operations retained the S11 allocation
+figures at reported precision: borrowed/public allocations of 929.77/943.87,
+25.77/29.19, 25.88/29.28 and 25,667.39/26,110.52 KiB for the respective S11 cases.
+Borrowed/public means were 356.570/398.480 µs, 7.362/9.275 µs, 7.605/8.930 µs,
+and 21.859/24.412 ms. These timings are higher than S11; this run overlapped
+development validation work and is not a controlled before/after timing comparison.
+
+S2MI timing intervals are also wide (for example ±15.978 µs for the long-name
+borrowed case), even reversing the expected owned/borrowed ordering in that case.
+These are preliminary allocation/time observations, not a speedup, regression
+threshold, cold-start result, stream benchmark, or throughput promise.
+Generated reports remain ignored under `artifacts/benchmarks/s13/`.

@@ -145,3 +145,10 @@ This is structural reference evidence, not independent semantic validation or
 public .NET S2MH decoder support by itself. S11 adds separate
 [public decoder comparisons](../../docs/MAP_HEADERS.md) against these unchanged
 baselines. Python verification remains a manual check, separate from .NET tests.
+
+## S13 map information
+
+Run `python -B tools/reference/verify_map_info.py` for the separate offline S2MI
+check. It verifies the four preserved inputs, pinned catalog identity, full trees,
+root boundaries, exact legacy suffix and both roundtrips with the suffix retained.
+See [fixture provenance and baseline policy](../../samples/map-info/README.md).

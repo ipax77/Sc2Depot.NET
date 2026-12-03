@@ -164,3 +164,9 @@ for sample in manifest["samples"]:
 
 Run without Python's `-O` flag so assertions remain enabled. This check is a
 fixture integrity aid, not the .NET parser's input-validation design.
+
+## Map information (S13)
+
+Four additional [S2MI fixtures](map-info/README.md) preserve map information,
+including a historical single-byte suffix. Their independent corpus manifest and
+pinned structural baselines support the public [S2MI API](../docs/MAP_INFO.md).

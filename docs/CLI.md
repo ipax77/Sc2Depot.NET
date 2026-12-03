@@ -1,13 +1,14 @@
 # Sc2Depot CLI
 
 `Sc2Depot.Cli` is an offline .NET tool for exporting StarCraft II `.s2gs`
-game summaries and plain-BSN `.s2mh` map headers to JSON. It requires the .NET 10
-runtime; building and installing with `dotnet tool` requires the .NET 10 SDK.
+game summaries, plain-BSN `.s2mh` map headers and `.s2mi` map information to JSON.
+It requires the .NET 10 runtime; building and installing with `dotnet tool`
+requires the .NET 10 SDK.
 Preview `0.1.0-preview.1` is
 [published on NuGet](https://www.nuget.org/packages/Sc2Depot.Cli/0.1.0-preview.1).
 
 Part of [Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET). The installed
-command is `sc2depot`. S2MH export and format selection are unreleased source-build
+command is `sc2depot`. S2MH/S2MI export and format selection are unreleased source-build
 features; the published `0.1.0-preview.1` tool exports S2GS summaries only. Local
 package validation retains that base version; choose a new version before publication.
 
@@ -32,7 +33,8 @@ package separately is unnecessary.
 ## Usage
 
 ```text
-sc2depot [--format s2gs|s2mh] [--raw] [--compact] [--strict] [--] <file|->
+sc2depot [--format s2gs|s2mh|s2mi] [--raw] [--compact] [--strict]
+         [--allow-legacy-trailing-byte] [--] <file|->
 sc2depot --help
 sc2depot --version
 ```
@@ -43,33 +45,44 @@ sc2depot --raw --compact match.s2gs > match.raw.json
 sc2depot map.s2mh > map.json
 sc2depot --raw --compact map.s2mh > map.raw.json
 sc2depot --format s2mh downloaded-header.bin > map.json
+sc2depot map.s2mi > info.json
+sc2depot --raw --compact map.s2mi > info.raw.json
+sc2depot --allow-legacy-trailing-byte legacy.s2mi > legacy.json
 sc2depot -- --filename-starting-with-dashes.s2gs
 ```
 
-The final file extension selects `.s2gs` or `.s2mh`, case-insensitively. The CLI
+The final file extension selects `.s2gs`, `.s2mh` or `.s2mi`, case-insensitively. The CLI
 does not guess from the bytes or retry another decoder after a parse error.
-Missing or unsupported extensions are usage errors unless `--format s2gs` or
-`--format s2mh` is supplied. This explicit option overrides the extension; format
-values are also case-insensitive. Specify the option at most once, before `--`.
+Missing or unsupported extensions are usage errors unless `--format s2gs`,
+`--format s2mh` or `--format s2mi` is supplied. This explicit option overrides the
+extension; format values are also case-insensitive. Specify it at most once, before `--`.
 The `--` marker makes subsequent arguments literal paths, not options.
 
 Use `-` as the input path to consume binary standard input. For compatibility,
-bare `-` defaults to S2GS; use `--format s2mh -` for a map header. For example,
+bare `-` defaults to S2GS; use `--format s2mh -` for a map header or
+`--format s2mi -` for map information. For example,
 in a POSIX shell:
 
 ```sh
 cat match.s2gs | sc2depot - > match.json
 cat map.s2mh | sc2depot --format s2mh - > map.json
+cat map.s2mi | sc2depot --format s2mi - > info.json
 ```
 
 The input must be binary, not a shell's decoded text. One invocation reads exactly
-one file. S2MH input remains plain BSN; ZpmC-wrapped map headers are unsupported.
+one file. S2MH and S2MI input remain plain BSN; ZpmC wrappers are unsupported.
 
 JSON goes to stdout, diagnostics to stderr. Exit codes are `0` for success, `1`
 for input/parse/output errors, and `2` for invalid command-line arguments.
 `--compact` removes indentation. `--strict` enables the pinned schema's bounds
 and string validation. The library's default resource limits always apply.
 Malformed input is fully parsed before any JSON is written.
+
+S2MI rejects trailing bytes by default. `--allow-legacy-trailing-byte` explicitly
+accepts at most one uninterpreted suffix byte, preserved in `mapInfo.trailingBytes`.
+It is independent of `--strict`, never accepts a second complete root, and is a
+usage error for any format other than S2MI (before opening a file or reading stdin).
+See the [library suffix contract](https://github.com/ipax77/Sc2Depot.NET/blob/main/docs/MAP_INFO.md#legacy-suffix-policy).
 
 ## JSON contract (preview)
 
@@ -97,8 +110,23 @@ All ordered entries and duplicates are retained. These sections can be large.
 header section, including arcade/game data and unknown fields. Its `wireBytes`
 is the entire original plain-BSN file encoded as Base64; all node offsets refer
 to that file. Redundant `raw` properties on nested projections remain omitted.
-No additional raw-tree property is added to ordinary output. Both formats share
-the following scalar conventions:
+No additional raw-tree property is added to ordinary output.
+
+S2MI output contains `formatVersion: 1` and `mapInfo` (no `summary` or `mapHeader`).
+It includes identifiers, raw packed version, name and original name bytes, header
+handle, raw map size and clocks, main locale, stored flags, and consumed root bytes.
+Author toon name/handle, profile record address, labels and cluster parent/children
+use the same complete BSN value shape as the header's structured sections.
+Missing values and duplicate entries remain intact. Linked headers are not fetched.
+
+`mapInfo.trailingBytes` is always present as Base64, empty (`""`) without a suffix.
+`--raw` additionally includes `mapInfo.raw`, the complete decoded root, and
+`mapInfo.inputBytes`, the entire original file as Base64. `raw.wireBytes` excludes
+any suffix; appending `trailingBytes` reconstructs `inputBytes` exactly.
+`consumedBytes` counts only the root. Ordinary output omits `raw` and `inputBytes`;
+redundant nested `raw` projections remain omitted in both modes.
+
+All formats share the following scalar conventions:
 
 - Arbitrary-precision integers are decimal **strings**, avoiding precision loss
   in JSON consumers. Ordinary counts and offsets remain JSON numbers.
@@ -120,6 +148,7 @@ From the repository root, run the CLI directly or build a local package:
 ```powershell
 dotnet run --project src/Sc2Depot.Cli -- match.s2gs
 dotnet run --project src/Sc2Depot.Cli -- map.s2mh
+dotnet run --project src/Sc2Depot.Cli -- map.s2mi
 dotnet pack src/Sc2Depot.Cli -c Release -o artifacts/cli-packages
 ```
 
@@ -135,7 +164,8 @@ pwsh -NoProfile -File tools/cli-smoke/verify.ps1
 ```
 
 This packs the tool, installs from an isolated local feed into a fresh tool path
-and package cache, and exercises the installed command against seven real summaries
-and four real map headers, raw export, binary stdin, case-insensitive extensions,
+and package cache, and exercises the installed command against seven real summaries,
+four real map headers and four real map-information files, raw export, binary stdin,
+legacy suffix preservation, case-insensitive extensions,
 explicit format overrides, help/version, and failure exit codes. CI runs it on
 Windows and Linux. It does not publish or install a global tool.

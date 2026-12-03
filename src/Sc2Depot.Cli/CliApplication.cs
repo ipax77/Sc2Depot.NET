@@ -5,16 +5,19 @@ namespace Sc2Depot.Cli;
 internal static class CliApplication
 {
     private const string Help = """
-        Usage: sc2depot [--format s2gs|s2mh] [--raw] [--compact] [--strict] [--] <file|->
+        Usage: sc2depot [--format s2gs|s2mh|s2mi] [--raw] [--compact] [--strict]
+                       [--allow-legacy-trailing-byte] [--] <file|->
 
-        Parse one local S2GS summary or plain-BSN S2MH map header and write JSON.
-        Select the format by file extension (.s2gs or .s2mh, case-insensitive).
-        Use - for binary stdin (defaults to S2GS); use --format s2mh - for a header.
+        Export one S2GS summary, plain-BSN S2MH header or S2MI map information file.
+        Select the format by file extension (.s2gs, .s2mh or .s2mi, case-insensitive).
+        Use - for binary stdin (defaults to S2GS); select other formats with --format.
 
-          --format    Override the extension with s2gs or s2mh, including for stdin.
+          --format    Override the extension with s2gs, s2mh or s2mi, including for stdin.
           --raw       Include complete decoded roots and their original wire bytes.
           --compact   Write compact JSON instead of indented JSON.
           --strict    Enforce the pinned schema's bounds and string validity.
+          --allow-legacy-trailing-byte
+                      Accept and preserve a single legacy suffix byte (S2MI only).
           --help, -h  Show this help.
           --version   Show the tool version.
           --          Treat subsequent arguments as paths, even if they start with -.
@@ -43,6 +46,7 @@ internal static class CliApplication
         bool raw = false;
         bool compact = false;
         bool strict = false;
+        bool allowLegacyTrailingByte = false;
         bool pathsOnly = false;
         string? format = null;
         for (int index = 0; index < args.Length; index++)
@@ -55,11 +59,12 @@ internal static class CliApplication
                     case "--raw": raw = true; continue;
                     case "--compact": compact = true; continue;
                     case "--strict": strict = true; continue;
+                    case "--allow-legacy-trailing-byte": allowLegacyTrailingByte = true; continue;
                     case "--": pathsOnly = true; continue;
                     case "--format":
                         if (format is not null || index + 1 >= args.Length || !TryFormat(args[index + 1], out format))
                         {
-                            error.WriteLine("Specify --format once with s2gs or s2mh. Use --help for usage.");
+                            error.WriteLine("Specify --format once with s2gs, s2mh or s2mi. Use --help for usage.");
                             return 2;
                         }
 
@@ -100,20 +105,26 @@ internal static class CliApplication
                 }
                 else if (!TryFormat(extension.StartsWith('.') ? extension[1..] : extension, out format))
                 {
-                    error.WriteLine("Cannot select a format: use a .s2gs or .s2mh file, or specify --format s2gs|s2mh.");
+                    error.WriteLine("Cannot select a format: use a .s2gs, .s2mh or .s2mi file, or specify --format s2gs|s2mh|s2mi.");
                     return 2;
                 }
+            }
+
+            if (allowLegacyTrailingByte && format != "s2mi")
+            {
+                error.WriteLine("--allow-legacy-trailing-byte requires the s2mi format. Use --help for usage.");
+                return 2;
             }
 
             string json;
             if (path == "-")
             {
-                json = ParseAndSerialize(input, format, raw, compact, strict);
+                json = ParseAndSerialize(input, format, raw, compact, strict, allowLegacyTrailingByte);
             }
             else
             {
                 using FileStream file = File.OpenRead(path);
-                json = ParseAndSerialize(file, format, raw, compact, strict);
+                json = ParseAndSerialize(file, format, raw, compact, strict, allowLegacyTrailingByte);
             }
 
             output.WriteLine(json);
@@ -130,12 +141,20 @@ internal static class CliApplication
     private static bool TryFormat(string value, out string? format)
     {
         format = value.Equals("s2gs", StringComparison.OrdinalIgnoreCase) ? "s2gs"
-            : value.Equals("s2mh", StringComparison.OrdinalIgnoreCase) ? "s2mh" : null;
+            : value.Equals("s2mh", StringComparison.OrdinalIgnoreCase) ? "s2mh"
+            : value.Equals("s2mi", StringComparison.OrdinalIgnoreCase) ? "s2mi" : null;
         return format is not null;
     }
 
-    private static string ParseAndSerialize(Stream input, string? format, bool raw, bool compact, bool strict) =>
-        format == "s2mh"
-            ? DepotJson.Serialize(MapHeaderParser.Parse(input, new() { StrictSchemaBounds = strict }), raw, compact)
-            : DepotJson.Serialize(GameSummaryParser.Parse(input, new() { StrictSchemaBounds = strict }), raw, compact);
+    private static string ParseAndSerialize(Stream input, string? format, bool raw, bool compact, bool strict,
+        bool allowLegacyTrailingByte) => format switch
+        {
+            "s2mi" => DepotJson.Serialize(MapInfoParser.Parse(input, new()
+            {
+                StrictSchemaBounds = strict,
+                AllowLegacyTrailingByte = allowLegacyTrailingByte,
+            }), raw, compact),
+            "s2mh" => DepotJson.Serialize(MapHeaderParser.Parse(input, new() { StrictSchemaBounds = strict }), raw, compact),
+            _ => DepotJson.Serialize(GameSummaryParser.Parse(input, new() { StrictSchemaBounds = strict }), raw, compact),
+        };
 }

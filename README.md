@@ -18,7 +18,8 @@ or third-party runtime NuGet dependencies.
 The API may change during preview; see the [release policy](docs/RELEASE_READINESS.md).
 Source builds also include the unreleased [plain-BSN map-header reader](docs/MAP_HEADERS.md)
 and [CLI export](docs/CLI.md) for `.s2mh` files; these features are not in the
-published `0.1.0-preview.1` packages.
+published `0.1.0-preview.1` packages. Source builds also add the
+[map-information decoder](docs/MAP_INFO.md) and CLI export for `.s2mi` files.
 
 ## Features
 
@@ -61,9 +62,12 @@ extension (case-insensitive):
 
 ```powershell
 dotnet run --project src/Sc2Depot.Cli -- map.s2mh > map.json
+dotnet run --project src/Sc2Depot.Cli -- map.s2mi > info.json
 ```
 
-Use `--format s2mh` for renamed files or binary stdin; bare `-` still means S2GS.
+Use `--format s2mh` or `--format s2mi` for renamed files or binary stdin; bare `-`
+still means S2GS. Legacy S2MI files with a single trailing byte require
+`--allow-legacy-trailing-byte`; the byte is retained in JSON.
 
 ### Use the library
 
@@ -100,7 +104,10 @@ Source builds can parse plain-BSN map headers (`.s2mh`) using
 `MapHeaderParser.Parse(File.ReadAllBytes("map.s2mh"))`. The result exposes map
 metadata, archive references, variant/dependency lists and the complete raw tree.
 Four preserved map headers validate this reader; see the [API contract](docs/MAP_HEADERS.md).
-Map information (`.s2mi`) and matchmaker headers (`.s2qh`) remain future extensions.
+Source builds also decode `.s2mi` map information with `MapInfoParser.Parse`,
+including typed metadata, header references and complete raw data. Four preserved
+fixtures validate this reader; see the [API and legacy-suffix policy](docs/MAP_INFO.md).
+Matchmaker headers (`.s2qh`) remain a future extension.
 
 Validation includes seven real summaries: five Direct Strike games, a 2019 co-op
 game, and a 2012 melee/observer game, plus synthetic edge cases. The parser uses an

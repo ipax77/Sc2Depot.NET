@@ -151,5 +151,53 @@ foreach ($case in @(
     $result = Invoke-Cli -Arguments $case.Arguments
     Require ($result.Code -eq $case.Code -and $result.Out -eq '' -and $result.Err.Length -gt 0) 'Failure exit/stream contract differs.'
 }
-Write-Output "Verified CLI package (seven summaries, four map headers, raw/stdin exports and format selection): $package"
+$infoDirectory = Join-Path $repoRoot 'samples/map-info'
+$infoManifest = Get-Content -LiteralPath (Join-Path $infoDirectory 'manifest.json') -Raw | ConvertFrom-Json
+Require ($infoManifest.samples.Count -eq 4) 'Expected four map-information fixtures.'
+foreach ($sample in $infoManifest.samples) {
+    $infoPath = Join-Path $infoDirectory $sample.file
+    $infoArguments = @('--compact', $infoPath)
+    if ($sample.trailingHex.Length -gt 0) {
+        $rejected = Invoke-Cli -Arguments $infoArguments
+        Require ($rejected.Code -eq 1 -and $rejected.Out -eq '' -and $rejected.Err.Length -gt 0) 'Legacy suffix accepted without opt-in.'
+        $infoArguments = @('--allow-legacy-trailing-byte') + $infoArguments
+    }
+    $result = Invoke-Cli -Arguments $infoArguments
+    Require ($result.Code -eq 0 -and $result.Err -eq '') "Map-information export failed: $($sample.file): $($result.Err)"
+    $json = $result.Out | ConvertFrom-Json -Depth 512
+    Require ($json.formatVersion -eq 1 -and $json.mapInfo.id -ceq [string] $sample.observed.mapId -and
+        $json.mapInfo.version -ceq [string] $sample.observed.rawVersion -and
+        $json.mapInfo.name -ceq $sample.observed.name -and
+        $json.mapInfo.consumedBytes -eq ($sample.bytes - $sample.trailingHex.Length / 2)) 'Incomplete map-information JSON.'
+    Require ($json.mapInfo.PSObject.Properties.Name -cnotcontains 'raw' -and
+        $json.mapInfo.PSObject.Properties.Name -cnotcontains 'inputBytes') 'Unexpected complete raw S2MI in ordinary output.'
+    $suffix = [Convert]::FromBase64String($json.mapInfo.trailingBytes)
+    Require ([Convert]::ToHexString($suffix).ToLowerInvariant() -ceq $sample.trailingHex) 'Ordinary export lost the S2MI suffix.'
+    $infoRaw = Invoke-Cli -Arguments @('--format', 's2mi', '--raw', '--compact', '--allow-legacy-trailing-byte', '-') -InputFile $infoPath
+    Require ($infoRaw.Code -eq 0 -and $infoRaw.Err -eq '') 'Raw S2MI stdin export failed.'
+    $infoJson = ($infoRaw.Out | ConvertFrom-Json -Depth 512).mapInfo
+    $infoBytes = [Convert]::FromBase64String($infoJson.inputBytes)
+    Require ([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($infoBytes)).ToLowerInvariant() -ceq $sample.sha256) 'Raw S2MI input differs from the original file.'
+    [byte[]] $reconstructed = [Convert]::FromBase64String($infoJson.raw.wireBytes) + [Convert]::FromBase64String($infoJson.trailingBytes)
+    Require ([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($reconstructed)).ToLowerInvariant() -ceq $sample.sha256) 'Root plus suffix differs from the original S2MI file.'
+}
+$infoSample = $infoManifest.samples | Where-Object trailingHex -EQ '' | Select-Object -First 1
+$uppercaseInfoPath = Join-Path $runRoot 'map.S2MI'
+[IO.File]::Copy((Join-Path $infoDirectory $infoSample.file), $uppercaseInfoPath)
+$uppercaseInfo = Invoke-Cli -Arguments @('--compact', $uppercaseInfoPath)
+Require ($uppercaseInfo.Code -eq 0 -and $uppercaseInfo.Err -eq '') 'Uppercase S2MI selection failed.'
+$renamedInfoPath = Join-Path $runRoot 'info.bin'
+[IO.File]::Copy($uppercaseInfoPath, $renamedInfoPath)
+$explicitInfo = Invoke-Cli -Arguments @('--format', 'S2MI', '--compact', $renamedInfoPath)
+Require ($explicitInfo.Code -eq 0 -and $explicitInfo.Err -eq '' -and $explicitInfo.Out -ceq $uppercaseInfo.Out) 'Explicit S2MI selection differs.'
+foreach ($case in @(
+    @{ Arguments = @('--allow-legacy-trailing-byte', '-'); Code = 2 },
+    @{ Arguments = @('--allow-legacy-trailing-byte', $uppercasePath); Code = 2 },
+    @{ Arguments = @('--format', 's2mi', '--format', 's2mi', '-'); Code = 2 },
+    @{ Arguments = @('--format', 's2mi', '-'); Code = 1 },
+    @{ Arguments = @((Join-Path $runRoot 'missing.s2mi')); Code = 1 })) {
+    $result = Invoke-Cli -Arguments $case.Arguments
+    Require ($result.Code -eq $case.Code -and $result.Out -eq '' -and $result.Err.Length -gt 0) 'S2MI failure exit/stream contract differs.'
+}
+Write-Output "Verified CLI package (seven summaries, four map headers, four map information files, raw/stdin exports and format selection): $package"
 Write-Output "SHA-256: $((Get-FileHash -LiteralPath $package).Hash.ToLowerInvariant())"

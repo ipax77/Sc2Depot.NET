@@ -32,6 +32,9 @@
     <None Include="../../samples/release-readiness/*.s2gs;../../samples/release-readiness/*.json"
           Link="Fixtures/release-readiness/%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/map-info/*.s2mi;../../samples/map-info/*.json"
+          Link="Fixtures/map-info/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../samples/map-headers/*.s2mh;../../samples/map-headers/*.json"
           Link="Fixtures/map-headers/%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />

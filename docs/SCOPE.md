@@ -21,7 +21,7 @@ do not imply Talv's approval.
 
 `Sc2Depot.NET` is the project name; `Sc2Depot` is the library package and namespace.
 The published preview supports S2GS summaries and S2ML localization; source builds
-also include the unreleased S2MH reader. The broader
+also include the unreleased S2MH and S2MI readers. The broader
 name leaves room for additional depot records using the shared decoder:
 
 | Extension | Purpose | Status |
@@ -29,7 +29,7 @@ name leaves room for additional depot records using the shared decoder:
 | `.s2gs` | Game summaries | Implemented; see the support matrix |
 | `.s2ml` | Localization string tables | Implemented; caller supplies the files |
 | `.s2mh` | Map headers | Implemented for plain BSN in source builds; [S11 contract](MAP_HEADERS.md) |
-| `.s2mi` | Map information | Future extension |
+| `.s2mi` | Map information | Plain-BSN library reader in unreleased source builds; see [API](MAP_INFO.md) |
 | `.s2qh` | Matchmaker headers | Future extension |
 
 Future formats require their own reader/model contracts and representative

@@ -38,7 +38,7 @@ public sealed record SummaryField(BigInteger Tag, string? Name, SummaryValue Val
 /// <summary>
 /// A read-only view of a decoded BSN value. Inapplicable scalar/child properties
 /// return null. Byte views belong to the parsed document and must not be modified.
-/// The historical Summary prefix also applies when this view is used by a map header.
+/// The historical Summary prefix also applies when this view is used by map headers and map information.
 /// </summary>
 public sealed class SummaryValue
 {
@@ -55,10 +55,10 @@ public sealed class SummaryValue
     /// <summary>Gets the BSN wire tag (0–9), or -1 for a schema-defined zero-byte Null.</summary>
     public int WireTag => (int)node.Tag;
 
-    /// <summary>Gets the inclusive byte offset in the decoded payload (plain file for S2MH, inflated for S2GS).</summary>
+    /// <summary>Gets the inclusive byte offset in the decoded payload (plain file for S2MH/S2MI, inflated for S2GS).</summary>
     public int Offset => node.Offset;
 
-    /// <summary>Gets the exclusive byte offset in the decoded payload (plain file for S2MH, inflated for S2GS).</summary>
+    /// <summary>Gets the exclusive byte offset in the decoded payload (plain file for S2MH/S2MI, inflated for S2GS).</summary>
     public int End => node.End;
 
     /// <summary>Gets the exact encoded bytes, preserving unknown values and noncanonical encodings.</summary>

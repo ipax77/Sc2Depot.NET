@@ -52,7 +52,7 @@ try {
     $required = @('lib/net10.0/Sc2Depot.dll', 'lib/net10.0/Sc2Depot.xml', 'README.md',
         'LICENSE', 'THIRD-PARTY-NOTICES.md', 'licenses/LICENSE-MIT',
         'docs/TYPED_SUMMARIES.md', 'docs/STATISTICS.md', 'docs/LOCALIZATION_AND_VIEWS.md',
-        'docs/SUPPORTED_CASES.md', 'docs/RELEASE_READINESS.md', 'docs/BENCHMARKS.md', 'docs/BSN_DECODER.md', 'docs/MAP_HEADERS.md')
+        'docs/SUPPORTED_CASES.md', 'docs/RELEASE_READINESS.md', 'docs/BENCHMARKS.md', 'docs/BSN_DECODER.md', 'docs/MAP_HEADERS.md', 'docs/MAP_INFO.md')
     foreach ($path in $required) { Require ($entries -ccontains $path) "Missing package content: $path" }
     foreach ($path in $entries) {
         $allowed = $required -ccontains $path -or $path -ceq 'Sc2Depot.nuspec' -or

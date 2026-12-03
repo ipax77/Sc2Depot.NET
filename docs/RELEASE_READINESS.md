@@ -35,6 +35,24 @@ The additive `mapHeader` JSON envelope and raw-root behavior are documented in
 the [CLI contract](CLI.md). These CLI changes are also unreleased; package checks
 build local artifacts only and do not replace the published preview.
 
+### Unreleased S13 library changes
+
+S13 adds `MapInfoParser`, `MapInfoParseOptions`, and `MapInfo` for offline plain-BSN
+S2MI parsing with typed metadata and complete raw/input preservation. The
+[map-information contract](MAP_INFO.md) documents strict default consumption and
+explicit single-byte legacy suffix acceptance. Four real fixtures are compared
+through byte/stream APIs and exercised by the isolated package consumer.
+The contract is packaged; no CLI format, package version or publication changes.
+
+### Unreleased S14 CLI changes
+
+S14 adds `.s2mi` extension selection and `--format s2mi`, with a `mapInfo` JSON
+envelope. Raw export preserves the complete root and input bytes; ordinary export
+retains any explicitly accepted legacy suffix. `--allow-legacy-trailing-byte` is
+S2MI-only and independent of `--strict`. The installed-tool check covers all four
+S2MI fixtures alongside existing summaries and headers. See [the CLI contract](CLI.md).
+Package versions remain unchanged and publication is a separate manual decision.
+
 ### Existing release policy
 
 On 3 December 2026 the maintainer approved package ID `Sc2Depot`, initial

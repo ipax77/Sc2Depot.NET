@@ -86,7 +86,41 @@ foreach (JsonElement entry in mapManifest.RootElement.GetProperty("samples").Enu
 }
 
 Require(headers == 4, "Missing packaged-consumer map-header cases.");
-Console.WriteLine($"Packed consumer passed: {summaries} real summaries, {headers} map headers, six observer roles, 128 co-op and 128 historical build events, embedded schema/licenses, and stream ownership.");
+string infoDirectory = Path.Combine(fixtures, "map-info");
+using JsonDocument infoManifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(infoDirectory, "manifest.json")));
+int informationFiles = 0;
+foreach (JsonElement entry in infoManifest.RootElement.GetProperty("samples").EnumerateArray())
+{
+    byte[] bytes = File.ReadAllBytes(Path.Combine(infoDirectory, entry.GetProperty("file").GetString()!));
+    MapInfoParseOptions options = new() { AllowLegacyTrailingByte = true, MaxInputBytes = bytes.Length };
+    MapInfo info = MapInfoParser.Parse(bytes, options);
+    JsonElement observed = entry.GetProperty("observed");
+    Require(info.InputBytes.Span.SequenceEqual(bytes)
+        && Convert.ToHexStringLower(info.TrailingBytes.Span) == entry.GetProperty("trailingHex").GetString(), "Packaged S2MI byte preservation failed.");
+    Require(info.Id == observed.GetProperty("mapId").GetInt64()
+        && info.Version == observed.GetProperty("rawVersion").GetInt64()
+        && info.Name == observed.GetProperty("name").GetString(), "Packaged S2MI metadata failed.");
+    Require(info.HeaderHandle?.Usage == new FourCC(0x73326D68), "Packaged S2MI header handle failed.");
+    using MemoryStream stream = new(bytes);
+    Require(MapInfoParser.Parse(stream, options).ConsumedBytes == info.ConsumedBytes && stream.CanRead, "S2MI stream API/ownership failed.");
+    if (!info.TrailingBytes.IsEmpty)
+    {
+        try
+        {
+            _ = MapInfoParser.Parse(bytes);
+            throw new InvalidOperationException("S2MI suffix was accepted without opt-in.");
+        }
+        catch (InvalidDataException)
+        {
+            // Legacy byte acceptance must remain an explicit caller choice.
+        }
+    }
+
+    informationFiles++;
+}
+
+Require(informationFiles == 4, "Missing packaged-consumer S2MI cases.");
+Console.WriteLine($"Packed consumer passed: {summaries} real summaries, {headers} map headers, {informationFiles} map information files, six observer roles, 128 co-op and 128 historical build events, embedded schema/licenses, and stream ownership.");
 Console.WriteLine($"Loaded package assembly: {assembly.Location}");
 
 static void Require(bool condition, string message)

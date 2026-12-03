@@ -36,7 +36,7 @@ internal static class PublicBsnReferenceAssert
             Assert.IsNotNull(actual.Child);
             Child(expected.GetProperty(key), actual.Child, actual, payload);
         }
-        else if (actual.TypeKind == "Optional")
+        else if (actual.WireTag == 4)
         {
             if (actual.Child is SummaryValue child)
             {

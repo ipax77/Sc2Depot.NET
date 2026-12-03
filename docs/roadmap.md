@@ -306,6 +306,50 @@ slice rather than expanding this document into a specification.
     are unchanged; no parsing benchmark or performance claim was added. Package
     versions remain unchanged and no packages were published.
 
+- [x] **S13 — Public plain-BSN map-information decoder**
+  - Outcome: offline byte/stream S2MI parsing with typed metadata, complete raw
+    access and explicit preservation of legacy single-byte suffixes.
+  - Done when: preserved real fixtures match pinned structural references through
+    both public overloads; resource limits, raw fidelity, malformed/trailing data
+    and stream ownership pass tests; Release/format/package checks and benchmark
+    comparisons pass with evidence recorded.
+  - Evidence: [API contract](MAP_INFO.md), [fixtures](../samples/map-info/README.md),
+    [tests](../tests/Sc2Depot.Tests/MapInfoParserTests.cs),
+    [reference verification](../tools/reference/verify_map_info.py), and
+    [measurements](BENCHMARKS.md#s13-map-information-decoding--3-december-2026).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
+    passed with zero warnings/errors; formatting verification and all 339 MSTest
+    cases passed, including 32 new S2MI cases. Four unchanged cache files have
+    acquisition provenance and new pinned baselines; every decoded node matches
+    through both input overloads. Python 3.13.2 verified all existing reference
+    checks and both new roundtrips with the original suffix retained. Isolated
+    package consumption passed for seven summaries, four headers and four map
+    information files; installed-CLI checks passed. All 16 ShortRun measurements
+    completed; existing S2MH allocation figures are unchanged at reported precision,
+    while concurrent validation and wide timing intervals preclude speed claims.
+    Shared decoder behavior and existing baselines are unchanged. S2MI is library-only,
+    unreleased source support; versions are unchanged and nothing was published.
+
+- [x] **S14 — CLI map-information export**
+  - Outcome: export S2MI through extension selection or `--format s2mi`, with
+    typed metadata, optional complete raw data and explicit legacy-suffix handling.
+  - Done when: all four preserved S2MI files export through file/stdin paths;
+    raw bytes, suffixes, numeric precision, strict mode and error behavior pass
+    tests; existing S2GS/S2MH exports, Release/format and both package checks pass.
+  - Evidence: [CLI contract](CLI.md),
+    [tests](../tests/Sc2Depot.Tests/MapInfoCliTests.cs), and
+    [installed-tool checks](../tools/cli-smoke/verify.ps1).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: restore and
+    Release build passed with zero warnings/errors; formatting verification and
+    all 367 MSTest cases passed, including 28 new CLI cases. Both package checks
+    passed. The installed CLI exported seven summaries, four map headers and four
+    map-information files, checking binary stdin, original input hashes, raw-root
+    plus suffix reconstruction, case-insensitive extensions, explicit overrides
+    and failure exit/stream behavior. `--allow-legacy-trailing-byte` is S2MI-only
+    and independent of `--strict`; default parsing still rejects suffixes.
+    Runtime parsers and preserved baselines are unchanged; this adds no parsing
+    benchmark or performance claim. Package versions are unchanged; nothing was published.
+
 ## Project rename — 3 December 2026
 
 Renamed the solution to `Sc2Depot.NET.slnx`, the library/package namespace to
@@ -329,9 +373,9 @@ entries record the CI configuration used at those milestones.
 
 The library/package namespace is now `Sc2Depot`, with canonical repository
 [ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET). Potential extensions
-include `.s2mi` map information and `.s2qh` matchmaker headers.
-These require separate implementation and fixture validation. S11 source builds
-add plain-BSN `.s2mh` parsing; published preview support remains S2GS and S2ML
+include `.s2qh` matchmaker headers, requiring separate implementation and fixture
+validation. S11 and S13 source builds add plain-BSN `.s2mh` and `.s2mi` parsing;
+published preview support remains S2GS and S2ML
 as described in the [scope](SCOPE.md#format-scope).
 
 Structural reference agreement is required; matching the Python semantic views

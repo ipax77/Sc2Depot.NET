@@ -95,3 +95,19 @@ SDK and, for development projects, their restored NuGet dependencies.
 Detailed evidence lives in the repository's `samples/README.md`,
 `samples/build-order/README.md`, and `samples/release-readiness/README.md`.
 Fixtures are intentionally excluded from the NuGet package.
+
+## S2MI map information (S13, unreleased)
+
+Source builds add `MapInfoParser` for plain-BSN `Battlenet::S2Map::Info` in the
+pinned `Battlenet_Client` catalog. Four hash-preserved cache fixtures cover an
+official mod, a legacy suffix/unknown field, a long name and Direct Strike TE.
+Both public overloads match all pinned reference tree nodes. Raw clocks, missing
+fields, unknown data, labels and author structures are retained. The one-byte
+legacy suffix requires explicit `AllowLegacyTrailingByte` opt-in and remains
+available separately from the root. Default parsing rejects all trailing data.
+
+This is structural reference agreement, not independent semantic validation or
+universal historical support. ZpmC-wrapped map information is unsupported, the
+CLI now exports S2MI in S14 source builds, and published `0.1.0-preview.1` lacks
+these additions.
+See [the API contract](MAP_INFO.md) and repository `samples/map-info/README.md`.

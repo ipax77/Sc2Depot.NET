@@ -143,6 +143,7 @@ python tools/reference/run.py
 python -B tools/reference/verify_views.py
 python -B tools/reference/verify_release_fixture.py
 python -B tools/reference/verify_map_headers.py
+python -B tools/reference/verify_map_info.py
 ```
 
 These commands are manual development checks, outside automatic CI. Run them
@@ -159,6 +160,10 @@ Its .NET tests check preserved fixture integrity only; see the
 S11 adds separate public decoder tests comparing every S2MH tree node through
 both byte/stream overloads with those unchanged baselines, plus boundary cases.
 The isolated package consumer also parses all four map headers.
+S13 adds four S2MI fixtures and complete public byte/stream comparisons, including
+a preserved legacy suffix. The separate S2MI reference check verifies both root
+roundtrips with the original suffix appended; see [the evidence](samples/map-info/README.md).
+The isolated package consumer exercises all four S2MI files as well.
 The .NET build and test
 jobs do not require Python. Normal verification writes only ignored artifacts;
 baseline regeneration is an explicit, reviewed reference-tooling operation.

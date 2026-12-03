@@ -78,6 +78,7 @@ public sealed class MapHeaderCliTests
     [DataRow("", "s2mh")]
     [DataRow(".bin", "S2MH")]
     [DataRow(".s2gs", "s2mh")]
+    [DataRow(".s2mi", "s2mh")]
     public void SelectsMapFormat(string extension, string? format)
     {
         WithFile(extension, [5, 0], path =>
@@ -97,6 +98,7 @@ public sealed class MapHeaderCliTests
     [TestMethod]
     [DataRow(".S2GS", null)]
     [DataRow(".s2mh", "S2GS")]
+    [DataRow(".s2mi", "S2GS")]
     [DataRow("", "s2gs")]
     public void SummaryExportRemainsCompatible(string extension, string? format)
     {

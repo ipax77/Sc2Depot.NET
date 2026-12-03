@@ -4,11 +4,11 @@
     <Version>0.1.0-preview.1</Version>
     <Authors>ipax77</Authors>
     <Copyright>Copyright (c) 2026 ipax77</Copyright>
-    <Description>Offline .NET 10 readers for StarCraft II Battle.net depot files. Supports S2GS game summaries, plain-BSN S2MH map headers and S2ML localization, with lossless raw data, statistics, and build-order views.</Description>
-    <PackageTags>StarCraft2;BattleNet;depot;S2GS;S2MH;S2ML;parser;game-summary;map-header</PackageTags>
+    <Description>Offline .NET 10 readers for StarCraft II Battle.net depot files. Supports S2GS game summaries, plain-BSN S2MH map headers, S2MI map information and S2ML localization, with lossless raw data, statistics, and build-order views.</Description>
+    <PackageTags>StarCraft2;BattleNet;depot;S2GS;S2MH;S2MI;S2ML;parser;game-summary;map-header</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>Unreleased source changes add an offline plain-BSN S2MH parser. See docs/MAP_HEADERS.md, docs/RELEASE_READINESS.md and docs/SUPPORTED_CASES.md. A new version must be chosen before publication.</PackageReleaseNotes>
+    <PackageReleaseNotes>Unreleased source changes add offline plain-BSN S2MH and S2MI parsers. See docs/MAP_INFO.md, docs/MAP_HEADERS.md, docs/RELEASE_READINESS.md and docs/SUPPORTED_CASES.md. A new version must be chosen before publication.</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Sc2Depot.Tests" />
@@ -23,7 +23,7 @@
     <None Include="../../LICENSE" Pack="true" PackagePath="" />
     <None Include="../../docs/PACKAGE_README.md" Pack="true" PackagePath="README.md" />
     <None Include="../../tools/reference/upstream/LICENSE-MIT" Pack="true" PackagePath="licenses/" />
-    <None Include="../../docs/TYPED_SUMMARIES.md;../../docs/STATISTICS.md;../../docs/LOCALIZATION_AND_VIEWS.md;../../docs/SUPPORTED_CASES.md;../../docs/RELEASE_READINESS.md;../../docs/BENCHMARKS.md;../../docs/BSN_DECODER.md;../../docs/MAP_HEADERS.md"
+    <None Include="../../docs/TYPED_SUMMARIES.md;../../docs/STATISTICS.md;../../docs/LOCALIZATION_AND_VIEWS.md;../../docs/SUPPORTED_CASES.md;../../docs/RELEASE_READINESS.md;../../docs/BENCHMARKS.md;../../docs/BSN_DECODER.md;../../docs/MAP_HEADERS.md;../../docs/MAP_INFO.md"
           Pack="true" PackagePath="docs/" />
   </ItemGroup>
 </Project>

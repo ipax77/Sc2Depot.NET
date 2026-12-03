@@ -3,9 +3,9 @@
 `Sc2Depot` is the library package of
 [Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET), providing offline .NET 10
 readers for StarCraft II Battle.net depot files. This source build supports game
-summaries (`.s2gs`), plain-BSN map headers (`.s2mh`) and caller-supplied localization
-tables (`.s2ml`). Map information and matchmaker headers remain future extensions.
-Maintained by `ipax77`. S2MH support is unreleased and not in the published
+summaries (`.s2gs`), plain-BSN map headers (`.s2mh`), map information (`.s2mi`),
+and caller-supplied localization tables (`.s2ml`). Matchmaker headers remain a future extension.
+Maintained by `ipax77`. S2MH and S2MI support are unreleased and not in the published
 `0.1.0-preview.1`; local validation retains that base version until the maintainer
 chooses a new release version. These local artifacts must not replace the published package.
 It has no third-party runtime package dependencies and does not require Python,
@@ -46,6 +46,11 @@ table resolver. Missing references retain their indices and remain unresolved.
 plain-BSN header. It uses the embedded `Battlenet` catalog and exposes typed
 metadata, complete raw values, archive handles and separate locale tables.
 ZpmC-wrapped headers are not supported. See [the map-header contract](docs/MAP_HEADERS.md).
+
+`MapInfoParser.Parse` accepts bytes or a caller-owned stream of plain-BSN map
+information, using the embedded `Battlenet_Client` catalog. It exposes metadata,
+header references, raw clocks and all original bytes. Legacy single-byte suffixes
+require explicit opt-in; see [the map-information contract](docs/MAP_INFO.md).
 
 The preview targets the verified cases described in `docs/SUPPORTED_CASES.md`.
 S2GS has no known replay-style game-build identifier for automatic schema selection.

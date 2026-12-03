@@ -1,0 +1,61 @@
+{
+  "$roots": [
+    {
+      "$type": "Battlenet::S2Map::Info",
+      "value": {
+        "InfoBase": {
+          "m_authorToonHandle": {
+            "m_id": 165251,
+            "m_programId": "\u0000\u0000S2",
+            "m_realm": 1,
+            "m_region": 2
+          },
+          "m_authorToonName": {
+            "m_name": "blizzmaps#1",
+            "m_programId": "\u0000\u0000S2",
+            "m_realm": 1,
+            "m_region": 2
+          },
+          "m_clusterChildren": [],
+          "m_clusterParent": null,
+          "m_createdTime": 0,
+          "m_firstPublicPublishTime": 1595892001,
+          "m_handle": {
+            "m_id": 10,
+            "m_version": 65563
+          },
+          "m_headerCacheHandle": {
+            "$hex": "73326d68000045558dcd31edcd8c6b10d499fd7a140d97a3f733e57b280a3262172785718dbf13cc"
+          },
+          "m_isApproved": false,
+          "m_isCluster": false,
+          "m_isExtensionMod": false,
+          "m_isHiddenLobby": false,
+          "m_isLatestVersion": true,
+          "m_isLinked": true,
+          "m_isLocked": false,
+          "m_isMelee": true,
+          "m_isMod": true,
+          "m_isPrivate": false,
+          "m_isSkipInitialDownload": false,
+          "m_isUnderModeration": false,
+          "m_labels": [
+            "BLIZ",
+            "PRGN"
+          ],
+          "m_lastPublishTime": 1597351119,
+          "m_mainLocale": "enUS",
+          "m_mapSize": 0,
+          "m_name": "Teams 08 (Mod)",
+          "m_profileRecordAddress": {
+            "m_id": 9844492756750172160,
+            "m_label": 3405691582
+          },
+          "m_transitionId": 0,
+          "m_uploadTime": 1597351119
+        },
+        "m_authorRealName": null
+      }
+    }
+  ]
+}
