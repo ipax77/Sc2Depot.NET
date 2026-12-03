@@ -7,6 +7,8 @@ with 128 independently checked events and four more S2ML files. The original fiv
 summaries and their S00 reference outputs remain unchanged.
 S09 adds a [historical melee/observer fixture](release-readiness/README.md) with
 six real Watcher roles and 128 events, including repeated statistic instances.
+S10 separately preserves [four map headers](map-headers/README.md) with complete
+Python structural baselines. This evidence does not yet add .NET S2MH support.
 
 Five real Direct Strike summaries were downloaded anonymously on 3 December
 2026. Each `.s2gs` is stored under its complete lowercase SHA-256, unchanged from

@@ -142,6 +142,7 @@ Verify the separate Python reference baseline with Python 3.13.2 (no pip depende
 python tools/reference/run.py
 python -B tools/reference/verify_views.py
 python -B tools/reference/verify_release_fixture.py
+python -B tools/reference/verify_map_headers.py
 ```
 
 These commands are manual development checks, outside automatic CI. Run them
@@ -151,6 +152,10 @@ eight real S2ML files and the additional semantic fixtures without network acces
 including all 128 real build events against independent sc2reader sources.
 The S09 check verifies the historical fixture's complete tree, observers, and
 all 128 events, preserving repeated instances lost by the semantic reference.
+The S10 check verifies four plain-BSN map headers against the pinned `Battlenet`
+catalog, with complete single-root consumption and both byte-exact roundtrips.
+Its .NET tests check preserved fixture integrity only; see the
+[map-header evidence](samples/map-headers/README.md).
 The .NET build and test
 jobs do not require Python. Normal verification writes only ignored artifacts;
 baseline regeneration is an explicit, reviewed reference-tooling operation.

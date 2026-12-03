@@ -1,0 +1,3948 @@
+{
+  "$roots": [
+    {
+      "$type": "Battlenet::S2Map::Header",
+      "value": {
+        "m_bnet": {
+          "m_addDefaultPermissions": true,
+          "m_addMultiMod": false,
+          "m_arcadeData": {
+            "m_gameInfoScreenshots": [],
+            "m_howToPlayScreenshots": [],
+            "m_howToPlaySections": {
+              "m_headers": [],
+              "m_sectionData": []
+            },
+            "m_localizationFiles": [],
+            "m_mapIcon": null,
+            "m_matchmakerTags": [],
+            "m_patchNoteSections": {
+              "m_headers": [
+                {
+                  "m_listType": {
+                    "$enum": "NO_LIST",
+                    "value": 2
+                  },
+                  "m_startOffset": 0,
+                  "m_subtitle": {
+                    "m_colorHint": null,
+                    "m_fileIndex": 0,
+                    "m_id": 71
+                  },
+                  "m_title": {
+                    "m_colorHint": null,
+                    "m_fileIndex": 0,
+                    "m_id": 70
+                  }
+                },
+                {
+                  "m_listType": {
+                    "$enum": "NO_LIST",
+                    "value": 2
+                  },
+                  "m_startOffset": 18,
+                  "m_subtitle": {
+                    "m_colorHint": null,
+                    "m_fileIndex": 0,
+                    "m_id": 91
+                  },
+                  "m_title": {
+                    "m_colorHint": null,
+                    "m_fileIndex": 0,
+                    "m_id": 90
+                  }
+                },
+                {
+                  "m_listType": {
+                    "$enum": "NO_LIST",
+                    "value": 2
+                  },
+                  "m_startOffset": 25,
+                  "m_subtitle": {
+                    "m_colorHint": null,
+                    "m_fileIndex": 0,
+                    "m_id": 100
+                  },
+                  "m_title": {
+                    "m_colorHint": null,
+                    "m_fileIndex": 0,
+                    "m_id": 99
+                  }
+                },
+                {
+                  "m_listType": {
+                    "$enum": "NO_LIST",
+                    "value": 2
+                  },
+                  "m_startOffset": 30,
+                  "m_subtitle": {
+                    "m_colorHint": null,
+                    "m_fileIndex": 0,
+                    "m_id": 107
+                  },
+                  "m_title": {
+                    "m_colorHint": null,
+                    "m_fileIndex": 0,
+                    "m_id": 106
+                  }
+                },
+                {
+                  "m_listType": {
+                    "$enum": "NO_LIST",
+                    "value": 2
+                  },
+                  "m_startOffset": 38,
+                  "m_subtitle": {
+                    "m_colorHint": null,
+                    "m_fileIndex": 0,
+                    "m_id": 117
+                  },
+                  "m_title": {
+                    "m_colorHint": null,
+                    "m_fileIndex": 0,
+                    "m_id": 116
+                  }
+                }
+              ],
+              "m_sectionData": [
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 72
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 73
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 74
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 75
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 76
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 77
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 78
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 79
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 80
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 81
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 82
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 83
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 84
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 85
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 86
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 87
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 88
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 89
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 92
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 93
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 94
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 95
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 96
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 97
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 98
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 101
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 102
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 103
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 104
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 105
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 108
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 109
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 110
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 111
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 112
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 113
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 114
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 115
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 118
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 119
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 120
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 121
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 122
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 123
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 124
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 125
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 126
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 127
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 128
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 129
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 130
+                },
+                {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 131
+                }
+              ]
+            },
+            "m_tutorialLink": null,
+            "m_visualizationFiles": [],
+            "m_website": {
+              "m_colorHint": null,
+              "m_fileIndex": 0,
+              "m_id": 0
+            }
+          },
+          "m_archiveCacheHandle": {
+            "$hex": "73326d6100004555e9ad093b1075d2b8b5baf513a9065901d4fd3c28b074f8eacb02d6847fd15e7f"
+          },
+          "m_defaultVariantIndex": 1,
+          "m_definitions": [
+            {
+              "m_access": {
+                "$enum": "SELF",
+                "value": 1
+              },
+              "m_arbitration": {
+                "$enum": "NONE",
+                "value": 0
+              },
+              "m_defaults": {
+                "slot": [
+                  {
+                    "m_baked": false,
+                    "m_index": 3
+                  },
+                  {
+                    "m_baked": false,
+                    "m_index": 3
+                  },
+                  {
+                    "m_baked": false,
+                    "m_index": 3
+                  },
+                  {
+                    "m_baked": false,
+                    "m_index": 3
+                  },
+                  {
+                    "m_baked": false,
+                    "m_index": 3
+                  },
+                  {
+                    "m_baked": false,
+                    "m_index": 3
+                  },
+                  {
+                    "m_baked": false,
+                    "m_index": 3
+                  },
+                  {
+                    "m_baked": false,
+                    "m_index": 3
+                  },
+                  {
+                    "m_baked": false,
+                    "m_index": 3
+                  },
+                  {
+                    "m_baked": false,
+                    "m_index": 3
+                  },
+                  {
+                    "m_baked": false,
+                    "m_index": 3
+                  },
+                  {
+                    "m_baked": false,
+                    "m_index": 3
+                  },
+                  {
+                    "m_baked": false,
+                    "m_index": 3
+                  },
+                  {
+                    "m_baked": false,
+                    "m_index": 3
+                  },
+                  {
+                    "m_baked": false,
+                    "m_index": 3
+                  },
+                  {
+                    "m_baked": false,
+                    "m_index": 3
+                  }
+                ]
+              },
+              "m_flags": 0,
+              "m_handle": {
+                "m_id": 3001,
+                "m_nameSpace": 999
+              },
+              "m_parents": [
+                {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT",
+                      "value": 21
+                    }
+                  },
+                  "m_set": [
+                    "Humn",
+                    "Comp"
+                  ]
+                },
+                {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3007,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT",
+                      "value": 21
+                    }
+                  },
+                  "m_set": [
+                    "Part"
+                  ]
+                }
+              ],
+              "m_sortOrder": 0,
+              "m_table": [
+                {
+                  "m_code": "Terr",
+                  "m_requirements": [],
+                  "m_visual": {
+                    "m_art": null,
+                    "m_text": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 5
+                    },
+                    "m_tip": null
+                  }
+                },
+                {
+                  "m_code": "Zerg",
+                  "m_requirements": [],
+                  "m_visual": {
+                    "m_art": null,
+                    "m_text": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 6
+                    },
+                    "m_tip": null
+                  }
+                },
+                {
+                  "m_code": "Prot",
+                  "m_requirements": [],
+                  "m_visual": {
+                    "m_art": null,
+                    "m_text": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 7
+                    },
+                    "m_tip": null
+                  }
+                },
+                {
+                  "m_code": "RAND",
+                  "m_requirements": [],
+                  "m_visual": {
+                    "m_art": null,
+                    "m_text": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 8
+                    },
+                    "m_tip": null
+                  }
+                }
+              ],
+              "m_visibility": {
+                "$enum": "EVERYONE",
+                "value": 3
+              },
+              "m_visual": {
+                "m_art": null,
+                "m_text": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 4
+                },
+                "m_tip": null
+              }
+            },
+            {
+              "m_access": {
+                "$enum": "SPECIAL",
+                "value": 2
+              },
+              "m_arbitration": {
+                "$enum": "NONE",
+                "value": 0
+              },
+              "m_defaults": {
+                "game": {
+                  "m_baked": false,
+                  "m_index": 1
+                }
+              },
+              "m_flags": 0,
+              "m_handle": {
+                "m_id": 1,
+                "m_nameSpace": 332373
+              },
+              "m_parents": [
+                {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT",
+                      "value": 21
+                    }
+                  },
+                  "m_set": [
+                    "Humn",
+                    "Comp"
+                  ]
+                }
+              ],
+              "m_sortOrder": 32,
+              "m_table": [
+                {
+                  "m_code": "0005",
+                  "m_requirements": [],
+                  "m_visual": {
+                    "m_art": null,
+                    "m_text": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 10
+                    },
+                    "m_tip": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 11
+                    }
+                  }
+                },
+                {
+                  "m_code": "0001",
+                  "m_requirements": [],
+                  "m_visual": {
+                    "m_art": null,
+                    "m_text": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 12
+                    },
+                    "m_tip": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 13
+                    }
+                  }
+                },
+                {
+                  "m_code": "0002",
+                  "m_requirements": [],
+                  "m_visual": {
+                    "m_art": null,
+                    "m_text": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 14
+                    },
+                    "m_tip": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 15
+                    }
+                  }
+                },
+                {
+                  "m_code": "0003",
+                  "m_requirements": [],
+                  "m_visual": {
+                    "m_art": null,
+                    "m_text": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 16
+                    },
+                    "m_tip": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 17
+                    }
+                  }
+                },
+                {
+                  "m_code": "0004",
+                  "m_requirements": [],
+                  "m_visual": {
+                    "m_art": null,
+                    "m_text": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 18
+                    },
+                    "m_tip": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 19
+                    }
+                  }
+                },
+                {
+                  "m_code": "0006",
+                  "m_requirements": [],
+                  "m_visual": {
+                    "m_art": null,
+                    "m_text": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 20
+                    },
+                    "m_tip": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 21
+                    }
+                  }
+                }
+              ],
+              "m_visibility": {
+                "$enum": "EVERYONE",
+                "value": 3
+              },
+              "m_visual": {
+                "m_art": null,
+                "m_text": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 9
+                },
+                "m_tip": null
+              }
+            },
+            {
+              "m_access": {
+                "$enum": "SPECIAL",
+                "value": 2
+              },
+              "m_arbitration": {
+                "$enum": "NONE",
+                "value": 0
+              },
+              "m_defaults": {
+                "game": {
+                  "m_baked": false,
+                  "m_index": 0
+                }
+              },
+              "m_flags": 0,
+              "m_handle": {
+                "m_id": 2,
+                "m_nameSpace": 332373
+              },
+              "m_parents": [
+                {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT",
+                      "value": 21
+                    }
+                  },
+                  "m_set": [
+                    "Humn",
+                    "Comp"
+                  ]
+                }
+              ],
+              "m_sortOrder": 33,
+              "m_table": [
+                {
+                  "m_code": "0001",
+                  "m_requirements": [],
+                  "m_visual": {
+                    "m_art": null,
+                    "m_text": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 23
+                    },
+                    "m_tip": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 24
+                    }
+                  }
+                },
+                {
+                  "m_code": "0002",
+                  "m_requirements": [],
+                  "m_visual": {
+                    "m_art": null,
+                    "m_text": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 25
+                    },
+                    "m_tip": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 26
+                    }
+                  }
+                }
+              ],
+              "m_visibility": {
+                "$enum": "EVERYONE",
+                "value": 3
+              },
+              "m_visual": {
+                "m_art": null,
+                "m_text": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 22
+                },
+                "m_tip": null
+              }
+            },
+            {
+              "m_access": {
+                "$enum": "SPECIAL",
+                "value": 2
+              },
+              "m_arbitration": {
+                "$enum": "NONE",
+                "value": 0
+              },
+              "m_defaults": {
+                "game": {
+                  "m_baked": false,
+                  "m_index": 0
+                }
+              },
+              "m_flags": 0,
+              "m_handle": {
+                "m_id": 3,
+                "m_nameSpace": 332373
+              },
+              "m_parents": [
+                {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT",
+                      "value": 21
+                    }
+                  },
+                  "m_set": [
+                    "Humn",
+                    "Comp"
+                  ]
+                }
+              ],
+              "m_sortOrder": 34,
+              "m_table": [
+                {
+                  "m_code": "0001",
+                  "m_requirements": [],
+                  "m_visual": {
+                    "m_art": null,
+                    "m_text": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 29
+                    },
+                    "m_tip": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 30
+                    }
+                  }
+                },
+                {
+                  "m_code": "0002",
+                  "m_requirements": [],
+                  "m_visual": {
+                    "m_art": null,
+                    "m_text": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 31
+                    },
+                    "m_tip": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 32
+                    }
+                  }
+                }
+              ],
+              "m_visibility": {
+                "$enum": "EVERYONE",
+                "value": 3
+              },
+              "m_visual": {
+                "m_art": null,
+                "m_text": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 27
+                },
+                "m_tip": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 28
+                }
+              }
+            },
+            {
+              "m_access": {
+                "$enum": "SPECIAL",
+                "value": 2
+              },
+              "m_arbitration": {
+                "$enum": "NONE",
+                "value": 0
+              },
+              "m_defaults": {
+                "game": {
+                  "m_baked": false,
+                  "m_index": 0
+                }
+              },
+              "m_flags": 0,
+              "m_handle": {
+                "m_id": 4,
+                "m_nameSpace": 332373
+              },
+              "m_parents": [
+                {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT",
+                      "value": 21
+                    }
+                  },
+                  "m_set": [
+                    "Humn",
+                    "Comp"
+                  ]
+                }
+              ],
+              "m_sortOrder": 35,
+              "m_table": [
+                {
+                  "m_code": "0001",
+                  "m_requirements": [],
+                  "m_visual": {
+                    "m_art": null,
+                    "m_text": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 35
+                    },
+                    "m_tip": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 36
+                    }
+                  }
+                },
+                {
+                  "m_code": "0002",
+                  "m_requirements": [],
+                  "m_visual": {
+                    "m_art": null,
+                    "m_text": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 37
+                    },
+                    "m_tip": {
+                      "m_colorHint": null,
+                      "m_fileIndex": 0,
+                      "m_id": 38
+                    }
+                  }
+                }
+              ],
+              "m_visibility": {
+                "$enum": "EVERYONE",
+                "value": 3
+              },
+              "m_visual": {
+                "m_art": null,
+                "m_text": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 33
+                },
+                "m_tip": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 34
+                }
+              }
+            }
+          ],
+          "m_extraDependencies": [
+            {
+              "m_id": 20,
+              "m_version": 0
+            },
+            {
+              "m_id": 2,
+              "m_version": 0
+            },
+            {
+              "m_id": 185963,
+              "m_version": 0
+            },
+            {
+              "m_id": 185977,
+              "m_version": 0
+            },
+            {
+              "m_id": 10,
+              "m_version": 0
+            }
+          ],
+          "m_handle": {
+            "m_id": 257708,
+            "m_version": 199
+          },
+          "m_labels": [],
+          "m_locales": [
+            {
+              "m_locale": "enUS",
+              "m_stringFileTable": [
+                {
+                  "$hex": "73326d6c000045552dc3e5377b8316a22888fb6b787465309a8f263d629a80cc761a89d25b246c9b"
+                }
+              ]
+            },
+            {
+              "m_locale": "ptBR",
+              "m_stringFileTable": [
+                {
+                  "$hex": "73326d6c00004555ee1d63c04a516bb94a8a0fc263f0ee62d008aa3d09950b457757e024ee069567"
+                }
+              ]
+            }
+          ],
+          "m_mapNamespace": 332373,
+          "m_name": "Especial Edition - Center Bridge CCC.SC2Map",
+          "m_relevantPermissions": [],
+          "m_requiredPermissions": [],
+          "m_resourceList": [],
+          "m_resultDefinitions": [
+            {
+              "m_achievement": null,
+              "m_containers": [
+                {
+                  "m_handle": {
+                    "m_id": 67108870,
+                    "m_nameSpace": 332373
+                  },
+                  "m_orderHint": 0
+                }
+              ],
+              "m_flags": 0,
+              "m_form": {
+                "$enum": "EVENT",
+                "value": 4
+              },
+              "m_handle": {
+                "m_id": 16780790,
+                "m_nameSpace": 332373
+              },
+              "m_name": "Pylon4",
+              "m_performanceMeasure": null,
+              "m_specificHero": null,
+              "m_uniqueTag": null,
+              "m_visual": {
+                "m_art": {
+                  "m_height": 64,
+                  "m_left": 0,
+                  "m_top": 0,
+                  "m_visualFileIndex": 1,
+                  "m_width": 64
+                },
+                "m_text": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 55
+                },
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievement": null,
+              "m_containers": [
+                {
+                  "m_handle": {
+                    "m_id": 67108870,
+                    "m_nameSpace": 332373
+                  },
+                  "m_orderHint": 0
+                }
+              ],
+              "m_flags": 0,
+              "m_form": {
+                "$enum": "EVENT",
+                "value": 4
+              },
+              "m_handle": {
+                "m_id": 16780786,
+                "m_nameSpace": 332373
+              },
+              "m_name": "SuperCannon",
+              "m_performanceMeasure": null,
+              "m_specificHero": null,
+              "m_uniqueTag": null,
+              "m_visual": {
+                "m_art": {
+                  "m_height": 64,
+                  "m_left": 0,
+                  "m_top": 65,
+                  "m_visualFileIndex": 1,
+                  "m_width": 64
+                },
+                "m_text": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 56
+                },
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievement": null,
+              "m_containers": [
+                {
+                  "m_handle": {
+                    "m_id": 67108870,
+                    "m_nameSpace": 332373
+                  },
+                  "m_orderHint": 0
+                }
+              ],
+              "m_flags": 0,
+              "m_form": {
+                "$enum": "EVENT",
+                "value": 4
+              },
+              "m_handle": {
+                "m_id": 16780793,
+                "m_nameSpace": 332373
+              },
+              "m_name": "Spire2",
+              "m_performanceMeasure": null,
+              "m_specificHero": null,
+              "m_uniqueTag": null,
+              "m_visual": {
+                "m_art": {
+                  "m_height": 64,
+                  "m_left": 0,
+                  "m_top": 130,
+                  "m_visualFileIndex": 1,
+                  "m_width": 64
+                },
+                "m_text": null,
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievement": null,
+              "m_containers": [
+                {
+                  "m_handle": {
+                    "m_id": 67108870,
+                    "m_nameSpace": 332373
+                  },
+                  "m_orderHint": 0
+                }
+              ],
+              "m_flags": 0,
+              "m_form": {
+                "$enum": "EVENT",
+                "value": 4
+              },
+              "m_handle": {
+                "m_id": 16780788,
+                "m_nameSpace": 332373
+              },
+              "m_name": "Pylon2",
+              "m_performanceMeasure": null,
+              "m_specificHero": null,
+              "m_uniqueTag": null,
+              "m_visual": {
+                "m_art": {
+                  "m_height": 64,
+                  "m_left": 0,
+                  "m_top": 195,
+                  "m_visualFileIndex": 1,
+                  "m_width": 64
+                },
+                "m_text": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 57
+                },
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievement": null,
+              "m_containers": [
+                {
+                  "m_handle": {
+                    "m_id": 67108870,
+                    "m_nameSpace": 332373
+                  },
+                  "m_orderHint": 0
+                }
+              ],
+              "m_flags": 0,
+              "m_form": {
+                "$enum": "EVENT",
+                "value": 4
+              },
+              "m_handle": {
+                "m_id": 16780792,
+                "m_nameSpace": 332373
+              },
+              "m_name": "Pylon6",
+              "m_performanceMeasure": null,
+              "m_specificHero": null,
+              "m_uniqueTag": null,
+              "m_visual": {
+                "m_art": {
+                  "m_height": 64,
+                  "m_left": 0,
+                  "m_top": 260,
+                  "m_visualFileIndex": 1,
+                  "m_width": 64
+                },
+                "m_text": null,
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievement": null,
+              "m_containers": [
+                {
+                  "m_handle": {
+                    "m_id": 67108870,
+                    "m_nameSpace": 332373
+                  },
+                  "m_orderHint": 0
+                }
+              ],
+              "m_flags": 0,
+              "m_form": {
+                "$enum": "EVENT",
+                "value": 4
+              },
+              "m_handle": {
+                "m_id": 16780794,
+                "m_nameSpace": 332373
+              },
+              "m_name": "PhotonCannon2",
+              "m_performanceMeasure": null,
+              "m_specificHero": null,
+              "m_uniqueTag": null,
+              "m_visual": {
+                "m_art": {
+                  "m_height": 64,
+                  "m_left": 0,
+                  "m_top": 325,
+                  "m_visualFileIndex": 1,
+                  "m_width": 64
+                },
+                "m_text": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 58
+                },
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievement": null,
+              "m_containers": [
+                {
+                  "m_handle": {
+                    "m_id": 67108870,
+                    "m_nameSpace": 332373
+                  },
+                  "m_orderHint": 0
+                }
+              ],
+              "m_flags": 0,
+              "m_form": {
+                "$enum": "EVENT",
+                "value": 4
+              },
+              "m_handle": {
+                "m_id": 16780791,
+                "m_nameSpace": 332373
+              },
+              "m_name": "Pylon5",
+              "m_performanceMeasure": null,
+              "m_specificHero": null,
+              "m_uniqueTag": null,
+              "m_visual": {
+                "m_art": {
+                  "m_height": 64,
+                  "m_left": 0,
+                  "m_top": 390,
+                  "m_visualFileIndex": 1,
+                  "m_width": 64
+                },
+                "m_text": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 59
+                },
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievement": null,
+              "m_containers": [
+                {
+                  "m_handle": {
+                    "m_id": 67108870,
+                    "m_nameSpace": 332373
+                  },
+                  "m_orderHint": 0
+                }
+              ],
+              "m_flags": 0,
+              "m_form": {
+                "$enum": "EVENT",
+                "value": 4
+              },
+              "m_handle": {
+                "m_id": 16780789,
+                "m_nameSpace": 332373
+              },
+              "m_name": "Pylon3",
+              "m_performanceMeasure": null,
+              "m_specificHero": null,
+              "m_uniqueTag": null,
+              "m_visual": {
+                "m_art": {
+                  "m_height": 64,
+                  "m_left": 0,
+                  "m_top": 455,
+                  "m_visualFileIndex": 1,
+                  "m_width": 64
+                },
+                "m_text": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 60
+                },
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievement": null,
+              "m_containers": [
+                {
+                  "m_handle": {
+                    "m_id": 67108870,
+                    "m_nameSpace": 332373
+                  },
+                  "m_orderHint": 0
+                }
+              ],
+              "m_flags": 0,
+              "m_form": {
+                "$enum": "EVENT",
+                "value": 4
+              },
+              "m_handle": {
+                "m_id": 33555335,
+                "m_nameSpace": 332373
+              },
+              "m_name": "TerranInfantryArmorsLevel32",
+              "m_performanceMeasure": null,
+              "m_specificHero": null,
+              "m_uniqueTag": null,
+              "m_visual": {
+                "m_art": {
+                  "m_height": 64,
+                  "m_left": 65,
+                  "m_top": 0,
+                  "m_visualFileIndex": 1,
+                  "m_width": 64
+                },
+                "m_text": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 61
+                },
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievement": null,
+              "m_containers": [
+                {
+                  "m_handle": {
+                    "m_id": 67108870,
+                    "m_nameSpace": 332373
+                  },
+                  "m_orderHint": 0
+                }
+              ],
+              "m_flags": 0,
+              "m_form": {
+                "$enum": "EVENT",
+                "value": 4
+              },
+              "m_handle": {
+                "m_id": 33555334,
+                "m_nameSpace": 332373
+              },
+              "m_name": "TerranInfantryArmorsLevel22",
+              "m_performanceMeasure": null,
+              "m_specificHero": null,
+              "m_uniqueTag": null,
+              "m_visual": {
+                "m_art": {
+                  "m_height": 64,
+                  "m_left": 65,
+                  "m_top": 65,
+                  "m_visualFileIndex": 1,
+                  "m_width": 64
+                },
+                "m_text": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 62
+                },
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievement": null,
+              "m_containers": [
+                {
+                  "m_handle": {
+                    "m_id": 67108870,
+                    "m_nameSpace": 332373
+                  },
+                  "m_orderHint": 0
+                }
+              ],
+              "m_flags": 0,
+              "m_form": {
+                "$enum": "EVENT",
+                "value": 4
+              },
+              "m_handle": {
+                "m_id": 33555333,
+                "m_nameSpace": 332373
+              },
+              "m_name": "TerranInfantryArmorsLevel12",
+              "m_performanceMeasure": null,
+              "m_specificHero": null,
+              "m_uniqueTag": null,
+              "m_visual": {
+                "m_art": {
+                  "m_height": 64,
+                  "m_left": 65,
+                  "m_top": 130,
+                  "m_visualFileIndex": 1,
+                  "m_width": 64
+                },
+                "m_text": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 63
+                },
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievement": null,
+              "m_containers": [
+                {
+                  "m_handle": {
+                    "m_id": 67108870,
+                    "m_nameSpace": 332373
+                  },
+                  "m_orderHint": 0
+                }
+              ],
+              "m_flags": 0,
+              "m_form": {
+                "$enum": "EVENT",
+                "value": 4
+              },
+              "m_handle": {
+                "m_id": 33555336,
+                "m_nameSpace": 332373
+              },
+              "m_name": "TerranInfantryWeaponsLevel12",
+              "m_performanceMeasure": null,
+              "m_specificHero": null,
+              "m_uniqueTag": null,
+              "m_visual": {
+                "m_art": {
+                  "m_height": 64,
+                  "m_left": 65,
+                  "m_top": 195,
+                  "m_visualFileIndex": 1,
+                  "m_width": 64
+                },
+                "m_text": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 64
+                },
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievement": null,
+              "m_containers": [
+                {
+                  "m_handle": {
+                    "m_id": 67108870,
+                    "m_nameSpace": 332373
+                  },
+                  "m_orderHint": 0
+                }
+              ],
+              "m_flags": 0,
+              "m_form": {
+                "$enum": "EVENT",
+                "value": 4
+              },
+              "m_handle": {
+                "m_id": 33555331,
+                "m_nameSpace": 332373
+              },
+              "m_name": "ShieldWall2",
+              "m_performanceMeasure": null,
+              "m_specificHero": null,
+              "m_uniqueTag": null,
+              "m_visual": {
+                "m_art": {
+                  "m_height": 64,
+                  "m_left": 65,
+                  "m_top": 260,
+                  "m_visualFileIndex": 1,
+                  "m_width": 64
+                },
+                "m_text": null,
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievement": null,
+              "m_containers": [
+                {
+                  "m_handle": {
+                    "m_id": 67108870,
+                    "m_nameSpace": 332373
+                  },
+                  "m_orderHint": 0
+                }
+              ],
+              "m_flags": 0,
+              "m_form": {
+                "$enum": "EVENT",
+                "value": 4
+              },
+              "m_handle": {
+                "m_id": 33555337,
+                "m_nameSpace": 332373
+              },
+              "m_name": "TerranInfantryWeaponsLevel22",
+              "m_performanceMeasure": null,
+              "m_specificHero": null,
+              "m_uniqueTag": null,
+              "m_visual": {
+                "m_art": {
+                  "m_height": 64,
+                  "m_left": 65,
+                  "m_top": 325,
+                  "m_visualFileIndex": 1,
+                  "m_width": 64
+                },
+                "m_text": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 65
+                },
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievement": null,
+              "m_containers": [
+                {
+                  "m_handle": {
+                    "m_id": 67108870,
+                    "m_nameSpace": 332373
+                  },
+                  "m_orderHint": 0
+                }
+              ],
+              "m_flags": 0,
+              "m_form": {
+                "$enum": "EVENT",
+                "value": 4
+              },
+              "m_handle": {
+                "m_id": 33555338,
+                "m_nameSpace": 332373
+              },
+              "m_name": "TerranInfantryWeaponsLevel32",
+              "m_performanceMeasure": null,
+              "m_specificHero": null,
+              "m_uniqueTag": null,
+              "m_visual": {
+                "m_art": {
+                  "m_height": 64,
+                  "m_left": 65,
+                  "m_top": 390,
+                  "m_visualFileIndex": 1,
+                  "m_width": 64
+                },
+                "m_text": {
+                  "m_colorHint": null,
+                  "m_fileIndex": 0,
+                  "m_id": 66
+                },
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievement": null,
+              "m_containers": [
+                {
+                  "m_handle": {
+                    "m_id": 67108870,
+                    "m_nameSpace": 332373
+                  },
+                  "m_orderHint": 0
+                }
+              ],
+              "m_flags": 0,
+              "m_form": {
+                "$enum": "EVENT",
+                "value": 4
+              },
+              "m_handle": {
+                "m_id": 33555329,
+                "m_nameSpace": 332373
+              },
+              "m_name": "IncreasedRange2",
+              "m_performanceMeasure": null,
+              "m_specificHero": null,
+              "m_uniqueTag": null,
+              "m_visual": {
+                "m_art": {
+                  "m_height": 64,
+                  "m_left": 65,
+                  "m_top": 455,
+                  "m_visualFileIndex": 1,
+                  "m_width": 64
+                },
+                "m_text": null,
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievement": null,
+              "m_containers": [
+                {
+                  "m_handle": {
+                    "m_id": 67108870,
+                    "m_nameSpace": 332373
+                  },
+                  "m_orderHint": 0
+                }
+              ],
+              "m_flags": 0,
+              "m_form": {
+                "$enum": "EVENT",
+                "value": 4
+              },
+              "m_handle": {
+                "m_id": 33555332,
+                "m_nameSpace": 332373
+              },
+              "m_name": "StimPack2",
+              "m_performanceMeasure": null,
+              "m_specificHero": null,
+              "m_uniqueTag": null,
+              "m_visual": {
+                "m_art": {
+                  "m_height": 64,
+                  "m_left": 130,
+                  "m_top": 0,
+                  "m_visualFileIndex": 1,
+                  "m_width": 64
+                },
+                "m_text": null,
+                "m_tip": null
+              }
+            }
+          ],
+          "m_size": {
+            "m_horizontal": 256,
+            "m_vertical": 64
+          },
+          "m_tileset": {
+            "m_colorHint": null,
+            "m_fileIndex": 0,
+            "m_id": 3
+          },
+          "m_variants": [
+            {
+              "m_achievementTags": [],
+              "m_categoryDescription": {
+                "m_colorHint": null,
+                "m_fileIndex": 0,
+                "m_id": 40
+              },
+              "m_categoryName": {
+                "m_colorHint": null,
+                "m_fileIndex": 0,
+                "m_id": 39
+              },
+              "m_instanceRestrictions": [],
+              "m_instances": [
+                {
+                  "m_data": {
+                    "game": {
+                      "m_baked": false,
+                      "m_index": 1
+                    }
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 3010,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "game": {
+                      "m_baked": false,
+                      "m_index": 1
+                    }
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 1001,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "game": {
+                      "m_baked": false,
+                      "m_index": 0
+                    }
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 2001,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "slot": [
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      }
+                    ]
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 3007,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "slot": [
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      }
+                    ]
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 2002,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "slot": [
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      }
+                    ]
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 3012,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "slot": [
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      }
+                    ]
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 500,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "game": {
+                      "m_baked": false,
+                      "m_index": 4
+                    }
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 3000,
+                    "m_nameSpace": 999
+                  }
+                }
+              ],
+              "m_lockedAttributes": [
+                {
+                  "m_handle": {
+                    "m_id": 1001,
+                    "m_nameSpace": 999
+                  },
+                  "m_lockedScopes": {
+                    "$bits": 16,
+                    "hex": "0000"
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 2001,
+                    "m_nameSpace": 999
+                  },
+                  "m_lockedScopes": {
+                    "$bits": 16,
+                    "hex": "0000"
+                  }
+                }
+              ],
+              "m_maxHumanPlayers": 2,
+              "m_maxOpenSlots": 16,
+              "m_maxTeamSize": 1,
+              "m_modeDescription": {
+                "m_colorHint": null,
+                "m_fileIndex": 0,
+                "m_id": 42
+              },
+              "m_modeName": {
+                "m_colorHint": null,
+                "m_fileIndex": 0,
+                "m_id": 41
+              },
+              "m_premiumInfo": null,
+              "m_teamNames": [],
+              "m_variantId": {
+                "m_category": 2,
+                "m_mode": 2
+              },
+              "m_visibilityOverrides": [
+                {
+                  "m_handle": {
+                    "m_id": 3006,
+                    "m_nameSpace": 999
+                  },
+                  "m_hidden": true
+                },
+                {
+                  "m_handle": {
+                    "m_id": 3010,
+                    "m_nameSpace": 999
+                  },
+                  "m_hidden": true
+                },
+                {
+                  "m_handle": {
+                    "m_id": 3015,
+                    "m_nameSpace": 999
+                  },
+                  "m_hidden": true
+                },
+                {
+                  "m_handle": {
+                    "m_id": 3000,
+                    "m_nameSpace": 999
+                  },
+                  "m_hidden": true
+                }
+              ],
+              "m_visual": {
+                "m_art": null,
+                "m_text": null,
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievementTags": [],
+              "m_categoryDescription": {
+                "m_colorHint": null,
+                "m_fileIndex": 0,
+                "m_id": 44
+              },
+              "m_categoryName": {
+                "m_colorHint": null,
+                "m_fileIndex": 0,
+                "m_id": 43
+              },
+              "m_instanceRestrictions": [],
+              "m_instances": [
+                {
+                  "m_data": {
+                    "game": {
+                      "m_baked": false,
+                      "m_index": 1
+                    }
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 3010,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "game": {
+                      "m_baked": false,
+                      "m_index": 1
+                    }
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 1001,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "game": {
+                      "m_baked": false,
+                      "m_index": 3
+                    }
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 2001,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "slot": [
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      }
+                    ]
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 3007,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "slot": [
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      }
+                    ]
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 3012,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "slot": [
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      }
+                    ]
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 500,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "game": {
+                      "m_baked": false,
+                      "m_index": 4
+                    }
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 3000,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "slot": [
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 2
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 3
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 4
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 5
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 6
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 7
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      }
+                    ]
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 2005,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "slot": [
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 4
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 12
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 11
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 3
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 5
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 8
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      }
+                    ]
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 3002,
+                    "m_nameSpace": 999
+                  }
+                }
+              ],
+              "m_lockedAttributes": [
+                {
+                  "m_handle": {
+                    "m_id": 1001,
+                    "m_nameSpace": 999
+                  },
+                  "m_lockedScopes": {
+                    "$bits": 16,
+                    "hex": "0000"
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 2001,
+                    "m_nameSpace": 999
+                  },
+                  "m_lockedScopes": {
+                    "$bits": 16,
+                    "hex": "0000"
+                  }
+                }
+              ],
+              "m_maxHumanPlayers": 4,
+              "m_maxOpenSlots": 16,
+              "m_maxTeamSize": 2,
+              "m_modeDescription": {
+                "m_colorHint": null,
+                "m_fileIndex": 0,
+                "m_id": 46
+              },
+              "m_modeName": {
+                "m_colorHint": null,
+                "m_fileIndex": 0,
+                "m_id": 45
+              },
+              "m_premiumInfo": null,
+              "m_teamNames": [],
+              "m_variantId": {
+                "m_category": 2,
+                "m_mode": 3
+              },
+              "m_visibilityOverrides": [
+                {
+                  "m_handle": {
+                    "m_id": 3006,
+                    "m_nameSpace": 999
+                  },
+                  "m_hidden": true
+                },
+                {
+                  "m_handle": {
+                    "m_id": 3010,
+                    "m_nameSpace": 999
+                  },
+                  "m_hidden": true
+                },
+                {
+                  "m_handle": {
+                    "m_id": 3015,
+                    "m_nameSpace": 999
+                  },
+                  "m_hidden": true
+                },
+                {
+                  "m_handle": {
+                    "m_id": 3000,
+                    "m_nameSpace": 999
+                  },
+                  "m_hidden": true
+                }
+              ],
+              "m_visual": {
+                "m_art": null,
+                "m_text": null,
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievementTags": [],
+              "m_categoryDescription": {
+                "m_colorHint": null,
+                "m_fileIndex": 0,
+                "m_id": 48
+              },
+              "m_categoryName": {
+                "m_colorHint": null,
+                "m_fileIndex": 0,
+                "m_id": 47
+              },
+              "m_instanceRestrictions": [],
+              "m_instances": [
+                {
+                  "m_data": {
+                    "game": {
+                      "m_baked": false,
+                      "m_index": 1
+                    }
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 3010,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "game": {
+                      "m_baked": false,
+                      "m_index": 1
+                    }
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 1001,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "game": {
+                      "m_baked": false,
+                      "m_index": 2
+                    }
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 2001,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "slot": [
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      }
+                    ]
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 3007,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "slot": [
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 2
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 3
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 4
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 5
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      }
+                    ]
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 2004,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "slot": [
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      }
+                    ]
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 3012,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "slot": [
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      }
+                    ]
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 500,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "game": {
+                      "m_baked": false,
+                      "m_index": 4
+                    }
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 3000,
+                    "m_nameSpace": 999
+                  }
+                }
+              ],
+              "m_lockedAttributes": [
+                {
+                  "m_handle": {
+                    "m_id": 1001,
+                    "m_nameSpace": 999
+                  },
+                  "m_lockedScopes": {
+                    "$bits": 16,
+                    "hex": "0000"
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 2001,
+                    "m_nameSpace": 999
+                  },
+                  "m_lockedScopes": {
+                    "$bits": 16,
+                    "hex": "0000"
+                  }
+                }
+              ],
+              "m_maxHumanPlayers": 6,
+              "m_maxOpenSlots": 16,
+              "m_maxTeamSize": 3,
+              "m_modeDescription": {
+                "m_colorHint": null,
+                "m_fileIndex": 0,
+                "m_id": 50
+              },
+              "m_modeName": {
+                "m_colorHint": null,
+                "m_fileIndex": 0,
+                "m_id": 49
+              },
+              "m_premiumInfo": null,
+              "m_teamNames": [],
+              "m_variantId": {
+                "m_category": 2,
+                "m_mode": 4
+              },
+              "m_visibilityOverrides": [
+                {
+                  "m_handle": {
+                    "m_id": 3006,
+                    "m_nameSpace": 999
+                  },
+                  "m_hidden": true
+                },
+                {
+                  "m_handle": {
+                    "m_id": 3010,
+                    "m_nameSpace": 999
+                  },
+                  "m_hidden": true
+                },
+                {
+                  "m_handle": {
+                    "m_id": 3015,
+                    "m_nameSpace": 999
+                  },
+                  "m_hidden": true
+                },
+                {
+                  "m_handle": {
+                    "m_id": 3000,
+                    "m_nameSpace": 999
+                  },
+                  "m_hidden": true
+                }
+              ],
+              "m_visual": {
+                "m_art": null,
+                "m_text": null,
+                "m_tip": null
+              }
+            },
+            {
+              "m_achievementTags": [],
+              "m_categoryDescription": {
+                "m_colorHint": null,
+                "m_fileIndex": 0,
+                "m_id": 52
+              },
+              "m_categoryName": {
+                "m_colorHint": null,
+                "m_fileIndex": 0,
+                "m_id": 51
+              },
+              "m_instanceRestrictions": [],
+              "m_instances": [
+                {
+                  "m_data": {
+                    "game": {
+                      "m_baked": false,
+                      "m_index": 1
+                    }
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 3010,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "game": {
+                      "m_baked": false,
+                      "m_index": 1
+                    }
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 1001,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "game": {
+                      "m_baked": false,
+                      "m_index": 3
+                    }
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 2001,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "slot": [
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      }
+                    ]
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 3007,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "slot": [
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 2
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 3
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 4
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 5
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 6
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 7
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      }
+                    ]
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 2005,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "slot": [
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 0
+                      }
+                    ]
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 3012,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "slot": [
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      },
+                      {
+                        "m_baked": false,
+                        "m_index": 1
+                      }
+                    ]
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 500,
+                    "m_nameSpace": 999
+                  }
+                },
+                {
+                  "m_data": {
+                    "game": {
+                      "m_baked": false,
+                      "m_index": 4
+                    }
+                  },
+                  "m_definitionHandle": {
+                    "m_id": 3000,
+                    "m_nameSpace": 999
+                  }
+                }
+              ],
+              "m_lockedAttributes": [
+                {
+                  "m_handle": {
+                    "m_id": 1001,
+                    "m_nameSpace": 999
+                  },
+                  "m_lockedScopes": {
+                    "$bits": 16,
+                    "hex": "0000"
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 2001,
+                    "m_nameSpace": 999
+                  },
+                  "m_lockedScopes": {
+                    "$bits": 16,
+                    "hex": "0000"
+                  }
+                }
+              ],
+              "m_maxHumanPlayers": 8,
+              "m_maxOpenSlots": 16,
+              "m_maxTeamSize": 4,
+              "m_modeDescription": {
+                "m_colorHint": null,
+                "m_fileIndex": 0,
+                "m_id": 54
+              },
+              "m_modeName": {
+                "m_colorHint": null,
+                "m_fileIndex": 0,
+                "m_id": 53
+              },
+              "m_premiumInfo": null,
+              "m_teamNames": [],
+              "m_variantId": {
+                "m_category": 2,
+                "m_mode": 5
+              },
+              "m_visibilityOverrides": [
+                {
+                  "m_handle": {
+                    "m_id": 3006,
+                    "m_nameSpace": 999
+                  },
+                  "m_hidden": true
+                },
+                {
+                  "m_handle": {
+                    "m_id": 3010,
+                    "m_nameSpace": 999
+                  },
+                  "m_hidden": true
+                },
+                {
+                  "m_handle": {
+                    "m_id": 3015,
+                    "m_nameSpace": 999
+                  },
+                  "m_hidden": true
+                },
+                {
+                  "m_handle": {
+                    "m_id": 3000,
+                    "m_nameSpace": 999
+                  },
+                  "m_hidden": true
+                }
+              ],
+              "m_visual": {
+                "m_art": null,
+                "m_text": null,
+                "m_tip": null
+              }
+            }
+          ],
+          "m_workingSet": {
+            "m_bigMap": {
+              "m_height": 128,
+              "m_left": 0,
+              "m_top": 0,
+              "m_visualFileIndex": 0,
+              "m_width": 512
+            },
+            "m_description": {
+              "m_colorHint": null,
+              "m_fileIndex": 0,
+              "m_id": 2
+            },
+            "m_indexRestrictions": [],
+            "m_instances": [
+              {
+                "m_data": {
+                  "slot": [
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    }
+                  ]
+                },
+                "m_definitionHandle": {
+                  "m_id": 500,
+                  "m_nameSpace": 999
+                }
+              },
+              {
+                "m_data": {
+                  "slot": [
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    }
+                  ]
+                },
+                "m_definitionHandle": {
+                  "m_id": 3007,
+                  "m_nameSpace": 999
+                }
+              },
+              {
+                "m_data": {
+                  "slot": [
+                    {
+                      "m_baked": true,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": true,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": true,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": true,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": true,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": true,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": true,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": true,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    }
+                  ]
+                },
+                "m_definitionHandle": {
+                  "m_id": 3001,
+                  "m_nameSpace": 999
+                }
+              },
+              {
+                "m_data": {
+                  "slot": [
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 1
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 2
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 3
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 4
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 5
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 6
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 7
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    },
+                    {
+                      "m_baked": false,
+                      "m_index": 0
+                    }
+                  ]
+                },
+                "m_definitionHandle": {
+                  "m_id": 3002,
+                  "m_nameSpace": 999
+                }
+              },
+              {
+                "m_data": {
+                  "game": {
+                    "m_baked": false,
+                    "m_index": 1
+                  }
+                },
+                "m_definitionHandle": {
+                  "m_id": 1,
+                  "m_nameSpace": 332373
+                }
+              },
+              {
+                "m_data": {
+                  "game": {
+                    "m_baked": false,
+                    "m_index": 0
+                  }
+                },
+                "m_definitionHandle": {
+                  "m_id": 2,
+                  "m_nameSpace": 332373
+                }
+              },
+              {
+                "m_data": {
+                  "game": {
+                    "m_baked": false,
+                    "m_index": 0
+                  }
+                },
+                "m_definitionHandle": {
+                  "m_id": 3,
+                  "m_nameSpace": 332373
+                }
+              },
+              {
+                "m_data": {
+                  "game": {
+                    "m_baked": false,
+                    "m_index": 0
+                  }
+                },
+                "m_definitionHandle": {
+                  "m_id": 4,
+                  "m_nameSpace": 332373
+                }
+              }
+            ],
+            "m_locales": [
+              {
+                "m_locale": "enUS",
+                "m_stringFileTable": [
+                  {
+                    "$hex": "73326d6c000045552dc3e5377b8316a22888fb6b787465309a8f263d629a80cc761a89d25b246c9b"
+                  }
+                ]
+              },
+              {
+                "m_locale": "ptBR",
+                "m_stringFileTable": [
+                  {
+                    "$hex": "73326d6c00004555ee1d63c04a516bb94a8a0fc263f0ee62d008aa3d09950b457757e024ee069567"
+                  }
+                ]
+              }
+            ],
+            "m_maxPlayers": 8,
+            "m_name": {
+              "m_colorHint": null,
+              "m_fileIndex": 0,
+              "m_id": 1
+            },
+            "m_permissionRestrictions": [],
+            "m_specialScope": {
+              "$enum": "NONE",
+              "value": 22
+            },
+            "m_thumbnail": null,
+            "m_visibilityOverrides": [],
+            "m_visualFiles": [
+              {
+                "$hex": "73326d76000045551b29e502da2375e4b7d6c1ef2b42e5d8dc66550a1cf1fff808999aadcbf82a0f"
+              },
+              {
+                "$hex": "73326d7600004555652c1d6f5134bbec5a9958f5d453a1032e27c5904bb0c17bb712c0cc7807c69c"
+              }
+            ]
+          }
+        },
+        "m_game": {
+          "m_dummy": false
+        }
+      }
+    }
+  ]
+}

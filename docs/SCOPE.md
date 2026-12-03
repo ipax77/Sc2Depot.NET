@@ -27,7 +27,7 @@ name leaves room for additional depot records using the shared decoder:
 | --- | --- | --- |
 | `.s2gs` | Game summaries | Implemented; see the support matrix |
 | `.s2ml` | Localization string tables | Implemented; caller supplies the files |
-| `.s2mh` | Map headers | Future extension |
+| `.s2mh` | Map headers | Future reader; [S10 fixture evidence](../samples/map-headers/README.md) preserved |
 | `.s2mi` | Map information | Future extension |
 | `.s2qh` | Matchmaker headers | Future extension |
 

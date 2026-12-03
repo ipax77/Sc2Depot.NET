@@ -248,6 +248,24 @@ slice rather than expanding this document into a specification.
     publication prerequisites. The repository metadata is now set as described below;
     no package has been published.
 
+- [x] **S10 — Map-header fixture corpus and reference evidence**
+  - Outcome: preserve four real S2MH files before designing a public reader.
+  - Done when: unchanged inputs have complete provenance, hashes, full structural
+    baselines, exact single-root consumption and both reference roundtrips;
+    offline MSTest integrity checks, Release build and formatting verification pass.
+  - Evidence: [corpus and limits](../samples/map-headers/README.md),
+    [offline reference verifier](../tools/reference/verify_map_headers.py), and
+    [fixture-integrity tests](../tests/Sc2Depot.Tests/MapHeaderFixtureVerificationTests.cs).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
+    passed with zero warnings/errors; formatting verification and all 247 MSTest
+    cases passed, including nine new fixture-integrity cases. Python 3.13.2
+    verified all four single-root payloads and both byte-exact roundtrips; all
+    existing reference checks passed without baseline changes. Isolated artifact
+    copies with altered binary bytes, altered structural JSON, and a missing
+    input were each rejected by the new verifier; restored copies passed.
+    Local documentation links resolve. This slice adds no public S2MH reader or
+    CLI support, changes no runtime parsing path, and makes no performance claim.
+
 ## Project rename — 3 December 2026
 
 Renamed the solution to `Sc2Depot.NET.slnx`, the library/package namespace to

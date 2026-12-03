@@ -1,0 +1,130 @@
+{
+  "$roots": [
+    {
+      "$type": "Battlenet::S2Map::Header",
+      "value": {
+        "m_bnet": {
+          "m_addDefaultPermissions": true,
+          "m_addMultiMod": false,
+          "m_arcadeData": null,
+          "m_archiveCacheHandle": {
+            "$hex": "73326d6100004555d9883e637b212f6449aaec06720542d061e412a8023699dbefd551119f708cd1"
+          },
+          "m_defaultVariantIndex": 0,
+          "m_definitions": [],
+          "m_extraDependencies": [
+            {
+              "m_id": 185963,
+              "m_version": 0
+            }
+          ],
+          "m_handle": {
+            "m_id": 270153,
+            "m_version": 65536
+          },
+          "m_labels": [],
+          "m_locales": [
+            {
+              "m_locale": "enUS",
+              "m_stringFileTable": [
+                {
+                  "$hex": "73326d6c0000455509c0281b9b189b6ec7f57c1fe52d6cfe252a38ce79c5e22c0d37f57a5523c6c9"
+                }
+              ]
+            }
+          ],
+          "m_mapNamespace": 340841,
+          "m_name": "modo2.SC2Mod",
+          "m_relevantPermissions": [],
+          "m_requiredPermissions": [],
+          "m_resourceList": [],
+          "m_resultDefinitions": [],
+          "m_size": null,
+          "m_tileset": null,
+          "m_variants": [
+            {
+              "m_achievementTags": [],
+              "m_categoryDescription": null,
+              "m_categoryName": {
+                "m_colorHint": null,
+                "m_fileIndex": 0,
+                "m_id": 0
+              },
+              "m_instanceRestrictions": [],
+              "m_instances": [],
+              "m_lockedAttributes": [],
+              "m_maxHumanPlayers": null,
+              "m_maxOpenSlots": null,
+              "m_maxTeamSize": 1,
+              "m_modeDescription": null,
+              "m_modeName": {
+                "m_colorHint": null,
+                "m_fileIndex": 0,
+                "m_id": 0
+              },
+              "m_premiumInfo": null,
+              "m_teamNames": [],
+              "m_variantId": {
+                "m_category": 1,
+                "m_mode": 1
+              },
+              "m_visibilityOverrides": [],
+              "m_visual": {
+                "m_art": null,
+                "m_text": null,
+                "m_tip": null
+              }
+            }
+          ],
+          "m_workingSet": {
+            "m_bigMap": {
+              "m_height": 24,
+              "m_left": 0,
+              "m_top": 0,
+              "m_visualFileIndex": 0,
+              "m_width": 24
+            },
+            "m_description": {
+              "m_colorHint": null,
+              "m_fileIndex": 0,
+              "m_id": 2
+            },
+            "m_indexRestrictions": [],
+            "m_instances": [],
+            "m_locales": [
+              {
+                "m_locale": "enUS",
+                "m_stringFileTable": [
+                  {
+                    "$hex": "73326d6c0000455509c0281b9b189b6ec7f57c1fe52d6cfe252a38ce79c5e22c0d37f57a5523c6c9"
+                  }
+                ]
+              }
+            ],
+            "m_maxPlayers": 16,
+            "m_name": {
+              "m_colorHint": null,
+              "m_fileIndex": 0,
+              "m_id": 1
+            },
+            "m_permissionRestrictions": [],
+            "m_specialScope": {
+              "$enum": "NONE",
+              "value": 22
+            },
+            "m_thumbnail": null,
+            "m_visibilityOverrides": [],
+            "m_visualFiles": [
+              {
+                "$hex": "73326d76000045559df061a77575e35fb015fbdf43ce201d3ba313e1d4738e1410a9832b773a5f8f"
+              }
+            ]
+          }
+        },
+        "m_game": {
+          "m_dummy": false
+        }
+      }
+    }
+  ]
+}

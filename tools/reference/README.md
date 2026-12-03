@@ -124,3 +124,23 @@ decoder. The preserved expectations record every source position and separately
 record the lossy 96-event semantic view, which overwrites a repeated instance.
 Only explicit `--update` replaces `samples/release-readiness/{structure,expected}.json`.
 See [provenance and limitations](../../samples/release-readiness/README.md).
+
+## S10 map-header evidence
+
+Run `python -B tools/reference/verify_map_headers.py` to verify four unchanged
+S2MH files acquired from the local Battle.net cache. Normal verification uses
+only preserved repository files and never reads the cache or downloads data.
+The unchanged pinned decoder uses `Battlenet::S2Map::Header` from the build-96921
+`Battlenet` catalog. All four inputs are plain BSN, consume exactly one root,
+and roundtrip byte-for-byte through both raw nodes and named JSON.
+
+The check verifies acquisition metadata and compares full structural outputs,
+hashes, and consumption evidence. Actual output goes under ignored
+`artifacts/reference/map-headers/`. Explicit `--update` replaces only this corpus's
+four `*.structure.json` files and `reference.json`, after validation succeeds.
+The acquisition manifest, binaries, existing baselines, and upstream snapshot
+are never regenerated. Review any baseline changes before committing.
+See [provenance and limits](../../samples/map-headers/README.md).
+This is structural reference evidence, not independent semantic validation or
+public .NET S2MH decoder support. Python verification remains a manual check,
+separate from the offline .NET fixture-integrity tests.

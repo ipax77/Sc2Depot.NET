@@ -55,3 +55,17 @@ provide a real 128-event case. Independent validation uses that same revision's
 and [GameSummary.load_player_stats](https://github.com/ggtracker/sc2reader/blob/382b19359d9031ffbc1efe3cda211c8a91fabd09/sc2reader/resources.py).
 Exact sources and license are preserved offline; see the
 [fixture provenance and interpretation limits](../samples/build-order/README.md).
+
+## Local map-header corpus (S10)
+
+Read-only inspection on 3 December 2026 found 11,080 `.s2mh` files in the local
+Battle.net cache. Four unchanged files were selected and preserved with original
+hashes, cache-relative paths, acquisition timestamps, and full structural output;
+see [map-header provenance](../samples/map-headers/README.md). No API or depot
+download was needed. Their referenced localization and images remain unresolved.
+
+The existing pinned `bsn_versioned.py` decodes all four as plain BSN with one
+`Battlenet::S2Map::Header` root from the build-96921 `Battlenet` catalog. Exact
+consumption and raw/named-JSON roundtrips pass. This is structural reference
+evidence, not independent semantic verification, client-build identification,
+or .NET S2MH support. Cache timestamps do not establish publication dates.

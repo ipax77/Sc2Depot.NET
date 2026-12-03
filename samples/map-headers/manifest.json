@@ -1,0 +1,90 @@
+{
+  "formatVersion": 1,
+  "reference": {
+    "catalog": "Battlenet",
+    "decoderGitBlobSha": "f9bb77b4e09ba66d67dcd4e914123b9563455d41",
+    "repository": "https://github.com/sc2-arcade-watcher/sc2-file-format-docs",
+    "revision": "47a4ad3951e36a66ecd78c12b98e0fd24a61e49f",
+    "rootType": "Battlenet::S2Map::Header",
+    "schemaBuild": 96921,
+    "schemaGitBlobSha": "bd1c8507581141c26dc95b447dd7376c9eab5512"
+  },
+  "samples": [
+    {
+      "acquiredAtUtc": "2026-12-03T17:05:43.753236+00:00",
+      "bytes": 9139,
+      "encoding": "plain-bsn",
+      "file": "000a11e3b4c24c16e5657b96f7bc599046cc41043eb5530891be92ca796865cf.s2mh",
+      "label": "eu-multiple-variants",
+      "observed": {
+        "filename": "Especial Edition - Center Bridge CCC.SC2Map",
+        "localeCount": 2,
+        "mapId": 257708,
+        "rawVersion": 199,
+        "resultDefinitionCount": 17,
+        "variantCount": 4
+      },
+      "sha256": "000a11e3b4c24c16e5657b96f7bc599046cc41043eb5530891be92ca796865cf",
+      "sourceRelativePath": "00/0a/000a11e3b4c24c16e5657b96f7bc599046cc41043eb5530891be92ca796865cf.s2mh"
+    },
+    {
+      "acquiredAtUtc": "2026-12-03T17:05:43.754508+00:00",
+      "bytes": 445,
+      "encoding": "plain-bsn",
+      "file": "b6e6d8419fe0fadc0591d120c07da73610ad766993342c2f6c7ebed670e2ccad.s2mh",
+      "label": "eu-small-mod",
+      "observed": {
+        "filename": "Lotv v1.0.SC2Mod",
+        "localeCount": 1,
+        "mapId": 208479,
+        "rawVersion": 65555,
+        "resultDefinitionCount": 0,
+        "variantCount": 1
+      },
+      "sha256": "b6e6d8419fe0fadc0591d120c07da73610ad766993342c2f6c7ebed670e2ccad",
+      "sourceRelativePath": "b6/e6/b6e6d8419fe0fadc0591d120c07da73610ad766993342c2f6c7ebed670e2ccad.s2mh"
+    },
+    {
+      "acquiredAtUtc": "2026-12-03T17:05:43.912462+00:00",
+      "bytes": 363106,
+      "encoding": "plain-bsn",
+      "file": "be22545c29348076356032779e2aab51706ead62ee4d73e92611a08fd4e63b49.s2mh",
+      "label": "us-large-result-table",
+      "observed": {
+        "filename": "A Storm of Swords.SC2Map",
+        "localeCount": 1,
+        "mapId": 318224,
+        "rawVersion": 131115,
+        "resultDefinitionCount": 2728,
+        "variantCount": 1
+      },
+      "sha256": "be22545c29348076356032779e2aab51706ead62ee4d73e92611a08fd4e63b49",
+      "sourceRelativePath": "be/22/be22545c29348076356032779e2aab51706ead62ee4d73e92611a08fd4e63b49.s2mh"
+    },
+    {
+      "acquiredAtUtc": "2026-12-03T17:05:43.915845+00:00",
+      "bytes": 447,
+      "encoding": "plain-bsn",
+      "file": "78446e2984b88cf44eda84c20bd5866d6e10349a6bf13ae203d085ec3478ddd2.s2mh",
+      "label": "eu-small-mod-optionals",
+      "observed": {
+        "filename": "modo2.SC2Mod",
+        "localeCount": 1,
+        "mapId": 270153,
+        "rawVersion": 65536,
+        "resultDefinitionCount": 0,
+        "variantCount": 1
+      },
+      "sha256": "78446e2984b88cf44eda84c20bd5866d6e10349a6bf13ae203d085ec3478ddd2",
+      "sourceRelativePath": "78/44/78446e2984b88cf44eda84c20bd5866d6e10349a6bf13ae203d085ec3478ddd2.s2mh"
+    }
+  ],
+  "source": {
+    "discoveryDate": "2026-12-03",
+    "inspectedFileCount": 11080,
+    "inspectedTotalBytes": 271493384,
+    "kind": "local-battle-net-cache",
+    "root": "%ProgramData%\\Blizzard Entertainment\\Battle.net\\Cache",
+    "selection": "Lexicographically first hash, smallest, largest, and latest filesystem modification time during read-only discovery. Cache timestamps are not publication dates or client builds."
+  }
+}
