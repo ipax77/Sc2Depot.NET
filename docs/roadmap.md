@@ -2,8 +2,8 @@
 
 A trackable sequence of implementation slices for a clean, standalone .NET 10
 library. This is a delivery checklist, not a full specification. Keep format
-details in [FORMAT.md](docs/FORMAT.md), boundaries in [SCOPE.md](docs/SCOPE.md),
-and unresolved design questions in [OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md).
+details in [FORMAT.md](FORMAT.md), boundaries in [SCOPE.md](SCOPE.md),
+and unresolved design questions in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
 
 ## Tracking
 
@@ -39,16 +39,16 @@ slice rather than expanding this document into a specification.
   - Outcome: preserve real inputs, pinned reference tooling, and expected output.
   - Done when: five fixtures have provenance and structural baselines, with exact
     input consumption and Python roundtrips recorded.
-  - Evidence: [fixtures](samples/README.md), [reference tooling](tools/reference/README.md),
-    and [validation manifest](samples/reference/manifest.json).
+  - Evidence: [fixtures](../samples/README.md), [reference tooling](../tools/reference/README.md),
+    and [validation manifest](../samples/reference/manifest.json).
 
 - [x] **S01 — Engineering foundation**
   - Outcome: add the library, MSTest, and BenchmarkDotNet projects to the solution.
   - Done when: shared build settings and formatting rules enforce the quality
     gates; CI restores/builds/tests the solution and verifies formatting; MSTest
     discovery is verified and the benchmark runner is wired up.
-  - Evidence: [shared settings](Directory.Build.props), [style rules](.editorconfig),
-    [CI workflow](.github/workflows/ci.yml), and [developer commands](README.md#build-and-validate).
+  - Evidence: [shared settings](../Directory.Build.props), [style rules](../.editorconfig),
+    [CI workflow](../.github/workflows/ci.yml), and [developer commands](../CONTRIBUTING.md#build-and-validate).
     Local Windows validation on 3 December 2026 with SDK 10.0.403: restore passed;
     Release build passed with zero warnings/errors; formatting verification passed;
     MSTest discovered and passed one foundation test; BenchmarkDotNet Dry job built
@@ -61,9 +61,9 @@ slice rather than expanding this document into a specification.
   - Done when: fixture integrity and baseline loading are checked offline without
     regenerating expected files or requiring Python for the .NET tests; the
     existing Python baseline verification remains a separate reference check.
-  - Evidence: [MSTest harness](tests/Sc2GameSummary.Tests/FixtureVerificationTests.cs),
-    [fixture loader](tests/Sc2GameSummary.Tests/Fixtures/FixtureFiles.cs), and
-    [usage and boundaries](samples/README.md#net-fixture-verification).
+  - Evidence: [MSTest harness](../tests/Sc2GameSummary.Tests/FixtureVerificationTests.cs),
+    [fixture loader](../tests/Sc2GameSummary.Tests/Fixtures/FixtureFiles.cs), and
+    [usage and boundaries](../samples/README.md#net-fixture-verification).
     Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
     passed with zero warnings/errors; formatting verification passed; all 12 tests
     passed (11 fixture cases plus the foundation test), including from another
@@ -79,10 +79,10 @@ slice rather than expanding this document into a specification.
   - Done when: all five fixtures load; malformed headers, truncation, corrupt
     compression, size mismatches, and resource limits have MSTest coverage.
     Add the first meaningful container benchmarks.
-  - Evidence: [reader](src/Sc2GameSummary/Containers/ZpmcContainerReader.cs),
-    [contract](docs/FORMAT.md#container-reader-contract-s03),
-    [tests](tests/Sc2GameSummary.Tests/ZpmcContainerReaderTests.cs), and
-    [initial benchmark measurements](docs/BENCHMARKS.md).
+  - Evidence: [reader](../src/Sc2GameSummary/Containers/ZpmcContainerReader.cs),
+    [contract](FORMAT.md#container-reader-contract-s03),
+    [tests](../tests/Sc2GameSummary.Tests/ZpmcContainerReaderTests.cs), and
+    [initial benchmark measurements](BENCHMARKS.md).
     Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
     passed with zero warnings/errors; formatting verification passed; all 51
     MSTest cases passed. All five inflated fixture hashes match independently
@@ -97,10 +97,10 @@ slice rather than expanding this document into a specification.
     unknown fields, keeping schema strictness separate from resource limits.
   - Done when: synthetic tests cover integer encoding, byte order, absent fields,
     zero-payload Null choices, unknown fields, invalid tags, and decoder limits.
-  - Evidence: [decoder and schema loader](src/Sc2GameSummary/Bsn),
-    [contract and default-value limitations](docs/BSN_DECODER.md),
-    [synthetic tests](tests/Sc2GameSummary.Tests/BsnDecoderTests.cs), and
-    [schema tests](tests/Sc2GameSummary.Tests/BsnSchemaTests.cs).
+  - Evidence: [decoder and schema loader](../src/Sc2GameSummary/Bsn),
+    [contract and default-value limitations](BSN_DECODER.md),
+    [synthetic tests](../tests/Sc2GameSummary.Tests/BsnDecoderTests.cs), and
+    [schema tests](../tests/Sc2GameSummary.Tests/BsnSchemaTests.cs).
     Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
     passed with zero warnings/errors; formatting verification passed; all 121
     MSTest cases passed. Python 3.13.2 separately passed its four self-tests and
@@ -115,10 +115,10 @@ slice rather than expanding this document into a specification.
   - Done when: all five fixtures match structural reference data, root boundaries,
     and exact input consumption (currently 15 roots per fixture). Record full
     decoding time and allocation baselines.
-  - Evidence: [sequence reader](src/Sc2GameSummary/Bsn/S2gsStructuralReader.cs),
-    [structural tests](tests/Sc2GameSummary.Tests/S2gsStructuralReaderTests.cs),
-    [contract](docs/BSN_DECODER.md#complete-s2gs-sequence-s05), and
-    [decoding measurements](docs/BENCHMARKS.md#s05-initial-structural-measurement--3-december-2026).
+  - Evidence: [sequence reader](../src/Sc2GameSummary/Bsn/S2gsStructuralReader.cs),
+    [structural tests](../tests/Sc2GameSummary.Tests/S2gsStructuralReaderTests.cs),
+    [contract](BSN_DECODER.md#complete-s2gs-sequence-s05), and
+    [decoding measurements](BENCHMARKS.md#s05-initial-structural-measurement--3-december-2026).
     Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
     passed with zero warnings/errors; formatting verification passed; all 140
     MSTest cases passed. All five complete trees match the unchanged structural
@@ -138,12 +138,12 @@ slice rather than expanding this document into a specification.
   - Done when: tests preserve original player slots, raw clocks, and unknown
     values, including empty/computer/observer cases; parsing failures and stream
     ownership are documented.
-  - Evidence: [public parser](src/Sc2GameSummary/GameSummaryParser.cs),
-    [typed models](src/Sc2GameSummary/GameSummary.cs),
-    [lossless raw views](src/Sc2GameSummary/SummaryValue.cs),
-    [API and ownership contract](docs/TYPED_SUMMARIES.md),
-    [model tests](tests/Sc2GameSummary.Tests/GameSummaryTests.cs), and
-    [input/stream tests](tests/Sc2GameSummary.Tests/GameSummaryParserTests.cs).
+  - Evidence: [public parser](../src/Sc2GameSummary/GameSummaryParser.cs),
+    [typed models](../src/Sc2GameSummary/GameSummary.cs),
+    [lossless raw views](../src/Sc2GameSummary/SummaryValue.cs),
+    [API and ownership contract](TYPED_SUMMARIES.md),
+    [model tests](../tests/Sc2GameSummary.Tests/GameSummaryTests.cs), and
+    [input/stream tests](../tests/Sc2GameSummary.Tests/GameSummaryParserTests.cs).
     Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
     passed with zero warnings/errors; formatting verification passed; all 177
     MSTest cases passed. All five fixtures' typed fields match preserved structural
@@ -153,7 +153,7 @@ slice rather than expanding this document into a specification.
     on success/failure, input independence, malformed data, and every public limit.
     Fifteen BenchmarkDotNet ShortRun measurements completed; typed parsing means
     17.24–17.83 ms / 18.00–18.02 MiB. Structural allocation baselines are unchanged
-    at reported precision; timings remain preliminary. See [measurements](docs/BENCHMARKS.md).
+    at reported precision; timings remain preliminary. See [measurements](BENCHMARKS.md).
     The existing CI wildcard includes the new cases; a hosted run has not yet been observed.
     Implementation commit: `2446f18`.
 
@@ -161,9 +161,9 @@ slice rather than expanding this document into a specification.
   - Outcome: associate statistic definitions and samples by `(namespace, id)`.
   - Done when: tests show that custom statistics, unknown definitions, raw values,
     original player-slot associations, and every time-series sample are retained.
-  - Evidence: [statistics models/index](src/Sc2GameSummary/SummaryStatistics.cs),
-    [contract](docs/STATISTICS.md), [tests](tests/Sc2GameSummary.Tests/SummaryStatisticsTests.cs),
-    and [benchmark comparison](docs/BENCHMARKS.md).
+  - Evidence: [statistics models/index](../src/Sc2GameSummary/SummaryStatistics.cs),
+    [contract](STATISTICS.md), [tests](../tests/Sc2GameSummary.Tests/SummaryStatisticsTests.cs),
+    and [benchmark comparison](BENCHMARKS.md).
     Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
     passed with zero warnings/errors; formatting verification passed; all 186
     MSTest cases passed. Each fixture's 643 definitions, 107 instances, and 1,380
@@ -185,13 +185,13 @@ slice rather than expanding this document into a specification.
     interpretations, including real build-order events checked through an
     independent implementation rather than synthetic reference agreement alone.
   - Evidence: implementation and validation complete in
-    [localization](src/Sc2GameSummary/SummaryLocalization.cs),
-    [bounded S2ML loading](src/Sc2GameSummary/S2mlStringTable.cs),
-    [richer views](src/Sc2GameSummary/SummaryStatisticViews.cs), and the
-    [API/evidence contract](docs/LOCALIZATION_AND_VIEWS.md).
-    Four [real S2ML fixtures](samples/localization/README.md) are hash-verified
+    [localization](../src/Sc2GameSummary/SummaryLocalization.cs),
+    [bounded S2ML loading](../src/Sc2GameSummary/S2mlStringTable.cs),
+    [richer views](../src/Sc2GameSummary/SummaryStatisticViews.cs), and the
+    [API/evidence contract](LOCALIZATION_AND_VIEWS.md).
+    Four [real S2ML fixtures](../samples/localization/README.md) are hash-verified
     against original handles; every string agrees with an independent XML parser
-    and pinned Python. [Additional semantic expectations](samples/views/README.md)
+    and pinned Python. [Additional semantic expectations](../samples/views/README.md)
     cover localized real score/graphs and synthetic build-order conversion/sorting.
     All five fixtures retain every locale/file slot and parent relationship.
     Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
@@ -201,9 +201,9 @@ slice rather than expanding this document into a specification.
     All 20 ShortRun benchmarks completed: typed parsing allocated 19.53–19.55 MiB;
     parsing plus richer views allocated 19.88–19.90 MiB. Structural allocations
     are unchanged at reported precision; timings showed substantial variation
-    and do not establish a performance improvement. See [measurements](docs/BENCHMARKS.md).
+    and do not establish a performance improvement. See [measurements](BENCHMARKS.md).
     **Real build-order gate passed:** the unchanged public sc2reader
-    [Oblivion Express co-op fixture](samples/build-order/README.md) has 17 roots
+    [Oblivion Express co-op fixture](../samples/build-order/README.md) has 17 roots
     and 128 build events. All events, raw source positions, labels, supply/caps,
     Q12 whole-game clocks, and sequence ordering agree with sc2reader's separately
     pinned schema-free decoder and original semantic method. Four additional
@@ -220,15 +220,15 @@ slice rather than expanding this document into a specification.
   - Outcome: prepare a documented, validated library package.
   - Done when: public API and documentation are reviewed; fixture coverage is
     expanded and supported cases documented; performance is reviewed; package
-    identity, ownership, and release policy are agreed; [MIT license](LICENSE)
+    identity, ownership, and release policy are agreed; [MIT license](../LICENSE)
     metadata and third-party notices are verified; a packed-library consumer smoke
     test passes.
-  - Evidence: [release/API/performance review and agreed policy](docs/RELEASE_READINESS.md),
-    [support matrix](docs/SUPPORTED_CASES.md),
-    [package metadata](src/Sc2GameSummary/Sc2GameSummary.csproj),
-    [runtime notices](docs/PACKAGE_NOTICES.md),
-    [packed-consumer verification](tools/package-smoke/verify.ps1), and
-    [expanded historical melee/observer fixture](samples/release-readiness/README.md).
+  - Evidence: [release/API/performance review and agreed policy](RELEASE_READINESS.md),
+    [support matrix](SUPPORTED_CASES.md),
+    [package metadata](../src/Sc2GameSummary/Sc2GameSummary.csproj),
+    [runtime notices](PACKAGE_NOTICES.md),
+    [packed-consumer verification](../tools/package-smoke/verify.ps1), and
+    [expanded historical melee/observer fixture](../samples/release-readiness/README.md).
     Maintainer-approved identity: `Sc2GameSummary`, `ipax77`, `0.1.0-preview.1`;
     publication requires a separate manual decision. Local Windows validation on
     3 December 2026 with SDK 10.0.403: Release build passed with zero warnings/errors;
@@ -256,6 +256,7 @@ broader co-op/melee/historical-build coverage is still missing. Use
 synthetic cases for parser edge conditions while collecting broader evidence.
 
 API signatures and detailed compatibility policies belong to their implementation
-slices. CLI/JSON export tooling, network/cache adapters, C# encoding/roundtripping,
+slices. CLI/JSON export is available in the [separate tool](CLI.md).
+Network/cache adapters, C# encoding/roundtripping,
 and dsstats integration remain later backlog items. Full replay reconstruction
 and rating/database work are outside the initial library scope.

@@ -10,7 +10,7 @@ reusable parser can serve his backend and applications such as dsstats.
 The initial design proposed a schema-driven decoder plus typed summary models.
 That architecture, the name Sc2GameSummary, .NET 10, a NuGet package, and an MIT
 license were proposals; Talv has not confirmed them here. The current
-[roadmap](../roadmap.md) targets .NET 10, and the repository now includes an
+[roadmap](roadmap.md) targets .NET 10, and the repository now includes an
 [MIT license](../LICENSE). S09 records the maintainer-approved package ID
 `Sc2GameSummary`, author/maintainer `ipax77`, initial version `0.1.0-preview.1`,
 and [manual publication policy](RELEASE_READINESS.md). Registry ownership and
@@ -33,7 +33,7 @@ EF Core, ASP.NET, credentials or installed SC2 dependency.
 
 ## Work sequence
 
-Use the [implementation roadmap](../roadmap.md) for the ordered slices, shared
+Use the [implementation roadmap](roadmap.md) for the ordered slices, shared
 quality gates, completion criteria, and progress evidence. Keep detailed format
 research and validation guidance here and in [FORMAT.md](FORMAT.md); track work
 in the roadmap rather than maintaining a second implementation checklist.
