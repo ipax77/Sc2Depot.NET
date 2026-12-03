@@ -3,4 +3,11 @@
     <InternalsVisibleTo Include="Sc2GameSummary.Tests" />
     <InternalsVisibleTo Include="Sc2GameSummary.Benchmarks" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../tools/reference/upstream/data/bsn-versioned-schema-96921.json"
+                      LogicalName="Sc2GameSummary.Schema96921.json" />
+    <EmbeddedResource Include="../../tools/reference/upstream/LICENSE-MIT"
+                      LogicalName="Sc2GameSummary.SchemaLicense.txt" />
+    <None Include="../../THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="" />
+  </ItemGroup>
 </Project>

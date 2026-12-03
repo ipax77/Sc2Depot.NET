@@ -17,10 +17,13 @@ production integration.
 
 ## Engineering decisions
 
-- How schemas are selected and distributed; avoid assuming the current build's
-  numeric type identifiers are permanent.
-- How strict schema bounds interact with compatibility and resource limits.
-- How to preserve unknown fields/enums and unresolved string references.
+- Future build selection and schema upgrades. S04 embeds the pinned 96921 bundle
+  with explicit catalog selection; numeric type IDs remain catalog/build-specific.
+- Authentic per-field client default values: the pinned schema has none. S04
+  preserves absence and accepts explicitly supplied defaults rather than guessing.
+- Public compatibility policy. S04 makes schema bounds optional and resource
+  limits mandatory, and retains unknown fields/enums and original bytes. See the
+  [decoder contract](BSN_DECODER.md); unresolved string views still belong to S08.
 - Which clock units Direct Strike actually records, and how its commander and
   custom-statistic fields map to dsstats concepts.
 - Whether encoding/roundtripping is required or only decoding. Encoding is useful

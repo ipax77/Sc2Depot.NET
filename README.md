@@ -4,18 +4,20 @@ Starting point for a standalone C#/.NET library that reads StarCraft II Battle.n
 game summaries (`.s2gs`). Created on 3 December 2026 from the Talv discussion,
 published format research, and live API/depot checks.
 
-**Status: bounded ZpmC container inflation and offline fixture verification.** The
+**Status: bounded ZpmC inflation and an internal schema-driven BSN decoder.** The
 solution contains a library, MSTest tests, and a BenchmarkDotNet runner under
 shared quality gates. MSTest verifies the five real inputs and their saved
 structural baselines. An internal container reader validates headers, inflates
-bounded payloads, and rejects incomplete or trailing compressed data. BSN decoding
-and the public summary API follow in the [roadmap](roadmap.md).
+bounded payloads, and rejects incomplete or trailing compressed data. The BSN
+decoder handles individual typed values using the embedded pinned schema. Complete
+structural fixture comparison and the public summary API follow in the [roadmap](roadmap.md).
 
 ## Start here
 
 - [Implementation roadmap](roadmap.md): trackable slices, quality gates, and completion criteria.
 - [Scope and boundaries](docs/SCOPE.md): library purpose and research guidance.
 - [Binary format notes](docs/FORMAT.md): container, decoder, statistics and pitfalls.
+- [BSN decoder contract](docs/BSN_DECODER.md): values, defaults, schema selection, and limits.
 - [API and raw file access](docs/API_ACCESS.md): verified acquisition path and draft differences.
 - [Open questions](docs/OPEN_QUESTIONS.md): decisions and evidence still needed.
 - [Sources](docs/SOURCES.md): primary references and validation evidence.
@@ -63,6 +65,13 @@ recorded Python zlib SHA-256s. Synthetic tests exercise empty payloads, truncate
 headers/streams/checksums, invalid zlib data, unsupported versions/dictionaries,
 size mismatches, trailing/concatenated streams, and compressed/inflated limits.
 See the [container contract](docs/FORMAT.md#container-reader-contract-s03).
+
+BSN tests cover signed-magnitude integers, endian handling, missing fields and
+explicit defaults, unknown fields/variants, zero-byte Null choices, malformed
+values, and independent schema-bound/resource policies. The pinned schema and
+its license are embedded in the library; see [third-party notices](THIRD-PARTY-NOTICES.md).
+The schema has no client default values, so unresolved defaults are preserved
+explicitly. Full C# structural comparison remains S05 work.
 
 List available benchmarks, then exercise the runner with a short smoke job:
 

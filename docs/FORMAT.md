@@ -69,6 +69,10 @@ of decoded C# roots still belongs to S05.
 
 ## Schema-driven decoding
 
+S04 implements one-value decoding against the embedded pinned schema. See the
+[decoder contract](BSN_DECODER.md) for node representation, missing/default field
+handling, bounds policy, resource limits, and the remaining S05 comparison work.
+
 BSN Versioned uses tagged values and signed-magnitude variable-length integers.
 It differs from replay bit-packed formats. Counts and lengths use unsigned
 contexts; field tags, integer types, defaults and choices need schema knowledge.
@@ -123,5 +127,5 @@ Arcade build orders and custom statistics are not guaranteed to match melee.
 Local validation now covers hashes, compression integrity, Python reference root
 decoding with exact input consumption, and byte-identical raw/named-JSON roundtrips
 for all five samples. Reference semantic views are saved under `samples/reference`.
-Independent statistic interpretation, localization and the C# decoder remain future
-work. See [reference setup](../tools/reference/README.md).
+Independent statistic interpretation, localization and complete C# structural
+comparison remain future work. See [reference setup](../tools/reference/README.md).

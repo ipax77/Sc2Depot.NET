@@ -90,13 +90,24 @@ slice rather than expanding this document into a specification.
     fixtures (means 172.6–215.6 µs, managed allocations 188.54–188.89 KiB); results
     are preliminary, without regression thresholds. CI exercises the container
     benchmarks as Dry jobs; a hosted run has not yet been observed.
+    Implementation commit: `0f2cb2c`.
 
-- [ ] **S04 — Schema-driven BSN decoder**
+- [x] **S04 — Schema-driven BSN decoder**
   - Outcome: use the pinned schema to decode values, defaults, choices, and
     unknown fields, keeping schema strictness separate from resource limits.
   - Done when: synthetic tests cover integer encoding, byte order, absent fields,
     zero-payload Null choices, unknown fields, invalid tags, and decoder limits.
-  - Evidence: —
+  - Evidence: [decoder and schema loader](src/Sc2GameSummary/Bsn),
+    [contract and default-value limitations](docs/BSN_DECODER.md),
+    [synthetic tests](tests/Sc2GameSummary.Tests/BsnDecoderTests.cs), and
+    [schema tests](tests/Sc2GameSummary.Tests/BsnSchemaTests.cs).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
+    passed with zero warnings/errors; formatting verification passed; all 121
+    MSTest cases passed. Python 3.13.2 separately passed its four self-tests and
+    verified all 11 preserved outputs. Both pinned catalogs and the schema license
+    are embedded; no runtime package was added. The schema provides no client
+    defaults: absent fields remain explicit, with support for supplied typed
+    defaults. Complete structural comparison and decoder benchmarks remain S05.
 
 - [ ] **S05 — Complete structural decoding**
   - Outcome: decode the complete S2GS root sequence before interpreting it.
