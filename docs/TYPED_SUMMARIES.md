@@ -4,8 +4,8 @@
 container. It runs bounded ZpmC inflation, complete structural decoding, and typed
 projection using the embedded build-96921 `Battlenet_Client` schema. The runtime
 does not read files, contact services, invoke Python, or require an SC2 install.
-The API is the initial preview contract; see the [release policy](RELEASE_READINESS.md)
-for compatibility and publication decisions.
+The API follows the [1.x compatibility policy](COMPATIBILITY.md); see
+[release status](RELEASE_READINESS.md) for publication decisions.
 
 ```csharp
 using Sc2Depot;

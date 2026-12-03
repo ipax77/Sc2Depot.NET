@@ -22,3 +22,5 @@
 /samples/map-info/*.json text eol=lf
 /samples/matchmaker-headers/*.json text eol=lf
 /samples/matchmaker-localization/*.json text eol=lf
+/src/Sc2Depot/PublicAPI.*.txt text eol=lf
+/tests/Sc2Depot.Tests/Contracts/*.json text eol=lf

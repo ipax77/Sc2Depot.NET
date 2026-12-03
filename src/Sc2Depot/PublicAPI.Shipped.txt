@@ -1,0 +1,471 @@
+#nullable enable
+override Sc2Depot.FourCC.GetHashCode() -> int
+override Sc2Depot.FourCC.ToString() -> string!
+override Sc2Depot.GameSummaryParseOptions.Equals(object? obj) -> bool
+override Sc2Depot.GameSummaryParseOptions.GetHashCode() -> int
+override Sc2Depot.GameSummaryParseOptions.ToString() -> string!
+override Sc2Depot.MapHeaderParseOptions.Equals(object? obj) -> bool
+override Sc2Depot.MapHeaderParseOptions.GetHashCode() -> int
+override Sc2Depot.MapHeaderParseOptions.ToString() -> string!
+override Sc2Depot.MapInfoParseOptions.Equals(object? obj) -> bool
+override Sc2Depot.MapInfoParseOptions.GetHashCode() -> int
+override Sc2Depot.MapInfoParseOptions.ToString() -> string!
+override Sc2Depot.MatchmakerHeaderParseOptions.Equals(object? obj) -> bool
+override Sc2Depot.MatchmakerHeaderParseOptions.GetHashCode() -> int
+override Sc2Depot.MatchmakerHeaderParseOptions.ToString() -> string!
+override Sc2Depot.MatchmakerHeaderStrings.Equals(object? obj) -> bool
+override Sc2Depot.MatchmakerHeaderStrings.GetHashCode() -> int
+override Sc2Depot.MatchmakerHeaderStrings.ToString() -> string!
+override Sc2Depot.StatisticKey.GetHashCode() -> int
+override Sc2Depot.SummaryEnumValue.Equals(object? obj) -> bool
+override Sc2Depot.SummaryEnumValue.GetHashCode() -> int
+override Sc2Depot.SummaryEnumValue.ToString() -> string!
+override Sc2Depot.SummaryField.Equals(object? obj) -> bool
+override Sc2Depot.SummaryField.GetHashCode() -> int
+override Sc2Depot.SummaryField.ToString() -> string!
+override Sc2Depot.SummaryLocalizedString.Equals(object? obj) -> bool
+override Sc2Depot.SummaryLocalizedString.GetHashCode() -> int
+override Sc2Depot.SummaryLocalizedString.ToString() -> string!
+override Sc2Depot.SummaryStatisticRelationship.Equals(object? obj) -> bool
+override Sc2Depot.SummaryStatisticRelationship.GetHashCode() -> int
+override Sc2Depot.SummaryStatisticRelationship.ToString() -> string!
+override Sc2Depot.SummaryVariant.Equals(object? obj) -> bool
+override Sc2Depot.SummaryVariant.GetHashCode() -> int
+override Sc2Depot.SummaryVariant.ToString() -> string!
+Sc2Depot.DepotCacheHandle
+Sc2Depot.DepotCacheHandle.Bytes.get -> System.ReadOnlyMemory<byte>?
+Sc2Depot.DepotCacheHandle.IsZero.get -> bool
+Sc2Depot.DepotCacheHandle.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.DepotCacheHandle.Region.get -> Sc2Depot.FourCC?
+Sc2Depot.DepotCacheHandle.Sha256.get -> string?
+Sc2Depot.DepotCacheHandle.Usage.get -> Sc2Depot.FourCC?
+Sc2Depot.FourCC
+Sc2Depot.FourCC.Deconstruct(out uint Value) -> void
+Sc2Depot.FourCC.Equals(Sc2Depot.FourCC other) -> bool
+Sc2Depot.FourCC.FourCC() -> void
+Sc2Depot.FourCC.FourCC(uint Value) -> void
+Sc2Depot.FourCC.Value.get -> uint
+Sc2Depot.FourCC.Value.init -> void
+Sc2Depot.GameSummary
+Sc2Depot.GameSummary.ConsumedBytes.get -> int
+Sc2Depot.GameSummary.EndTime.get -> System.Numerics.BigInteger?
+Sc2Depot.GameSummary.Instance.get -> Sc2Depot.SummaryInstanceHandle?
+Sc2Depot.GameSummary.Localization.get -> Sc2Depot.SummaryLocalization!
+Sc2Depot.GameSummary.Map.get -> Sc2Depot.SummaryMap?
+Sc2Depot.GameSummary.MapNameReference.get -> Sc2Depot.SummaryStringReference?
+Sc2Depot.GameSummary.Players.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryPlayer!>!
+Sc2Depot.GameSummary.ResultPlayers.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryPlayerObject!>!
+Sc2Depot.GameSummary.Roots.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryValue!>!
+Sc2Depot.GameSummary.SimulationTime.get -> System.Numerics.BigInteger?
+Sc2Depot.GameSummary.Statistics.get -> Sc2Depot.SummaryStatistics!
+Sc2Depot.GameSummaryParseOptions
+Sc2Depot.GameSummaryParseOptions.<Clone>$() -> Sc2Depot.GameSummaryParseOptions!
+Sc2Depot.GameSummaryParseOptions.Equals(Sc2Depot.GameSummaryParseOptions? other) -> bool
+Sc2Depot.GameSummaryParseOptions.GameSummaryParseOptions() -> void
+Sc2Depot.GameSummaryParseOptions.MaxBlobBytes.get -> int
+Sc2Depot.GameSummaryParseOptions.MaxBlobBytes.init -> void
+Sc2Depot.GameSummaryParseOptions.MaxCollectionLength.get -> int
+Sc2Depot.GameSummaryParseOptions.MaxCollectionLength.init -> void
+Sc2Depot.GameSummaryParseOptions.MaxContainerBytes.get -> int
+Sc2Depot.GameSummaryParseOptions.MaxContainerBytes.init -> void
+Sc2Depot.GameSummaryParseOptions.MaxDepth.get -> int
+Sc2Depot.GameSummaryParseOptions.MaxDepth.init -> void
+Sc2Depot.GameSummaryParseOptions.MaxNodes.get -> int
+Sc2Depot.GameSummaryParseOptions.MaxNodes.init -> void
+Sc2Depot.GameSummaryParseOptions.MaxPayloadBytes.get -> int
+Sc2Depot.GameSummaryParseOptions.MaxPayloadBytes.init -> void
+Sc2Depot.GameSummaryParseOptions.MaxVarintBytes.get -> int
+Sc2Depot.GameSummaryParseOptions.MaxVarintBytes.init -> void
+Sc2Depot.GameSummaryParseOptions.StrictSchemaBounds.get -> bool
+Sc2Depot.GameSummaryParseOptions.StrictSchemaBounds.init -> void
+Sc2Depot.GameSummaryParser
+Sc2Depot.MapHeader
+Sc2Depot.MapHeader.ArchiveHandle.get -> Sc2Depot.DepotCacheHandle?
+Sc2Depot.MapHeader.AttributeDefinitions.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryValue!>!
+Sc2Depot.MapHeader.ConsumedBytes.get -> int
+Sc2Depot.MapHeader.DefaultVariantIndex.get -> System.Numerics.BigInteger?
+Sc2Depot.MapHeader.Dependencies.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryValue!>!
+Sc2Depot.MapHeader.DescriptionReference.get -> Sc2Depot.SummaryStringReference?
+Sc2Depot.MapHeader.FileName.get -> string?
+Sc2Depot.MapHeader.FileNameBytes.get -> System.ReadOnlyMemory<byte>?
+Sc2Depot.MapHeader.Height.get -> System.Numerics.BigInteger?
+Sc2Depot.MapHeader.Id.get -> System.Numerics.BigInteger?
+Sc2Depot.MapHeader.Localization.get -> Sc2Depot.SummaryLocalization!
+Sc2Depot.MapHeader.MapNamespace.get -> System.Numerics.BigInteger?
+Sc2Depot.MapHeader.NameReference.get -> Sc2Depot.SummaryStringReference?
+Sc2Depot.MapHeader.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.MapHeader.ResultDefinitions.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryValue!>!
+Sc2Depot.MapHeader.Variants.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryValue!>!
+Sc2Depot.MapHeader.Version.get -> System.Numerics.BigInteger?
+Sc2Depot.MapHeader.Width.get -> System.Numerics.BigInteger?
+Sc2Depot.MapHeader.WorkingSet.get -> Sc2Depot.SummaryValue?
+Sc2Depot.MapHeader.WorkingSetLocalization.get -> Sc2Depot.SummaryLocalization!
+Sc2Depot.MapHeaderParseOptions
+Sc2Depot.MapHeaderParseOptions.<Clone>$() -> Sc2Depot.MapHeaderParseOptions!
+Sc2Depot.MapHeaderParseOptions.Equals(Sc2Depot.MapHeaderParseOptions? other) -> bool
+Sc2Depot.MapHeaderParseOptions.MapHeaderParseOptions() -> void
+Sc2Depot.MapHeaderParseOptions.MaxBlobBytes.get -> int
+Sc2Depot.MapHeaderParseOptions.MaxBlobBytes.init -> void
+Sc2Depot.MapHeaderParseOptions.MaxCollectionLength.get -> int
+Sc2Depot.MapHeaderParseOptions.MaxCollectionLength.init -> void
+Sc2Depot.MapHeaderParseOptions.MaxDepth.get -> int
+Sc2Depot.MapHeaderParseOptions.MaxDepth.init -> void
+Sc2Depot.MapHeaderParseOptions.MaxInputBytes.get -> int
+Sc2Depot.MapHeaderParseOptions.MaxInputBytes.init -> void
+Sc2Depot.MapHeaderParseOptions.MaxNodes.get -> int
+Sc2Depot.MapHeaderParseOptions.MaxNodes.init -> void
+Sc2Depot.MapHeaderParseOptions.MaxVarintBytes.get -> int
+Sc2Depot.MapHeaderParseOptions.MaxVarintBytes.init -> void
+Sc2Depot.MapHeaderParseOptions.StrictSchemaBounds.get -> bool
+Sc2Depot.MapHeaderParseOptions.StrictSchemaBounds.init -> void
+Sc2Depot.MapHeaderParser
+Sc2Depot.MapInfo
+Sc2Depot.MapInfo.AuthorToonHandle.get -> Sc2Depot.SummaryValue?
+Sc2Depot.MapInfo.AuthorToonName.get -> Sc2Depot.SummaryValue?
+Sc2Depot.MapInfo.ClusterChildren.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryValue!>!
+Sc2Depot.MapInfo.ClusterParent.get -> Sc2Depot.SummaryValue?
+Sc2Depot.MapInfo.ConsumedBytes.get -> int
+Sc2Depot.MapInfo.CreatedTime.get -> System.Numerics.BigInteger?
+Sc2Depot.MapInfo.FirstPublicPublishTime.get -> System.Numerics.BigInteger?
+Sc2Depot.MapInfo.HeaderHandle.get -> Sc2Depot.DepotCacheHandle?
+Sc2Depot.MapInfo.Id.get -> System.Numerics.BigInteger?
+Sc2Depot.MapInfo.InputBytes.get -> System.ReadOnlyMemory<byte>
+Sc2Depot.MapInfo.IsExtensionMod.get -> bool?
+Sc2Depot.MapInfo.IsLatestVersion.get -> bool?
+Sc2Depot.MapInfo.IsLocked.get -> bool?
+Sc2Depot.MapInfo.IsMelee.get -> bool?
+Sc2Depot.MapInfo.IsMod.get -> bool?
+Sc2Depot.MapInfo.IsPrivate.get -> bool?
+Sc2Depot.MapInfo.Labels.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryValue!>!
+Sc2Depot.MapInfo.LastPublishTime.get -> System.Numerics.BigInteger?
+Sc2Depot.MapInfo.MainLocale.get -> Sc2Depot.FourCC?
+Sc2Depot.MapInfo.MapSize.get -> System.Numerics.BigInteger?
+Sc2Depot.MapInfo.Name.get -> string?
+Sc2Depot.MapInfo.NameBytes.get -> System.ReadOnlyMemory<byte>?
+Sc2Depot.MapInfo.ProfileRecordAddress.get -> Sc2Depot.SummaryValue?
+Sc2Depot.MapInfo.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.MapInfo.TrailingBytes.get -> System.ReadOnlyMemory<byte>
+Sc2Depot.MapInfo.UploadTime.get -> System.Numerics.BigInteger?
+Sc2Depot.MapInfo.Version.get -> System.Numerics.BigInteger?
+Sc2Depot.MapInfoParseOptions
+Sc2Depot.MapInfoParseOptions.<Clone>$() -> Sc2Depot.MapInfoParseOptions!
+Sc2Depot.MapInfoParseOptions.AllowLegacyTrailingByte.get -> bool
+Sc2Depot.MapInfoParseOptions.AllowLegacyTrailingByte.init -> void
+Sc2Depot.MapInfoParseOptions.Equals(Sc2Depot.MapInfoParseOptions? other) -> bool
+Sc2Depot.MapInfoParseOptions.MapInfoParseOptions() -> void
+Sc2Depot.MapInfoParseOptions.MaxBlobBytes.get -> int
+Sc2Depot.MapInfoParseOptions.MaxBlobBytes.init -> void
+Sc2Depot.MapInfoParseOptions.MaxCollectionLength.get -> int
+Sc2Depot.MapInfoParseOptions.MaxCollectionLength.init -> void
+Sc2Depot.MapInfoParseOptions.MaxDepth.get -> int
+Sc2Depot.MapInfoParseOptions.MaxDepth.init -> void
+Sc2Depot.MapInfoParseOptions.MaxInputBytes.get -> int
+Sc2Depot.MapInfoParseOptions.MaxInputBytes.init -> void
+Sc2Depot.MapInfoParseOptions.MaxNodes.get -> int
+Sc2Depot.MapInfoParseOptions.MaxNodes.init -> void
+Sc2Depot.MapInfoParseOptions.MaxVarintBytes.get -> int
+Sc2Depot.MapInfoParseOptions.MaxVarintBytes.init -> void
+Sc2Depot.MapInfoParseOptions.StrictSchemaBounds.get -> bool
+Sc2Depot.MapInfoParseOptions.StrictSchemaBounds.init -> void
+Sc2Depot.MapInfoParser
+Sc2Depot.MatchmakerHeader
+Sc2Depot.MatchmakerHeader.AlliedCommanderSettings.get -> Sc2Depot.SummaryValue?
+Sc2Depot.MatchmakerHeader.AllowsArrangedTeams.get -> bool?
+Sc2Depot.MatchmakerHeader.ComputerTeamCount.get -> System.Numerics.BigInteger?
+Sc2Depot.MatchmakerHeader.ConsumedBytes.get -> int
+Sc2Depot.MatchmakerHeader.CountsTowardPopularity.get -> bool?
+Sc2Depot.MatchmakerHeader.DefinitionHandles.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryValue!>!
+Sc2Depot.MatchmakerHeader.DescriptionReference.get -> Sc2Depot.SummaryStringReference?
+Sc2Depot.MatchmakerHeader.Id.get -> System.Numerics.BigInteger?
+Sc2Depot.MatchmakerHeader.IsActive.get -> bool?
+Sc2Depot.MatchmakerHeader.Localization.get -> Sc2Depot.SummaryLocalization!
+Sc2Depot.MatchmakerHeader.Maps.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryValue!>!
+Sc2Depot.MatchmakerHeader.NameReference.get -> Sc2Depot.SummaryStringReference?
+Sc2Depot.MatchmakerHeader.PremadeTeamsAttribute.get -> Sc2Depot.FourCC?
+Sc2Depot.MatchmakerHeader.ProgramId.get -> Sc2Depot.FourCC?
+Sc2Depot.MatchmakerHeader.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.MatchmakerHeader.Region.get -> System.Numerics.BigInteger?
+Sc2Depot.MatchmakerHeader.ResolveStrings(System.Collections.Generic.IEnumerable<Sc2Depot.FourCC>! localeOrder, System.Func<Sc2Depot.SummaryStringFile!, Sc2Depot.S2qlStringTable?>! resolver) -> Sc2Depot.MatchmakerHeaderStrings!
+Sc2Depot.MatchmakerHeader.ShortNameReference.get -> Sc2Depot.SummaryStringReference?
+Sc2Depot.MatchmakerHeader.Tags.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryValue!>!
+Sc2Depot.MatchmakerHeader.TeamCount.get -> System.Numerics.BigInteger?
+Sc2Depot.MatchmakerHeader.TeamSize.get -> System.Numerics.BigInteger?
+Sc2Depot.MatchmakerHeader.TournamentConfiguration.get -> Sc2Depot.SummaryValue?
+Sc2Depot.MatchmakerHeader.UiSortOrder.get -> System.Numerics.BigInteger?
+Sc2Depot.MatchmakerHeader.Version.get -> System.Numerics.BigInteger?
+Sc2Depot.MatchmakerHeader.VisualFiles.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryValue!>!
+Sc2Depot.MatchmakerHeaderParseOptions
+Sc2Depot.MatchmakerHeaderParseOptions.<Clone>$() -> Sc2Depot.MatchmakerHeaderParseOptions!
+Sc2Depot.MatchmakerHeaderParseOptions.Equals(Sc2Depot.MatchmakerHeaderParseOptions? other) -> bool
+Sc2Depot.MatchmakerHeaderParseOptions.MatchmakerHeaderParseOptions() -> void
+Sc2Depot.MatchmakerHeaderParseOptions.MaxBlobBytes.get -> int
+Sc2Depot.MatchmakerHeaderParseOptions.MaxBlobBytes.init -> void
+Sc2Depot.MatchmakerHeaderParseOptions.MaxCollectionLength.get -> int
+Sc2Depot.MatchmakerHeaderParseOptions.MaxCollectionLength.init -> void
+Sc2Depot.MatchmakerHeaderParseOptions.MaxDepth.get -> int
+Sc2Depot.MatchmakerHeaderParseOptions.MaxDepth.init -> void
+Sc2Depot.MatchmakerHeaderParseOptions.MaxInputBytes.get -> int
+Sc2Depot.MatchmakerHeaderParseOptions.MaxInputBytes.init -> void
+Sc2Depot.MatchmakerHeaderParseOptions.MaxNodes.get -> int
+Sc2Depot.MatchmakerHeaderParseOptions.MaxNodes.init -> void
+Sc2Depot.MatchmakerHeaderParseOptions.MaxVarintBytes.get -> int
+Sc2Depot.MatchmakerHeaderParseOptions.MaxVarintBytes.init -> void
+Sc2Depot.MatchmakerHeaderParseOptions.StrictSchemaBounds.get -> bool
+Sc2Depot.MatchmakerHeaderParseOptions.StrictSchemaBounds.init -> void
+Sc2Depot.MatchmakerHeaderParser
+Sc2Depot.MatchmakerHeaderStrings
+Sc2Depot.MatchmakerHeaderStrings.<Clone>$() -> Sc2Depot.MatchmakerHeaderStrings!
+Sc2Depot.MatchmakerHeaderStrings.Deconstruct(out Sc2Depot.SummaryLocalizedString? Name, out Sc2Depot.SummaryLocalizedString? ShortName, out Sc2Depot.SummaryLocalizedString? Description) -> void
+Sc2Depot.MatchmakerHeaderStrings.Description.get -> Sc2Depot.SummaryLocalizedString?
+Sc2Depot.MatchmakerHeaderStrings.Description.init -> void
+Sc2Depot.MatchmakerHeaderStrings.Equals(Sc2Depot.MatchmakerHeaderStrings? other) -> bool
+Sc2Depot.MatchmakerHeaderStrings.MatchmakerHeaderStrings(Sc2Depot.SummaryLocalizedString? Name, Sc2Depot.SummaryLocalizedString? ShortName, Sc2Depot.SummaryLocalizedString? Description) -> void
+Sc2Depot.MatchmakerHeaderStrings.Name.get -> Sc2Depot.SummaryLocalizedString?
+Sc2Depot.MatchmakerHeaderStrings.Name.init -> void
+Sc2Depot.MatchmakerHeaderStrings.ShortName.get -> Sc2Depot.SummaryLocalizedString?
+Sc2Depot.MatchmakerHeaderStrings.ShortName.init -> void
+Sc2Depot.S2mlStringTable
+Sc2Depot.S2mlStringTable.Entries.get -> System.Collections.Generic.IReadOnlyDictionary<System.Numerics.BigInteger, string!>!
+Sc2Depot.S2mlStringTable.Locale.get -> string?
+Sc2Depot.S2qlStringTable
+Sc2Depot.S2qlStringTable.Entries.get -> System.Collections.Generic.IReadOnlyDictionary<System.Numerics.BigInteger, string!>!
+Sc2Depot.S2qlStringTable.Locale.get -> string?
+Sc2Depot.StatisticKey
+Sc2Depot.StatisticKey.Deconstruct(out System.Numerics.BigInteger Namespace, out System.Numerics.BigInteger Id) -> void
+Sc2Depot.StatisticKey.Equals(Sc2Depot.StatisticKey other) -> bool
+Sc2Depot.StatisticKey.Id.get -> System.Numerics.BigInteger
+Sc2Depot.StatisticKey.Id.init -> void
+Sc2Depot.StatisticKey.Namespace.get -> System.Numerics.BigInteger
+Sc2Depot.StatisticKey.Namespace.init -> void
+Sc2Depot.StatisticKey.StatisticKey() -> void
+Sc2Depot.StatisticKey.StatisticKey(System.Numerics.BigInteger Namespace, System.Numerics.BigInteger Id) -> void
+Sc2Depot.SummaryBuildOrder
+Sc2Depot.SummaryBuildOrder.Entries.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryBuildOrderEntry!>!
+Sc2Depot.SummaryBuildOrder.OrderedEntries.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryBuildOrderEntry!>!
+Sc2Depot.SummaryBuildOrder.Slot.get -> int
+Sc2Depot.SummaryBuildOrderEntry
+Sc2Depot.SummaryBuildOrderEntry.Instance.get -> Sc2Depot.SummaryStatisticInstance!
+Sc2Depot.SummaryBuildOrderEntry.Sample.get -> Sc2Depot.SummaryStatisticSample!
+Sc2Depot.SummaryBuildOrderEntry.SequenceNumber.get -> ushort?
+Sc2Depot.SummaryBuildOrderEntry.Series.get -> Sc2Depot.SummaryStatisticSeries!
+Sc2Depot.SummaryBuildOrderEntry.Statistic.get -> Sc2Depot.SummaryStatistic!
+Sc2Depot.SummaryBuildOrderEntry.Supply.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryBuildOrderEntry.SupplyCap.get -> ushort?
+Sc2Depot.SummaryBuildOrderEntry.WholeGameSeconds.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryEnumValue
+Sc2Depot.SummaryEnumValue.<Clone>$() -> Sc2Depot.SummaryEnumValue!
+Sc2Depot.SummaryEnumValue.Deconstruct(out System.Numerics.BigInteger Value, out string? Name) -> void
+Sc2Depot.SummaryEnumValue.Equals(Sc2Depot.SummaryEnumValue? other) -> bool
+Sc2Depot.SummaryEnumValue.Name.get -> string?
+Sc2Depot.SummaryEnumValue.Name.init -> void
+Sc2Depot.SummaryEnumValue.SummaryEnumValue(System.Numerics.BigInteger Value, string? Name) -> void
+Sc2Depot.SummaryEnumValue.Value.get -> System.Numerics.BigInteger
+Sc2Depot.SummaryEnumValue.Value.init -> void
+Sc2Depot.SummaryField
+Sc2Depot.SummaryField.<Clone>$() -> Sc2Depot.SummaryField!
+Sc2Depot.SummaryField.Deconstruct(out System.Numerics.BigInteger Tag, out string? Name, out Sc2Depot.SummaryValue! Value) -> void
+Sc2Depot.SummaryField.Equals(Sc2Depot.SummaryField? other) -> bool
+Sc2Depot.SummaryField.Name.get -> string?
+Sc2Depot.SummaryField.Name.init -> void
+Sc2Depot.SummaryField.SummaryField(System.Numerics.BigInteger Tag, string? Name, Sc2Depot.SummaryValue! Value) -> void
+Sc2Depot.SummaryField.Tag.get -> System.Numerics.BigInteger
+Sc2Depot.SummaryField.Tag.init -> void
+Sc2Depot.SummaryField.Value.get -> Sc2Depot.SummaryValue!
+Sc2Depot.SummaryField.Value.init -> void
+Sc2Depot.SummaryInstanceHandle
+Sc2Depot.SummaryInstanceHandle.InstanceId.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryInstanceHandle.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.SummaryInstanceHandle.ServerEpoch.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryInstanceHandle.ServerLabel.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryLocale
+Sc2Depot.SummaryLocale.Code.get -> Sc2Depot.FourCC?
+Sc2Depot.SummaryLocale.Files.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryStringFile!>!
+Sc2Depot.SummaryLocale.Index.get -> int
+Sc2Depot.SummaryLocale.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.SummaryLocalization
+Sc2Depot.SummaryLocalization.Locales.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryLocale!>!
+Sc2Depot.SummaryLocalization.Resolve(Sc2Depot.SummaryStringReference! reference, System.Collections.Generic.IEnumerable<Sc2Depot.FourCC>! localeOrder, System.Func<Sc2Depot.SummaryStringFile!, Sc2Depot.S2mlStringTable?>! resolver) -> Sc2Depot.SummaryLocalizedString!
+Sc2Depot.SummaryLocalization.ResolveS2ql(Sc2Depot.SummaryStringReference! reference, System.Collections.Generic.IEnumerable<Sc2Depot.FourCC>! localeOrder, System.Func<Sc2Depot.SummaryStringFile!, Sc2Depot.S2qlStringTable?>! resolver) -> Sc2Depot.SummaryLocalizedString!
+Sc2Depot.SummaryLocalizedString
+Sc2Depot.SummaryLocalizedString.<Clone>$() -> Sc2Depot.SummaryLocalizedString!
+Sc2Depot.SummaryLocalizedString.Deconstruct(out Sc2Depot.SummaryStringReference! Reference, out string? Text, out Sc2Depot.SummaryLocale? Locale, out Sc2Depot.SummaryStringFile? File) -> void
+Sc2Depot.SummaryLocalizedString.Equals(Sc2Depot.SummaryLocalizedString? other) -> bool
+Sc2Depot.SummaryLocalizedString.File.get -> Sc2Depot.SummaryStringFile?
+Sc2Depot.SummaryLocalizedString.File.init -> void
+Sc2Depot.SummaryLocalizedString.Locale.get -> Sc2Depot.SummaryLocale?
+Sc2Depot.SummaryLocalizedString.Locale.init -> void
+Sc2Depot.SummaryLocalizedString.Reference.get -> Sc2Depot.SummaryStringReference!
+Sc2Depot.SummaryLocalizedString.Reference.init -> void
+Sc2Depot.SummaryLocalizedString.SummaryLocalizedString(Sc2Depot.SummaryStringReference! Reference, string? Text, Sc2Depot.SummaryLocale? Locale, Sc2Depot.SummaryStringFile? File) -> void
+Sc2Depot.SummaryLocalizedString.Text.get -> string?
+Sc2Depot.SummaryLocalizedString.Text.init -> void
+Sc2Depot.SummaryMap
+Sc2Depot.SummaryMap.Entries.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryMapEntry!>!
+Sc2Depot.SummaryMap.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.SummaryMap.Speed.get -> Sc2Depot.FourCC?
+Sc2Depot.SummaryMap.VariantIndex.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryMapEntry
+Sc2Depot.SummaryMapEntry.Id.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryMapEntry.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.SummaryMapEntry.Type.get -> Sc2Depot.SummaryEnumValue?
+Sc2Depot.SummaryMapEntry.Version.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryPlayer
+Sc2Depot.SummaryPlayer.ActualRace.get -> Sc2Depot.FourCC?
+Sc2Depot.SummaryPlayer.PlayerObject.get -> Sc2Depot.SummaryPlayerObject?
+Sc2Depot.SummaryPlayer.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.SummaryPlayer.Result.get -> Sc2Depot.SummaryEnumValue?
+Sc2Depot.SummaryPlayer.Role.get -> Sc2Depot.SummaryVariant?
+Sc2Depot.SummaryPlayer.Slot.get -> int
+Sc2Depot.SummaryPlayerObject
+Sc2Depot.SummaryPlayerObject.Flag.get -> bool?
+Sc2Depot.SummaryPlayerObject.ObjectType.get -> Sc2Depot.SummaryVariant?
+Sc2Depot.SummaryPlayerObject.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.SummaryPlayerObject.Scope.get -> Sc2Depot.SummaryEnumValue?
+Sc2Depot.SummaryPlayerObject.Toon.get -> Sc2Depot.SummaryToonHandle?
+Sc2Depot.SummaryStatistic
+Sc2Depot.SummaryStatistic.Definitions.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryStatisticDefinition!>!
+Sc2Depot.SummaryStatistic.Instances.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryStatisticInstance!>!
+Sc2Depot.SummaryStatistic.Key.get -> Sc2Depot.StatisticKey
+Sc2Depot.SummaryStatisticContainer
+Sc2Depot.SummaryStatisticContainer.Index.get -> int
+Sc2Depot.SummaryStatisticContainer.Key.get -> Sc2Depot.StatisticKey?
+Sc2Depot.SummaryStatisticContainer.OrderHint.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryStatisticContainer.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.SummaryStatisticDefinition
+Sc2Depot.SummaryStatisticDefinition.Containers.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryStatisticContainer!>!
+Sc2Depot.SummaryStatisticDefinition.Flags.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryStatisticDefinition.Form.get -> Sc2Depot.SummaryEnumValue?
+Sc2Depot.SummaryStatisticDefinition.Index.get -> int
+Sc2Depot.SummaryStatisticDefinition.Key.get -> Sc2Depot.StatisticKey?
+Sc2Depot.SummaryStatisticDefinition.NameBytes.get -> System.ReadOnlyMemory<byte>?
+Sc2Depot.SummaryStatisticDefinition.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.SummaryStatisticDefinition.TextReference.get -> Sc2Depot.SummaryStringReference?
+Sc2Depot.SummaryStatisticDefinition.UniqueTag.get -> Sc2Depot.FourCC?
+Sc2Depot.SummaryStatisticGroup
+Sc2Depot.SummaryStatisticGroup.Children.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryStatisticRelationship!>!
+Sc2Depot.SummaryStatisticGroup.Definition.get -> Sc2Depot.SummaryStatisticDefinition!
+Sc2Depot.SummaryStatisticGroup.OrderedChildren.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryStatisticRelationship!>!
+Sc2Depot.SummaryStatisticInstance
+Sc2Depot.SummaryStatisticInstance.Index.get -> int
+Sc2Depot.SummaryStatisticInstance.Key.get -> Sc2Depot.StatisticKey?
+Sc2Depot.SummaryStatisticInstance.PlayerValues.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryStatisticSeries!>!
+Sc2Depot.SummaryStatisticInstance.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.SummaryStatisticInstance.RootIndex.get -> int
+Sc2Depot.SummaryStatisticRelationship
+Sc2Depot.SummaryStatisticRelationship.<Clone>$() -> Sc2Depot.SummaryStatisticRelationship!
+Sc2Depot.SummaryStatisticRelationship.Container.get -> Sc2Depot.SummaryStatisticContainer!
+Sc2Depot.SummaryStatisticRelationship.Container.init -> void
+Sc2Depot.SummaryStatisticRelationship.Deconstruct(out Sc2Depot.SummaryStatisticDefinition! Definition, out Sc2Depot.SummaryStatisticContainer! Container, out Sc2Depot.SummaryStatistic? Parent) -> void
+Sc2Depot.SummaryStatisticRelationship.Definition.get -> Sc2Depot.SummaryStatisticDefinition!
+Sc2Depot.SummaryStatisticRelationship.Definition.init -> void
+Sc2Depot.SummaryStatisticRelationship.Equals(Sc2Depot.SummaryStatisticRelationship? other) -> bool
+Sc2Depot.SummaryStatisticRelationship.Parent.get -> Sc2Depot.SummaryStatistic?
+Sc2Depot.SummaryStatisticRelationship.Parent.init -> void
+Sc2Depot.SummaryStatisticRelationship.SummaryStatisticRelationship(Sc2Depot.SummaryStatisticDefinition! Definition, Sc2Depot.SummaryStatisticContainer! Container, Sc2Depot.SummaryStatistic? Parent) -> void
+Sc2Depot.SummaryStatistics
+Sc2Depot.SummaryStatistics.ByKey.get -> System.Collections.Generic.IReadOnlyDictionary<Sc2Depot.StatisticKey, Sc2Depot.SummaryStatistic!>!
+Sc2Depot.SummaryStatistics.CreateViews() -> Sc2Depot.SummaryStatisticViews!
+Sc2Depot.SummaryStatistics.Definitions.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryStatisticDefinition!>!
+Sc2Depot.SummaryStatistics.Instances.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryStatisticInstance!>!
+Sc2Depot.SummaryStatisticSample
+Sc2Depot.SummaryStatisticSample.Index.get -> int
+Sc2Depot.SummaryStatisticSample.MaximumValue.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryStatisticSample.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.SummaryStatisticSample.Time.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryStatisticSample.Value.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryStatisticSeries
+Sc2Depot.SummaryStatisticSeries.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.SummaryStatisticSeries.ResultPlayer.get -> Sc2Depot.SummaryPlayerObject?
+Sc2Depot.SummaryStatisticSeries.Samples.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryStatisticSample!>!
+Sc2Depot.SummaryStatisticSeries.Slot.get -> int
+Sc2Depot.SummaryStatisticViews
+Sc2Depot.SummaryStatisticViews.BuildOrders.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryBuildOrder!>!
+Sc2Depot.SummaryStatisticViews.Graphs.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryStatistic!>!
+Sc2Depot.SummaryStatisticViews.Groups.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryStatisticGroup!>!
+Sc2Depot.SummaryStatisticViews.Relationships.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryStatisticRelationship!>!
+Sc2Depot.SummaryStatisticViews.ScoreGroups.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryStatisticGroup!>!
+Sc2Depot.SummaryStringFile
+Sc2Depot.SummaryStringFile.HandleBytes.get -> System.ReadOnlyMemory<byte>?
+Sc2Depot.SummaryStringFile.Index.get -> int
+Sc2Depot.SummaryStringFile.IsZero.get -> bool
+Sc2Depot.SummaryStringFile.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.SummaryStringFile.Region.get -> Sc2Depot.FourCC?
+Sc2Depot.SummaryStringFile.Sha256.get -> string?
+Sc2Depot.SummaryStringFile.Usage.get -> Sc2Depot.FourCC?
+Sc2Depot.SummaryStringReference
+Sc2Depot.SummaryStringReference.FileIndex.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryStringReference.Id.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryStringReference.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.SummaryToonHandle
+Sc2Depot.SummaryToonHandle.Id.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryToonHandle.ProgramId.get -> Sc2Depot.FourCC?
+Sc2Depot.SummaryToonHandle.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.SummaryToonHandle.Realm.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryToonHandle.Region.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryValue
+Sc2Depot.SummaryValue.BitCount.get -> int?
+Sc2Depot.SummaryValue.Boolean.get -> bool?
+Sc2Depot.SummaryValue.Byte.get -> byte?
+Sc2Depot.SummaryValue.Bytes.get -> System.ReadOnlyMemory<byte>?
+Sc2Depot.SummaryValue.Child.get -> Sc2Depot.SummaryValue?
+Sc2Depot.SummaryValue.End.get -> int
+Sc2Depot.SummaryValue.Enum.get -> Sc2Depot.SummaryEnumValue?
+Sc2Depot.SummaryValue.Fields.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryField!>?
+Sc2Depot.SummaryValue.FloatingPoint.get -> double?
+Sc2Depot.SummaryValue.FourCC.get -> Sc2Depot.FourCC?
+Sc2Depot.SummaryValue.GetField(string! name) -> Sc2Depot.SummaryValue?
+Sc2Depot.SummaryValue.Items.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.SummaryValue!>?
+Sc2Depot.SummaryValue.MissingFields.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Sc2Depot.SummaryValue.Number.get -> System.Numerics.BigInteger?
+Sc2Depot.SummaryValue.Offset.get -> int
+Sc2Depot.SummaryValue.TypeKind.get -> string?
+Sc2Depot.SummaryValue.TypeName.get -> string?
+Sc2Depot.SummaryValue.Variant.get -> Sc2Depot.SummaryVariant?
+Sc2Depot.SummaryValue.WireBytes.get -> System.ReadOnlyMemory<byte>
+Sc2Depot.SummaryValue.WireTag.get -> int
+Sc2Depot.SummaryVariant
+Sc2Depot.SummaryVariant.<Clone>$() -> Sc2Depot.SummaryVariant!
+Sc2Depot.SummaryVariant.Deconstruct(out System.Numerics.BigInteger Tag, out string? Name) -> void
+Sc2Depot.SummaryVariant.Equals(Sc2Depot.SummaryVariant? other) -> bool
+Sc2Depot.SummaryVariant.Name.get -> string?
+Sc2Depot.SummaryVariant.Name.init -> void
+Sc2Depot.SummaryVariant.SummaryVariant(System.Numerics.BigInteger Tag, string? Name) -> void
+Sc2Depot.SummaryVariant.Tag.get -> System.Numerics.BigInteger
+Sc2Depot.SummaryVariant.Tag.init -> void
+static Sc2Depot.FourCC.operator !=(Sc2Depot.FourCC left, Sc2Depot.FourCC right) -> bool
+static Sc2Depot.FourCC.operator ==(Sc2Depot.FourCC left, Sc2Depot.FourCC right) -> bool
+static Sc2Depot.GameSummaryParseOptions.operator !=(Sc2Depot.GameSummaryParseOptions? left, Sc2Depot.GameSummaryParseOptions? right) -> bool
+static Sc2Depot.GameSummaryParseOptions.operator ==(Sc2Depot.GameSummaryParseOptions? left, Sc2Depot.GameSummaryParseOptions? right) -> bool
+static Sc2Depot.GameSummaryParser.Parse(System.IO.Stream! stream, Sc2Depot.GameSummaryParseOptions? options = null) -> Sc2Depot.GameSummary!
+static Sc2Depot.GameSummaryParser.Parse(System.ReadOnlyMemory<byte> container, Sc2Depot.GameSummaryParseOptions? options = null) -> Sc2Depot.GameSummary!
+static Sc2Depot.MapHeaderParseOptions.operator !=(Sc2Depot.MapHeaderParseOptions? left, Sc2Depot.MapHeaderParseOptions? right) -> bool
+static Sc2Depot.MapHeaderParseOptions.operator ==(Sc2Depot.MapHeaderParseOptions? left, Sc2Depot.MapHeaderParseOptions? right) -> bool
+static Sc2Depot.MapHeaderParser.Parse(System.IO.Stream! stream, Sc2Depot.MapHeaderParseOptions? options = null) -> Sc2Depot.MapHeader!
+static Sc2Depot.MapHeaderParser.Parse(System.ReadOnlyMemory<byte> data, Sc2Depot.MapHeaderParseOptions? options = null) -> Sc2Depot.MapHeader!
+static Sc2Depot.MapInfoParseOptions.operator !=(Sc2Depot.MapInfoParseOptions? left, Sc2Depot.MapInfoParseOptions? right) -> bool
+static Sc2Depot.MapInfoParseOptions.operator ==(Sc2Depot.MapInfoParseOptions? left, Sc2Depot.MapInfoParseOptions? right) -> bool
+static Sc2Depot.MapInfoParser.Parse(System.IO.Stream! stream, Sc2Depot.MapInfoParseOptions? options = null) -> Sc2Depot.MapInfo!
+static Sc2Depot.MapInfoParser.Parse(System.ReadOnlyMemory<byte> data, Sc2Depot.MapInfoParseOptions? options = null) -> Sc2Depot.MapInfo!
+static Sc2Depot.MatchmakerHeaderParseOptions.operator !=(Sc2Depot.MatchmakerHeaderParseOptions? left, Sc2Depot.MatchmakerHeaderParseOptions? right) -> bool
+static Sc2Depot.MatchmakerHeaderParseOptions.operator ==(Sc2Depot.MatchmakerHeaderParseOptions? left, Sc2Depot.MatchmakerHeaderParseOptions? right) -> bool
+static Sc2Depot.MatchmakerHeaderParser.Parse(System.IO.Stream! stream, Sc2Depot.MatchmakerHeaderParseOptions? options = null) -> Sc2Depot.MatchmakerHeader!
+static Sc2Depot.MatchmakerHeaderParser.Parse(System.ReadOnlyMemory<byte> data, Sc2Depot.MatchmakerHeaderParseOptions? options = null) -> Sc2Depot.MatchmakerHeader!
+static Sc2Depot.MatchmakerHeaderStrings.operator !=(Sc2Depot.MatchmakerHeaderStrings? left, Sc2Depot.MatchmakerHeaderStrings? right) -> bool
+static Sc2Depot.MatchmakerHeaderStrings.operator ==(Sc2Depot.MatchmakerHeaderStrings? left, Sc2Depot.MatchmakerHeaderStrings? right) -> bool
+static Sc2Depot.S2mlStringTable.Parse(System.IO.Stream! source, int maximumCharacters = 4194304, int maximumEntries = 65536) -> Sc2Depot.S2mlStringTable!
+static Sc2Depot.S2qlStringTable.Parse(System.IO.Stream! source, int maximumCharacters = 4194304, int maximumEntries = 65536) -> Sc2Depot.S2qlStringTable!
+static Sc2Depot.StatisticKey.operator !=(Sc2Depot.StatisticKey left, Sc2Depot.StatisticKey right) -> bool
+static Sc2Depot.StatisticKey.operator ==(Sc2Depot.StatisticKey left, Sc2Depot.StatisticKey right) -> bool
+static Sc2Depot.SummaryEnumValue.operator !=(Sc2Depot.SummaryEnumValue? left, Sc2Depot.SummaryEnumValue? right) -> bool
+static Sc2Depot.SummaryEnumValue.operator ==(Sc2Depot.SummaryEnumValue? left, Sc2Depot.SummaryEnumValue? right) -> bool
+static Sc2Depot.SummaryField.operator !=(Sc2Depot.SummaryField? left, Sc2Depot.SummaryField? right) -> bool
+static Sc2Depot.SummaryField.operator ==(Sc2Depot.SummaryField? left, Sc2Depot.SummaryField? right) -> bool
+static Sc2Depot.SummaryLocalizedString.operator !=(Sc2Depot.SummaryLocalizedString? left, Sc2Depot.SummaryLocalizedString? right) -> bool
+static Sc2Depot.SummaryLocalizedString.operator ==(Sc2Depot.SummaryLocalizedString? left, Sc2Depot.SummaryLocalizedString? right) -> bool
+static Sc2Depot.SummaryStatisticRelationship.operator !=(Sc2Depot.SummaryStatisticRelationship? left, Sc2Depot.SummaryStatisticRelationship? right) -> bool
+static Sc2Depot.SummaryStatisticRelationship.operator ==(Sc2Depot.SummaryStatisticRelationship? left, Sc2Depot.SummaryStatisticRelationship? right) -> bool
+static Sc2Depot.SummaryVariant.operator !=(Sc2Depot.SummaryVariant? left, Sc2Depot.SummaryVariant? right) -> bool
+static Sc2Depot.SummaryVariant.operator ==(Sc2Depot.SummaryVariant? left, Sc2Depot.SummaryVariant? right) -> bool
+~override Sc2Depot.FourCC.Equals(object obj) -> bool
+~override Sc2Depot.StatisticKey.Equals(object obj) -> bool
+~override Sc2Depot.StatisticKey.ToString() -> string

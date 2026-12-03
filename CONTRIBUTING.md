@@ -100,6 +100,35 @@ Statistic tests compare all 1,380 samples per original Direct Strike fixture and
 namespaces, missing/duplicate definitions, repeated instances, incomplete keys,
 empty slots, and missing/unknown/raw values with synthetic wire fixtures.
 
+## Compatibility review
+
+Follow the [1.x policy](docs/COMPATIBILITY.md). The private development dependency
+`Microsoft.CodeAnalysis.PublicApiAnalyzers` checks the library's reviewed
+`PublicAPI.Shipped.txt` inventory, including nullable signatures. This file freezes
+the 1.0 candidate; its name does not assert publication. Future additions belong
+in `PublicAPI.Unshipped.txt` until release review. Inspect overload resolution,
+record constructors/deconstruction, defaults and behavior as well as analyzer
+results. Do not remove shipped entries or suppress diagnostics to hide a break.
+
+`JsonContractTests` compares complete CLI outputs with checked-in JSON under
+`tests/Sc2Depot.Tests/Contracts/`, independent of the current model structure.
+It ignores whitespace/object property order but checks properties, scalar kinds
+and values, nulls and array order. The same snapshots cover compact and indented
+output. Tests never regenerate expected JSON. On failure, they write diagnostic
+candidates under the test assembly's ignored `ContractActual/` directory.
+Review those diffs explicitly: compatible additive fields require a documented
+minor-release decision; breaks require versioning under the policy. Only after
+that review should the relevant expected JSON be edited/copied. Never refresh
+Python reference evidence as part of this application-contract workflow.
+
+Run the Release build for API checks and the following focused test command:
+
+```powershell
+dotnet test tests/Sc2Depot.Tests/Sc2Depot.Tests.csproj -c Release --no-build --filter FullyQualifiedName~JsonContractTests
+```
+
+The full validation workflow includes these safeguards on Windows and Linux.
+
 ## Benchmarks
 
 List available benchmarks, then exercise the runner with a short smoke job:
@@ -193,6 +222,7 @@ Research context and source attribution live in [Sources](docs/SOURCES.md);
 implementation milestones and their validation evidence live in the
 [roadmap](docs/roadmap.md).
 
-The published preview version is `0.1.0-preview.1`. Packaging and smoke checks do
-not publish packages. Follow the [release policy](docs/RELEASE_READINESS.md) for a
-release; publication is a separate manual decision.
+The prepared package version is `1.0.0`; the previously published preview is
+`0.1.0-preview.1`. Packaging and smoke checks do not publish packages. Follow
+the [release policy](docs/RELEASE_READINESS.md) for a release; publication is a
+separate manual decision.

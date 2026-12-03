@@ -1,8 +1,8 @@
 # Open questions
 
-The initial preview parser and its validation corpus are implemented. The
-following questions remain for broader compatibility, a stable public contract,
-and production integration.
+The 1.0 candidate and its validation corpus are implemented. The following
+questions remain for broader game compatibility and production integration.
+The [1.x public compatibility policy](COMPATIBILITY.md) is now defined.
 
 ## With Talv
 
@@ -28,13 +28,9 @@ and production integration.
   [schema compatibility limitations](SUPPORTED_CASES.md#bsn-schema-compatibility).
 - Authentic per-field client default values: the pinned schema has none. S04
   preserves absence and accepts explicitly supplied defaults rather than guessing.
-- Released API compatibility policy. The initial S06 [public contract](TYPED_SUMMARIES.md)
-  exposes typed views and lossless raw access, keeps streams caller-owned, and
-  preserves unknown values. Schema bounds remain optional and resource limits
-  mandatory. S09 defines the [preview policy](RELEASE_READINESS.md); a stable 1.0
-  compatibility promise and publication decision remain separate.
-  S08 provides caller-supplied localization and optional richer views, validated
-  against a real co-op build-order fixture and independent sc2reader sources.
+- Publication timing for the prepared 1.0 candidate. The [compatibility policy](COMPATIBILITY.md)
+  now covers the public API, behavior and CLI/JSON; the separate manual
+  [publication gate](RELEASE_READINESS.md#validation-and-publication-gate) remains open.
 - Which clock units Direct Strike actually records, and how its commander and
   custom-statistic fields map to dsstats concepts.
 - Whether encoding/roundtripping is required or only decoding. Encoding is useful

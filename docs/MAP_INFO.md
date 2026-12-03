@@ -1,9 +1,10 @@
-# Map-information API (S13, unreleased)
+# Map-information API (S13, added in 1.0)
 
-Source builds expose offline `.s2mi` decoding through `MapInfoParser`,
+Version 1.0 adds offline `.s2mi` decoding through `MapInfoParser`,
 `MapInfoParseOptions`, and `MapInfo`. This is separate from the `MapInfo` member
 inside an SC2 map archive and from `.s2mh` map headers. It is not in the published
-`0.1.0-preview.1` package. S14 source builds also provide [CLI JSON export](CLI.md), including explicit
+`0.1.0-preview.1` package; see [publication status](RELEASE_READINESS.md) and
+[compatibility policy](COMPATIBILITY.md). S14 also provides [CLI JSON export](CLI.md), including explicit
 legacy-suffix acceptance.
 
 ```csharp

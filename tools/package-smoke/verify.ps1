@@ -40,7 +40,7 @@ try {
     $metadata = $nuspec.package.metadata
     $version = [string] $metadata.version
     Require ([string] $metadata.id -ceq 'Sc2Depot') 'Unexpected package ID.'
-    Require ($version -ceq '0.1.0-preview.1') 'Update the reviewed release contract before changing versions.'
+    Require ($version -ceq '1.0.0') 'Update the reviewed release contract before changing versions.'
     Require ([string] $metadata.authors -ceq 'ipax77') 'Unexpected authors.'
     Require ([string] $metadata.license.type -ceq 'expression' -and [string] $metadata.license.InnerText -ceq 'MIT') 'Expected SPDX MIT license metadata.'
     Require ([string] $metadata.readme -ceq 'README.md') 'Package README metadata missing.'
@@ -52,7 +52,7 @@ try {
     $required = @('lib/net10.0/Sc2Depot.dll', 'lib/net10.0/Sc2Depot.xml', 'README.md',
         'LICENSE', 'THIRD-PARTY-NOTICES.md', 'licenses/LICENSE-MIT',
         'docs/TYPED_SUMMARIES.md', 'docs/STATISTICS.md', 'docs/LOCALIZATION_AND_VIEWS.md',
-        'docs/SUPPORTED_CASES.md', 'docs/RELEASE_READINESS.md', 'docs/BENCHMARKS.md', 'docs/BSN_DECODER.md', 'docs/MAP_HEADERS.md', 'docs/MAP_INFO.md', 'docs/MATCHMAKER_HEADERS.md')
+        'docs/SUPPORTED_CASES.md', 'docs/RELEASE_READINESS.md', 'docs/COMPATIBILITY.md', 'docs/BENCHMARKS.md', 'docs/BSN_DECODER.md', 'docs/MAP_HEADERS.md', 'docs/MAP_INFO.md', 'docs/MATCHMAKER_HEADERS.md')
     foreach ($path in $required) { Require ($entries -ccontains $path) "Missing package content: $path" }
     foreach ($path in $entries) {
         $allowed = $required -ccontains $path -or $path -ceq 'Sc2Depot.nuspec' -or

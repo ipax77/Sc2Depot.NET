@@ -4,7 +4,7 @@ The internal `BsnSchema`, `BsnDecoder`, and node types implement one-value decod
 against an explicit catalog. `S2gsStructuralReader` drives the complete S2GS root
 sequence, and tests compare its trees directly with the saved structural JSON.
 The public S06 parser and typed/raw views are described in [TYPED_SUMMARIES.md](TYPED_SUMMARIES.md).
-The unreleased S11 [map-header parser](MAP_HEADERS.md) uses `S2mhStructuralReader`
+The S11 [map-header parser](MAP_HEADERS.md), added in 1.0, uses `S2mhStructuralReader`
 to read one plain-BSN root from the base catalog and reject trailing bytes.
 
 ## Schema selection and distribution

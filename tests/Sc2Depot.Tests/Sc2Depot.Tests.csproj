@@ -14,6 +14,7 @@
     <ProjectReference Include="../../src/Sc2Depot.Cli/Sc2Depot.Cli.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Contracts/*.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../samples/matchmaker-localization/*.s2ql;../../samples/matchmaker-localization/*.json"
           Link="Fixtures/matchmaker-localization/%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />

@@ -34,6 +34,7 @@ try {
     $metadata = $nuspec.package.metadata
     $version = [string] $metadata.version
     Require ([string] $metadata.id -ceq 'Sc2Depot.Cli') 'Unexpected package ID.'
+    Require ($version -ceq '1.0.0') 'Update the reviewed release contract before changing versions.'
     Require ([string] $metadata.packageTypes.packageType.name -ceq 'DotnetTool') 'Expected a .NET tool package.'
     Require ([string] $metadata.license.InnerText -ceq 'MIT') 'Expected MIT license metadata.'
     Require ([string] $metadata.readme -ceq 'README.md') 'Package README metadata missing.'

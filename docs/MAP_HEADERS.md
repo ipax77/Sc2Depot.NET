@@ -1,8 +1,8 @@
-# Map-header API (S11, unreleased)
+# Map-header API (S11, added in 1.0)
 
-Source builds expose an offline S2MH reader. This API is not included in the
-published `0.1.0-preview.1` packages; a new release version and publication remain
-separate decisions. S12 source builds also provide [CLI JSON export](CLI.md),
+Version 1.0 adds an offline S2MH reader and follows the [compatibility policy](COMPATIBILITY.md).
+It is not included in `0.1.0-preview.1`; see [publication status](RELEASE_READINESS.md).
+S12 also provides [CLI JSON export](CLI.md),
 selecting S2MH automatically from the input file's extension.
 
 ```csharp

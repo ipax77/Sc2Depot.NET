@@ -405,6 +405,31 @@ slice rather than expanding this document into a specification.
     Existing fixtures/baselines and BSN parsing behavior are unchanged. Package
     versions remain unchanged and no packages were published.
 
+- [x] **S17 — Stable 1.0 preparation**
+  - Outcome: prepare both 1.0.0 packages with an explicit compatibility promise,
+    API/JSON safeguards and reviewed user/release documentation; do not publish.
+  - Done when: nullable public API inventory and complete JSON contract checks
+    pass; versions, package checks and documentation agree; Release build,
+    formatting, full MSTest suite, both package checks, separate Python reference
+    verification and benchmark runner smoke pass, with evidence recorded.
+  - Evidence: [1.x policy](COMPATIBILITY.md), [release notes/status](RELEASE_READINESS.md),
+    [API inventory](../src/Sc2Depot/PublicAPI.Shipped.txt),
+    [JSON tests](../tests/Sc2Depot.Tests/JsonContractTests.cs), and
+    [snapshot provenance](../tests/Sc2Depot.Tests/Contracts/README.md).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403 and Python
+    3.13.2: Release build passed with zero warnings/errors; formatting and all
+    522 MSTest cases passed, including 32 new JSON cases over 16 reviewed snapshots.
+    Both isolated package checks passed at version 1.0.0, including all seven
+    summaries, four each of S2MH/S2MI/S2QH and eight S2QL tables. All seven Python
+    reference commands passed without fixture or baseline changes. The benchmark
+    runner Dry smoke passed; parsing paths are unchanged and no new performance
+    claim is made. Negative probes confirmed API removal (RS0017) and JSON format
+    drift are rejected; original files were restored. Documentation links resolve.
+    The private API analyzer is excluded from runtime packages. This completes
+    local preparation only: final-candidate Windows/Linux hosted CI, registry
+    access/version availability and the separate publication decision remain
+    publication gates. No package or release was published.
+
 ## Project rename — 3 December 2026
 
 Renamed the solution to `Sc2Depot.NET.slnx`, the library/package namespace to

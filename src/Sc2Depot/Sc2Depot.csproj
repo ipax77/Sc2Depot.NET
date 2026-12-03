@@ -1,16 +1,17 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <PackageId>Sc2Depot</PackageId>
-    <Version>0.1.0-preview.1</Version>
+    <Version>1.0.0</Version>
     <Authors>ipax77</Authors>
     <Copyright>Copyright (c) 2026 ipax77</Copyright>
     <Description>Offline .NET 10 readers for StarCraft II Battle.net depot files. Supports S2GS game summaries, plain-BSN S2MH map headers, S2MI map information, S2QH matchmaker headers and S2ML/S2QL localization, with lossless raw BSN data, statistics, and build-order views.</Description>
     <PackageTags>StarCraft2;BattleNet;depot;S2GS;S2MH;S2MI;S2QH;S2ML;S2QL;parser;game-summary;map-header</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>Unreleased source changes add offline plain-BSN S2MH, S2MI and S2QH parsers and S2QL localization resolution. See docs/MATCHMAKER_HEADERS.md, docs/MAP_INFO.md, docs/MAP_HEADERS.md, docs/RELEASE_READINESS.md and docs/SUPPORTED_CASES.md. A new version must be chosen before publication.</PackageReleaseNotes>
+    <PackageReleaseNotes>1.0.0 establishes the stable API contract and adds plain-BSN S2MH, S2MI and S2QH readers and caller-supplied S2QL localization to the preview's S2GS/S2ML support. See docs/RELEASE_READINESS.md and docs/SUPPORTED_CASES.md for compatibility policy, release notes and evidence limits.</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" PrivateAssets="all" />
     <InternalsVisibleTo Include="Sc2Depot.Tests" />
     <InternalsVisibleTo Include="Sc2Depot.Benchmarks" />
   </ItemGroup>
@@ -23,7 +24,7 @@
     <None Include="../../LICENSE" Pack="true" PackagePath="" />
     <None Include="../../docs/PACKAGE_README.md" Pack="true" PackagePath="README.md" />
     <None Include="../../tools/reference/upstream/LICENSE-MIT" Pack="true" PackagePath="licenses/" />
-    <None Include="../../docs/TYPED_SUMMARIES.md;../../docs/STATISTICS.md;../../docs/LOCALIZATION_AND_VIEWS.md;../../docs/SUPPORTED_CASES.md;../../docs/RELEASE_READINESS.md;../../docs/BENCHMARKS.md;../../docs/BSN_DECODER.md;../../docs/MAP_HEADERS.md;../../docs/MAP_INFO.md;../../docs/MATCHMAKER_HEADERS.md"
+    <None Include="../../docs/TYPED_SUMMARIES.md;../../docs/STATISTICS.md;../../docs/LOCALIZATION_AND_VIEWS.md;../../docs/SUPPORTED_CASES.md;../../docs/RELEASE_READINESS.md;../../docs/COMPATIBILITY.md;../../docs/BENCHMARKS.md;../../docs/BSN_DECODER.md;../../docs/MAP_HEADERS.md;../../docs/MAP_INFO.md;../../docs/MATCHMAKER_HEADERS.md"
           Pack="true" PackagePath="docs/" />
   </ItemGroup>
 </Project>

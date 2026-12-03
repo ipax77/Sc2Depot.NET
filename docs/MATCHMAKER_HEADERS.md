@@ -1,8 +1,9 @@
-# Matchmaker-header API (S15–S16, unreleased)
+# Matchmaker-header API (S15–S16, added in 1.0)
 
-Source builds expose offline `.s2qh` decoding through `MatchmakerHeaderParser`,
+Version 1.0 adds offline `.s2qh` decoding through `MatchmakerHeaderParser`,
 `MatchmakerHeaderParseOptions`, and `MatchmakerHeader`, with [CLI JSON export](CLI.md).
 These additions are not in the published `0.1.0-preview.1` packages.
+See [publication status](RELEASE_READINESS.md) and the [compatibility policy](COMPATIBILITY.md).
 
 ```csharp
 using Sc2Depot;
@@ -147,7 +148,7 @@ Console.WriteLine(strings.Description?.Text);
 The example's application loads files; the library itself remains offline and
 does not validate their hashes. Production callers choose their own loading and
 integrity policy. The CLI's stricter file-loading policy is documented in
-[CLI.md](CLI.md#s2ql-localization-for-matchmaker-headers-s16-unreleased).
+[CLI.md](CLI.md#s2ql-localization-for-matchmaker-headers-s16).
 
 `ResolveStrings` enumerates the supplied locale order once and resolves `Name`,
 `ShortName` and `Description` independently. Each is a `SummaryLocalizedString`

@@ -4,28 +4,33 @@
 game summaries, plain-BSN `.s2mh` map headers, `.s2mi` map information and `.s2qh` matchmaker headers to JSON.
 It requires the .NET 10 runtime; building and installing with `dotnet tool`
 requires the .NET 10 SDK.
-Preview `0.1.0-preview.1` is
-[published on NuGet](https://www.nuget.org/packages/Sc2Depot.Cli/0.1.0-preview.1).
+Version `1.0.0` is prepared locally and has not been published. The
+[published preview](https://www.nuget.org/packages/Sc2Depot.Cli/0.1.0-preview.1)
+remains `0.1.0-preview.1` and exports S2GS only.
 
 Part of [Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET). The installed
-command is `sc2depot`. S2MH/S2MI/S2QH export and format selection are unreleased source-build
-features; the published `0.1.0-preview.1` tool exports S2GS summaries only. Local
-package validation retains that base version; choose a new version before publication.
+command is `sc2depot`. This guide describes 1.0, including S2MH/S2MI/S2QH export
+and S2QL resolution. See the [stable compatibility policy](https://github.com/ipax77/Sc2Depot.NET/blob/main/docs/COMPATIBILITY.md).
 
-## Install from NuGet
+## Install the prepared package
 
-Install the published tool:
-
-```powershell
-dotnet tool install --global Sc2Depot.Cli --version 0.1.0-preview.1
-sc2depot --help
-```
-
-To update an existing global installation to this version:
+Until publication, build and validate with `tools/cli-smoke/verify.ps1`, then use
+the printed local feed directory (replace the example path):
 
 ```powershell
-dotnet tool update --global Sc2Depot.Cli --version 0.1.0-preview.1
+dotnet tool install Sc2Depot.Cli --version 1.0.0 --tool-path ./artifacts/sc2depot --add-source ./artifacts/cli-smoke/<run>/feed
+./artifacts/sc2depot/sc2depot --help
 ```
+
+After the separate publication decision, the registry install/update commands are:
+
+```powershell
+dotnet tool install --global Sc2Depot.Cli --version 1.0.0
+dotnet tool update --global Sc2Depot.Cli --version 1.0.0
+```
+
+These registry commands will not work before 1.0.0 is available. To install the
+older S2GS-only preview now, select `--version 0.1.0-preview.1` instead.
 
 The tool package bundles the library and embedded schema; installing the library
 package separately is unnecessary.
@@ -34,6 +39,7 @@ package separately is unnecessary.
 
 ```text
 sc2depot [--format s2gs|s2mh|s2mi|s2qh] [--raw] [--compact] [--strict]
+         [--s2ql-directory <dir> --locale <code> ...]
          [--allow-legacy-trailing-byte] [--] <file|->
 sc2depot --help
 sc2depot --version
@@ -86,7 +92,7 @@ It is independent of `--strict`, never accepts a second complete root, and is a
 usage error for any format other than S2MI (before opening a file or reading stdin).
 See the [library suffix contract](https://github.com/ipax77/Sc2Depot.NET/blob/main/docs/MAP_INFO.md#legacy-suffix-policy).
 
-## JSON contract (preview)
+## JSON contract (formatVersion 1)
 
 S2GS output is unchanged: the envelope contains `formatVersion: 1` and `summary`.
 The summary includes map and instance metadata, raw clocks, every player slot, the separate result-player
@@ -141,7 +147,10 @@ Clocks are not converted to dates or seconds, and localization references are
 not resolved or downloaded. Embedded map filenames are not localized titles.
 This source build follows the bundled library's support
 limits: pinned build-96921 schema, offline parsing, and no inferred player names
-or game-specific interpretation. Export shape may evolve during preview.
+or game-specific interpretation. Existing JSON properties and scalar conventions
+are stable in formatVersion 1. Additive properties are permitted in minor releases;
+consumers must ignore unrecognized properties. Breaking output changes require
+a new format version and a new package major version before becoming the default.
 
 ## Build from source
 
@@ -173,7 +182,7 @@ legacy suffix preservation, case-insensitive extensions,
 explicit format overrides, help/version, and failure exit codes. CI runs it on
 Windows and Linux. It does not publish or install a global tool.
 
-## S2QH matchmaker-header export (S15, unreleased)
+## S2QH matchmaker-header export (S15)
 
 S2QH output uses `{ "formatVersion": 1, "matchmakerHeader": { ... } }`.
 It includes queue region/ID/version, program and premade-team FourCCs, team counts,
@@ -194,7 +203,7 @@ Only plain BSN is supported; all suffixes and additional roots are rejected.
 `--strict` enables pinned schema bounds; `--allow-legacy-trailing-byte` remains
 S2MI-only and is a usage error with S2QH. See [the API contract](https://github.com/ipax77/Sc2Depot.NET/blob/main/docs/MATCHMAKER_HEADERS.md).
 
-## S2QL localization for matchmaker headers (S16, unreleased)
+## S2QL localization for matchmaker headers (S16)
 
 ```powershell
 sc2depot --s2ql-directory ./locales --locale deDE --locale enUS queue.s2qh > queue.json

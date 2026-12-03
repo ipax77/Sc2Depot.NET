@@ -1,7 +1,8 @@
 # Sc2Depot.NET
 
-Offline .NET readers for StarCraft II Battle.net depot files. The current preview
-parses game summaries (`.s2gs`) and caller-supplied localization tables (`.s2ml`).
+Offline .NET readers for StarCraft II Battle.net depot files. Version 1.0 supports
+game summaries (`.s2gs`), plain-BSN map headers (`.s2mh`), map information (`.s2mi`),
+matchmaker headers (`.s2qh`), and caller-supplied localization (`.s2ml`/`.s2ql`).
 Extract map, player, result, and score-screen data, explore statistics and build
 orders, or export a summary to JSON.
 
@@ -14,14 +15,11 @@ Source: [ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET).
 Parsing works offline, with no StarCraft II installation, Python, service access,
 or third-party runtime NuGet dependencies.
 
-**Preview:** targets .NET 10; version `0.1.0-preview.1` is published on NuGet.
-The API may change during preview; see the [release policy](docs/RELEASE_READINESS.md).
-Source builds also include the unreleased [plain-BSN map-header reader](docs/MAP_HEADERS.md)
-and [CLI export](docs/CLI.md) for `.s2mh` files; these features are not in the
-published `0.1.0-preview.1` packages. Source builds also add the
-[map-information decoder](docs/MAP_INFO.md) and CLI export for `.s2mi` files,
-and [matchmaker-header decoding](docs/MATCHMAKER_HEADERS.md) and CLI export for `.s2qh`,
-including names and descriptions resolved from caller-supplied `.s2ql` files.
+**1.0.0 is prepared, not published.** It targets .NET 10 and follows the
+[1.x compatibility policy](docs/COMPATIBILITY.md). The published NuGet version
+remains `0.1.0-preview.1`, which supports S2GS/S2ML only. Use a source build or
+the validated local packages to try the 1.0 additions; see
+[release status and notes](docs/RELEASE_READINESS.md).
 
 ## Features
 
@@ -41,7 +39,8 @@ The examples below require the .NET 10 SDK. For building from source, see
 
 ### Export a summary to JSON
 
-Install the CLI from NuGet, then run it against your own `.s2gs` file:
+Install the currently published preview from NuGet, then run it against your own
+`.s2gs` file (1.0.0 installation is documented in the [CLI guide](docs/CLI.md)):
 
 ```powershell
 dotnet tool install --global Sc2Depot.Cli --version 0.1.0-preview.1
@@ -80,6 +79,15 @@ From your .NET 10 application's project directory, add the library from NuGet:
 dotnet add package Sc2Depot --version 0.1.0-preview.1
 ```
 
+That installs the published S2GS/S2ML preview. To try the prepared 1.0 package,
+run `tools/package-smoke/verify.ps1` and use its printed feed directory:
+
+```powershell
+dotnet add package Sc2Depot --version 1.0.0 --source ./path/to/validated/feed
+```
+
+After 1.0.0 is published, omit `--source` to install it from NuGet.
+
 Parse a file and inspect its player slots:
 
 ```csharp
@@ -110,7 +118,9 @@ Four preserved map headers validate this reader; see the [API contract](docs/MAP
 Source builds also decode `.s2mi` map information with `MapInfoParser.Parse`,
 including typed metadata, header references and complete raw data. Four preserved
 fixtures validate this reader; see the [API and legacy-suffix policy](docs/MAP_INFO.md).
-Matchmaker headers (`.s2qh`) remain a future extension.
+`MatchmakerHeaderParser.Parse` decodes `.s2qh` queue metadata and raw configuration;
+`ResolveStrings` uses caller-supplied `.s2ql` tables. Four preserved headers and
+eight localization tables validate these paths; see the [contract](docs/MATCHMAKER_HEADERS.md).
 
 Validation includes seven real summaries: five Direct Strike games, a 2019 co-op
 game, and a 2012 melee/observer game, plus synthetic edge cases. The parser uses an
@@ -126,6 +136,7 @@ summary files separately.
 
 ## Documentation
 
+- [1.x compatibility policy](docs/COMPATIBILITY.md) and [1.0 release notes/status](docs/RELEASE_READINESS.md)
 - [CLI usage and JSON export](docs/CLI.md)
 - [Typed summary API](docs/TYPED_SUMMARIES.md)
 - [Statistics API](docs/STATISTICS.md)

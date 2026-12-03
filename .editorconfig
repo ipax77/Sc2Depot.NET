@@ -28,6 +28,13 @@ dotnet_diagnostic.IDE0008.severity = error
 dotnet_diagnostic.IDE0065.severity = error
 dotnet_diagnostic.IDE0161.severity = error
 
+# The reviewed 1.0 API baseline must track additions, removals and nullability.
+dotnet_diagnostic.RS0016.severity = error
+dotnet_diagnostic.RS0017.severity = error
+dotnet_diagnostic.RS0022.severity = error
+dotnet_diagnostic.RS0036.severity = error
+dotnet_diagnostic.RS0041.severity = error
+
 # Preserve the pinned upstream snapshot exactly as acquired.
 [/tools/reference/upstream/**]
 trim_trailing_whitespace = false
