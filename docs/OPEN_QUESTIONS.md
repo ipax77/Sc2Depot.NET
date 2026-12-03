@@ -22,6 +22,10 @@ production integration.
 
 - Future build selection and schema upgrades. S04 embeds the pinned 96921 bundle
   with explicit catalog selection; numeric type IDs remain catalog/build-specific.
+  Keep the current schema for now. S2GS has no known replay-style build selector,
+  and replay protocol tables cannot supply the missing summary schemas. Catalog
+  acquisition and a validated selection strategy remain deferred; see
+  [schema compatibility limitations](SUPPORTED_CASES.md#bsn-schema-compatibility).
 - Authentic per-field client default values: the pinned schema has none. S04
   preserves absence and accepts explicitly supplied defaults rather than guessing.
 - Released API compatibility policy. The initial S06 [public contract](TYPED_SUMMARIES.md)

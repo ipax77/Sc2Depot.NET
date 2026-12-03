@@ -37,6 +37,9 @@ argument exceptions. Returned data is independent of the source buffer/stream.
 table resolver. Missing references retain their indices and remain unresolved.
 
 The preview targets the verified cases described in `docs/SUPPORTED_CASES.md`.
+S2GS has no known replay-style game-build identifier for automatic schema selection.
+The parser uses schema 96921 for every input; historical/future build compatibility
+is limited to verified evidence. See the [schema compatibility limitations](docs/SUPPORTED_CASES.md#bsn-schema-compatibility).
 It does not promise universal historical schema support, replay reconstruction,
 wall-clock scaling, Direct Strike commander inference, or automatic label fetching.
 Breaking API/behavior changes may occur in later previews and will be documented.

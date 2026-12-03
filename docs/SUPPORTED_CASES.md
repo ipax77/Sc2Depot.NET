@@ -22,11 +22,37 @@ and 14, and participant events at slots 10 and 11. It is the upstream sc2reader
 historical unknown map-link field is preserved. Its localization files were not
 collected, so no localized map/unit label claim is made for that file.
 
+## BSN schema compatibility
+
 The decoder always uses embedded `Battlenet_Client` build-96921 schema data.
-Successful decoding of the two historical examples is evidence for those files,
-not automatic schema selection or a promise to decode every historical build.
+This remains the current policy; automatic build detection and multiple-schema
+selection are not implemented.
+
+The known S2GS format and pinned schema expose no game-build identifier equivalent
+to a replay's `m_build` or `m_baseBuild`. The ZpmC header's version (currently zero)
+identifies the compression container format, and map/dependency versions identify
+published content. Neither provides a reliable game-build selector. The schema's
+96921 label identifies the source catalog, not the build of a decoded summary.
+
+Successful decoding of the 2012 and 2019 examples is evidence for those files,
+not a promise to decode every historical or future build. Exact byte consumption
+and roundtrips alone do not prove that every field has the correct meaning.
+Unknown fields are preserved where the decoder can read their wire representation;
+incompatible types or unknown zero-byte Null choices may still prevent decoding.
 The default is lenient schema bounds with mandatory resource limits; setting
 `StrictSchemaBounds` does not add semantic validity or broaden support.
+
+Blizzard's replay `protocol*.py` tables, including those used by s2protocol.NET,
+do not contain the S2GS summary/result type definitions. They cannot supply a BSN
+summary schema for each replay build. Future schema coverage would require suitable
+historical client/editor BSN catalogs or extracted schema dumps, comparison of the
+summary types, and representative fixtures. Identical verified schemas could be
+shared across builds; reliable selection would still need external build evidence
+or another validated mechanism. This work is deferred.
+
+See the pinned upstream [S2GS model](https://github.com/sc2-arcade-watcher/sc2-file-format-docs/blob/47a4ad3951e36a66ecd78c12b98e0fd24a61e49f/s2gs.md),
+[BSN format](https://github.com/sc2-arcade-watcher/sc2-file-format-docs/blob/47a4ad3951e36a66ecd78c12b98e0fd24a61e49f/bsn-versioned.md),
+and [compiled catalog layout](https://github.com/sc2-arcade-watcher/sc2-file-format-docs/blob/47a4ad3951e36a66ecd78c12b98e0fd24a61e49f/bsn-bytecode-grammar.md).
 
 ## Explicit exclusions
 
