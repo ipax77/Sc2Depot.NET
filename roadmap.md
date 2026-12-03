@@ -177,14 +177,14 @@ slice rather than expanding this document into a specification.
     reported precision. Measurements remain preliminary. Existing CI exercises
     the updated parser; a hosted run has not yet been observed.
 
-- [ ] **S08 — Localization and richer views**
+- [x] **S08 — Localization and richer views**
   - Outcome: support caller-supplied S2ML localization, score groups, graphs, and
     build orders.
   - Done when: missing locales/handles retain indices and unresolved references;
     additional verified localization and semantic fixtures support the exposed
-    interpretations. Real build-order evidence is still required; synthetic
-    reference agreement alone does not establish real-game correctness.
-  - Evidence: implementation and partial validation complete in
+    interpretations, including real build-order events checked through an
+    independent implementation rather than synthetic reference agreement alone.
+  - Evidence: implementation and validation complete in
     [localization](src/Sc2GameSummary/SummaryLocalization.cs),
     [bounded S2ML loading](src/Sc2GameSummary/S2mlStringTable.cs),
     [richer views](src/Sc2GameSummary/SummaryStatisticViews.cs), and the
@@ -195,16 +195,25 @@ slice rather than expanding this document into a specification.
     cover localized real score/graphs and synthetic build-order conversion/sorting.
     All five fixtures retain every locale/file slot and parent relationship.
     Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
-    passed with zero warnings/errors; formatting verification passed; all 219
+    passed with zero warnings/errors; formatting verification passed; all 223
     MSTest cases passed. Original Python self-tests and all 11 baselines remain
     unchanged and pass; the new offline S08 verifier also passes and is in CI.
     All 20 ShortRun benchmarks completed: typed parsing allocated 19.53–19.55 MiB;
     parsing plus richer views allocated 19.88–19.90 MiB. Structural allocations
     are unchanged at reported precision; timings showed substantial variation
     and do not establish a performance improvement. See [measurements](docs/BENCHMARKS.md).
-    **Remaining gate:** preserve a real build-order-bearing summary with
-    independently checked expected events. Current Direct Strike inputs contain
-    no build samples. S08 remains unchecked until that evidence is available.
+    **Real build-order gate passed:** the unchanged public sc2reader
+    [Oblivion Express co-op fixture](samples/build-order/README.md) has 17 roots
+    and 128 build events. All events, raw source positions, labels, supply/caps,
+    Q12 whole-game clocks, and sequence ordering agree with sc2reader's separately
+    pinned schema-free decoder and original semantic method. Four additional
+    S2ML files are hash-verified. Both byte/stream APIs match the preserved evidence.
+    No runtime parsing change or dependency was needed. This is independent
+    implementation validation of one real 2019 co-op game, not replay/screen
+    reconstruction or a general historical compatibility guarantee.
+    Both new real-fixture ShortRun cases completed: view construction measured
+    512.5 µs / 792.13 KiB; full parsing plus views measured 38.07 ms / 23,987.93 KiB.
+    These are preliminary measurements; CI's existing wildcard includes the new cases.
     A hosted CI run has not yet been observed.
 
 - [ ] **S09 — Release readiness**
@@ -220,7 +229,8 @@ slice rather than expanding this document into a specification.
 
 Structural reference agreement is required; matching the Python semantic views
 alone does not establish correct units, labels, or Direct Strike commander data.
-Real observer, melee/co-op, and historical-build coverage is still missing. Use
+One historical co-op fixture is covered; real observer/melee and broader
+co-op/historical-build coverage are still missing. Use
 synthetic cases for parser edge conditions while collecting broader evidence.
 
 API signatures and detailed compatibility policies belong to their implementation

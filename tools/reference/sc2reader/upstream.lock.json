@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/ggtracker/sc2reader",
+  "revision": "382b19359d9031ffbc1efe3cda211c8a91fabd09",
+  "files": [
+    {
+      "path": "LICENSE.txt",
+      "file": "LICENSE.txt",
+      "gitBlobSha": "e16d53e60ec870047009fc77e000dd02f56f2803"
+    },
+    {
+      "path": "sc2reader/decoders.py",
+      "file": "decoders.py",
+      "gitBlobSha": "d47ec7a32ecff8ce15bf6a8532c32873da849e77"
+    },
+    {
+      "path": "sc2reader/resources.py",
+      "file": "resources.py",
+      "gitBlobSha": "3f0194556ca93f2e4246604757dca3b44f25e406"
+    },
+    {
+      "path": "test_s2gs/test_all.py",
+      "file": "test_all.py",
+      "gitBlobSha": "75a1daa9d440399b855b71f591a4e7fef278cfa9"
+    }
+  ]
+}

@@ -6,7 +6,8 @@ published format research, and live API/depot checks.
 
 **Status: public parsing, caller-supplied localization, and richer statistic views.** The
 solution contains a library, MSTest tests, and a BenchmarkDotNet runner under
-shared quality gates. MSTest verifies the five real inputs and their saved
+shared quality gates. MSTest verifies five Direct Strike inputs plus a real co-op
+build-order fixture and their saved
 structural baselines. An internal container reader validates headers, inflates
 bounded payloads, and rejects incomplete or trailing compressed data. The BSN
 decoder reads the full root sequence using the embedded pinned schema. Every
@@ -15,8 +16,9 @@ structural references. Typed views preserve original slots, raw clocks, and
 unknown values; complete raw roots remain accessible. Statistics associate all
 definitions and samples by namespace/ID without losing unknown definitions or
 empty value slots. S08 adds bounded S2ML loading, explicit locale fallback, score
-groups, graphs, and build-order projections. Real build-order validation remains
-open in the [roadmap](roadmap.md).
+groups, graphs, and build-order projections. All 128 events in a preserved real
+co-op summary agree with an independent decoder and build-order implementation.
+S08 is complete; see the [roadmap](roadmap.md).
 
 ## Start here
 
@@ -30,7 +32,7 @@ open in the [roadmap](roadmap.md).
 - [API and raw file access](docs/API_ACCESS.md): verified acquisition path and draft differences.
 - [Open questions](docs/OPEN_QUESTIONS.md): decisions and evidence still needed.
 - [Sources](docs/SOURCES.md): primary references and validation evidence.
-- [Samples](samples/README.md): five Direct Strike summaries, two paired replays,
+- [Samples](samples/README.md): five Direct Strike summaries, a real co-op build-order summary, two paired replays,
   provenance and validation.
 - [Python reference decoder](tools/reference/README.md): pinned offline tooling,
   self-tests and reproducible expected JSON for all five samples.
@@ -168,7 +170,8 @@ python -B tools/reference/verify_views.py
 ```
 
 CI runs these commands in a separate Python reference job. The S08 check verifies
-four real S2ML files and the additional semantic fixtures without network access.
+eight real S2ML files and the additional semantic fixtures without network access,
+including all 128 real build events against independent sc2reader sources.
 The .NET build and test
 jobs do not require Python. Normal verification writes only ignored artifacts;
 baseline regeneration is an explicit, reviewed reference-tooling operation.

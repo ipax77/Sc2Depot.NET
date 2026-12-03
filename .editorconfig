@@ -32,3 +32,8 @@ dotnet_diagnostic.IDE0161.severity = error
 [/tools/reference/upstream/**]
 trim_trailing_whitespace = false
 insert_final_newline = unset
+
+# Preserve the independently pinned sc2reader sources and license.
+[/tools/reference/sc2reader/**]
+trim_trailing_whitespace = false
+insert_final_newline = unset

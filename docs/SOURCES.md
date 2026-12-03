@@ -45,3 +45,13 @@ Fixture discovery also used the following local v2 experiment snapshot in the ds
 `artifacts/sc2arcade-v2test/20261203T084319282Z-e3573ab0/snapshot.json`.
 The sample manifest stores the public URLs and refreshed match responses, so that
 ignored local artifact is not required to use the samples.
+
+## Independent real build-order validation (S08)
+
+The public [sc2reader co-op fixture](https://github.com/ggtracker/sc2reader/blob/382b19359d9031ffbc1efe3cda211c8a91fabd09/test_s2gs/lotv.s2gs)
+and its [existing first-Probe assertion](https://github.com/ggtracker/sc2reader/blob/382b19359d9031ffbc1efe3cda211c8a91fabd09/test_s2gs/test_all.py)
+provide a real 128-event case. Independent validation uses that same revision's
+[schema-free decoder](https://github.com/ggtracker/sc2reader/blob/382b19359d9031ffbc1efe3cda211c8a91fabd09/sc2reader/decoders.py)
+and [GameSummary.load_player_stats](https://github.com/ggtracker/sc2reader/blob/382b19359d9031ffbc1efe3cda211c8a91fabd09/sc2reader/resources.py).
+Exact sources and license are preserved offline; see the
+[fixture provenance and interpretation limits](../samples/build-order/README.md).

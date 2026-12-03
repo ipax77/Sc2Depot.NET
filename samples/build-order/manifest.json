@@ -1,0 +1,49 @@
+{
+  "retrieved": "2026-12-03",
+  "repository": "https://github.com/ggtracker/sc2reader",
+  "revision": "382b19359d9031ffbc1efe3cda211c8a91fabd09",
+  "originalPath": "test_s2gs/lotv.s2gs",
+  "url": "https://raw.githubusercontent.com/ggtracker/sc2reader/382b19359d9031ffbc1efe3cda211c8a91fabd09/test_s2gs/lotv.s2gs",
+  "gitBlobSha": "1324259498a75792f3cef8511a9a6ae1458c4020",
+  "file": "d0ad1493a5352501b827ebd4466508b46a739f430260e543890febddc5bfad1b.s2gs",
+  "sha256": "d0ad1493a5352501b827ebd4466508b46a739f430260e543890febddc5bfad1b",
+  "bytes": 30667,
+  "stringFiles": [
+    {
+      "file": "dfa0f967a80144d722a2507b990e1647be5acdc4fbcd1bd5dd62815cf5f30645.s2ml",
+      "sha256": "dfa0f967a80144d722a2507b990e1647be5acdc4fbcd1bd5dd62815cf5f30645",
+      "bytes": 71877,
+      "locale": "enUS",
+      "fileIndex": 2,
+      "handle": "73326d6c00004555dfa0f967a80144d722a2507b990e1647be5acdc4fbcd1bd5dd62815cf5f30645",
+      "url": "http://eu-s2-depot.classic.blizzard.com/dfa0f967a80144d722a2507b990e1647be5acdc4fbcd1bd5dd62815cf5f30645.s2ml"
+    },
+    {
+      "file": "31097c74787ceefa2b41e017470a4414be77703fc10a76677388ab6562f1060e.s2ml",
+      "sha256": "31097c74787ceefa2b41e017470a4414be77703fc10a76677388ab6562f1060e",
+      "bytes": 8388,
+      "locale": "enUS",
+      "fileIndex": 7,
+      "handle": "73326d6c0000455531097c74787ceefa2b41e017470a4414be77703fc10a76677388ab6562f1060e",
+      "url": "http://eu-s2-depot.classic.blizzard.com/31097c74787ceefa2b41e017470a4414be77703fc10a76677388ab6562f1060e.s2ml"
+    },
+    {
+      "file": "96569daff5b95d4f20516f67bbace702f2bf13fb0c63b9b65e0703e32a6db2ea.s2ml",
+      "sha256": "96569daff5b95d4f20516f67bbace702f2bf13fb0c63b9b65e0703e32a6db2ea",
+      "bytes": 44452,
+      "locale": "enUS",
+      "fileIndex": 8,
+      "handle": "73326d6c0000455596569daff5b95d4f20516f67bbace702f2bf13fb0c63b9b65e0703e32a6db2ea",
+      "url": "http://eu-s2-depot.classic.blizzard.com/96569daff5b95d4f20516f67bbace702f2bf13fb0c63b9b65e0703e32a6db2ea.s2ml"
+    },
+    {
+      "file": "22b78a27a3e95c3cff5802e52d250fdd84e8c11f686bb6a2f29af1eeb20727aa.s2ml",
+      "sha256": "22b78a27a3e95c3cff5802e52d250fdd84e8c11f686bb6a2f29af1eeb20727aa",
+      "bytes": 578,
+      "locale": "enUS",
+      "fileIndex": 10,
+      "handle": "73326d6c0000455522b78a27a3e95c3cff5802e52d250fdd84e8c11f686bb6a2f29af1eeb20727aa",
+      "url": "http://eu-s2-depot.classic.blizzard.com/22b78a27a3e95c3cff5802e52d250fdd84e8c11f686bb6a2f29af1eeb20727aa.s2ml"
+    }
+  ]
+}

@@ -25,8 +25,8 @@ production integration.
   exposes typed views and lossless raw access, keeps streams caller-owned, and
   preserves unknown values. Schema bounds remain optional and resource limits
   mandatory; a long-term release compatibility promise is not yet established.
-  S08 provides caller-supplied localization and optional richer views; its
-  build-order interpretation still needs a real independently checked fixture.
+  S08 provides caller-supplied localization and optional richer views, validated
+  against a real co-op build-order fixture and independent sc2reader sources.
 - Which clock units Direct Strike actually records, and how its commander and
   custom-statistic fields map to dsstats concepts.
 - Whether encoding/roundtripping is required or only decoding. Encoding is useful
@@ -35,10 +35,11 @@ production integration.
 ## Fixture coverage still missing
 
 The checked-in files establish container/depot behavior in US and EU and cover
-different Direct Strike variants/versions. S08 adds four hash-verified S2ML files
-and real localized score/graph checks. Real build-order, observer, melee/co-op,
-and historical-version coverage is still missing; corruption and build-order
-edge behavior have synthetic tests. Pinned Python
+different Direct Strike variants/versions. S08 adds eight hash-verified S2ML files,
+real localized score/graph checks, and a 2019 Oblivion Express co-op summary with
+all 128 build events independently checked. Real observer/melee and broader
+historical/co-op coverage are still missing; corruption and build-order edge
+behavior have synthetic tests. Pinned Python
 structural and semantic outputs are now included in `samples/reference`, with exact
 input consumption and raw/named-JSON roundtrips verified. Two matching PAX SC2Replay files are included;
 their six-player rosters and teams were checked against the API records.

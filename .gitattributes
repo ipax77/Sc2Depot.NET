@@ -9,3 +9,5 @@
 *.s2ml binary
 /samples/views/*.json text eol=lf
 /samples/localization/*.json text eol=lf
+/samples/build-order/*.json text eol=lf
+/tools/reference/sc2reader/** text eol=lf

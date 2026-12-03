@@ -25,5 +25,8 @@
     <None Include="../../samples/views/*.s2gs;../../samples/views/*.json"
           Link="Fixtures/views/%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/build-order/*.s2gs;../../samples/build-order/*.s2ml;../../samples/build-order/*.json"
+          Link="Fixtures/build-order/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

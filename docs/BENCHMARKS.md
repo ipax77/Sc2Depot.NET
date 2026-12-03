@@ -234,3 +234,35 @@ The ignored report is
 CI's wildcard Dry job includes the richer-view cases; a hosted run has not yet
 been observed. The reports label binary allocation units as MB; tables here use
 MiB consistently with earlier measurements.
+
+## S08 real build-order fixture — 3 December 2026
+
+`BuildOrderBenchmarks` adds the independently verified Oblivion Express summary:
+17 roots and 128 real build events across two slots. `CreateViews` starts with
+already parsed statistics and includes group/graph selection plus build-entry
+construction and sorting. `ParseSummaryAndViews` also inflates, decodes, and
+projects the entire summary. Both exclude file I/O, localization, and cold schema
+loading. Setup requires exactly 128 events before measurement begins.
+
+Both ShortRun cases completed with SDK 10.0.403 / .NET 10.0.15, BenchmarkDotNet
+0.15.8, Windows 11 / i9-12900K, one launch, three warmups, and three measured
+iterations. No builds/tests or formatting checks ran during measurement.
+
+| Method | Mean | Standard deviation | Allocated per operation |
+| --- | ---: | ---: | ---: |
+| CreateViews | 512.5 µs | 4.51 µs | 792.13 KiB |
+| ParseSummaryAndViews | 38.0721 ms | 4.01551 ms | 23,987.93 KiB |
+
+This is an additional workload, not a before/after parser comparison: no runtime
+parsing code changed during real-fixture validation. The full-parse timing has a
+very wide confidence interval and remains preliminary. Allocations are cumulative
+managed allocations, not retained/peak memory. No regression threshold is inferred.
+
+```powershell
+dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*BuildOrderBenchmarks*' --job Short --artifacts artifacts/benchmarks/s08-real
+```
+
+The ignored report is
+`artifacts/benchmarks/s08-real/results/Sc2GameSummary.Benchmarks.BuildOrderBenchmarks-report-github.md`.
+CI's existing wildcard Dry run includes both new cases; a hosted run has not yet
+been observed.

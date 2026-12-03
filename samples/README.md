@@ -2,7 +2,9 @@
 
 S08 adds [four real localization files](localization/README.md) and
 [richer-view expectations plus a synthetic build-order binary](views/README.md).
-The original five summaries and their S00 reference outputs remain unchanged.
+A [real co-op build-order fixture](build-order/README.md) completes S08 validation
+with 128 independently checked events and four more S2ML files. The original five
+summaries and their S00 reference outputs remain unchanged.
 
 Five real Direct Strike summaries were downloaded anonymously on 3 December
 2026. Each `.s2gs` is stored under its complete lowercase SHA-256, unchanged from

@@ -79,6 +79,8 @@ def main():
     else:
         require(expected.read_bytes() == data, "S08 reference changed; inspect artifacts/reference/s08-views.json")
     print("Verified four hash-addressed S2ML files against XML and pinned Python; real score/graphs and synthetic build views agree.")
+    from verify_build_order import verify
+    verify()
 
 
 if __name__ == "__main__":

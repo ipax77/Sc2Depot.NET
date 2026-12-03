@@ -24,5 +24,6 @@ only under ignored `artifacts/reference`; `--update` is the explicit regeneratio
 operation. MSTest reads the preserved expectations offline without Python.
 
 Synthetic reference agreement establishes the implementation's conversion
-rules; it does not prove real-game build-order semantics. A real summary with
-independently checked build events is still needed to finish S08.
+rules; real-game validation is now provided separately by the
+[Oblivion Express fixture](../build-order/README.md), with all 128 events checked
+against an independent decoder and the original sc2reader build-order method.

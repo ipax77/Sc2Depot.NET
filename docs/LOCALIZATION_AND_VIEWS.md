@@ -181,8 +181,21 @@ The synthetic build fixture checks Q12 truncation, packed pairs, source slots,
 and sequence sorting against the reference. Adversarial wire tests additionally
 cover duplicates, cycles, unknown parents/forms, partial keys, namespace
 collisions, repeated instances, absent/out-of-range pairs, raw numeric extremes,
-and stable ordering. This is **not independent real-game build-order validation**.
-The Direct Strike corpus contains no build-order samples. S08 remains open until
-a real build-order-bearing summary and independently checked expected events
-are preserved; melee/co-op/observer and historical coverage also remain limited.
+and stable ordering. The original Direct Strike corpus contains no build samples.
+
+The remaining S08 gate is now satisfied by a [real co-op fixture](../samples/build-order/README.md)
+from sc2reader: a 2019 Oblivion Express summary, 17 roots, and 128 build events.
+Four additional hash-verified S2ML files resolve every event and the map title.
+Every root boundary and raw event is checked with sc2reader's independent
+schema-free decoder; its unchanged build-order method independently agrees on
+all 128 labels, supply values, caps, whole-game-second clocks, and sequence numbers.
+C# byte/stream tests compare every source position and ordered event. The existing
+upstream first-event assertion (Probe) is also checked.
+
+This validates one real historical co-op summary through independent
+implementations, not a paired replay or new client-screen capture. Its caps are
+all at most 255 (the independent legacy implementation uses an eight-bit mask),
+clocks are nonnegative, and per-slot sequences are unique. Wider pairs, negative
+clocks, and ambiguous ordering remain synthetic-test coverage. Broader
+melee/co-op/observer and historical coverage remains S09/later work.
 See [benchmark measurements](BENCHMARKS.md) for parsing/view allocation costs.

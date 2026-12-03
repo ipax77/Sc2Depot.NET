@@ -32,3 +32,15 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Game-data fixtures have separate provenance; see `samples/README.md`.
+
+## Independent sc2reader verification sources
+
+Development-only copies of `sc2reader/decoders.py`, `sc2reader/resources.py`, and
+`test_s2gs/test_all.py` come from ggtracker/sc2reader revision
+`382b19359d9031ffbc1efe3cda211c8a91fabd09`, under the MIT license,
+Copyright (c) 2011–2013 Graylin Kim. The full unchanged notice is preserved in
+[LICENSE.txt](tools/reference/sc2reader/LICENSE.txt), with Git blob hashes in
+[the source lock](tools/reference/sc2reader/upstream.lock.json). These files are
+not runtime dependencies and are not shipped in the library assembly/package.
+The real summary and S2ML game-data provenance and limits are recorded in
+[samples/build-order/README.md](samples/build-order/README.md).

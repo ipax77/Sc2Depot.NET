@@ -1,0 +1,3816 @@
+{
+  "build": {
+    "0": [
+      {
+        "cap": 15,
+        "clock": 11,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 1,
+        "seconds": 11.2,
+        "supply": 13,
+        "time": 46080
+      },
+      {
+        "cap": 15,
+        "clock": 23,
+        "custom": false,
+        "handle": [
+          999,
+          16777298
+        ],
+        "name": "Pylon",
+        "order": 3,
+        "seconds": 23.3,
+        "supply": 13,
+        "time": 95488
+      },
+      {
+        "cap": 15,
+        "clock": 25,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 4,
+        "seconds": 25.8,
+        "supply": 14,
+        "time": 105472
+      },
+      {
+        "cap": 15,
+        "clock": 39,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 7,
+        "seconds": 39.7,
+        "supply": 15,
+        "time": 162560
+      },
+      {
+        "cap": 15,
+        "clock": 42,
+        "custom": false,
+        "handle": [
+          999,
+          16780063
+        ],
+        "name": "Orbital Assimilator",
+        "order": 8,
+        "seconds": 42.9,
+        "supply": 15,
+        "time": 175872
+      },
+      {
+        "cap": 23,
+        "clock": 53,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 10,
+        "seconds": 53.6,
+        "supply": 16,
+        "time": 219392
+      },
+      {
+        "cap": 23,
+        "clock": 57,
+        "custom": false,
+        "handle": [
+          999,
+          16780063
+        ],
+        "name": "Orbital Assimilator",
+        "order": 11,
+        "seconds": 57.9,
+        "supply": 16,
+        "time": 237312
+      },
+      {
+        "cap": 23,
+        "clock": 67,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 12,
+        "seconds": 67.4,
+        "supply": 17,
+        "time": 276224
+      },
+      {
+        "cap": 23,
+        "clock": 76,
+        "custom": false,
+        "handle": [
+          999,
+          16777300
+        ],
+        "name": "Gateway",
+        "order": 14,
+        "seconds": 76.9,
+        "supply": 17,
+        "time": 315136
+      },
+      {
+        "cap": 23,
+        "clock": 82,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 15,
+        "seconds": 82.1,
+        "supply": 18,
+        "time": 336384
+      },
+      {
+        "cap": 23,
+        "clock": 95,
+        "custom": false,
+        "handle": [
+          999,
+          16780733
+        ],
+        "name": "Dark Pylon",
+        "order": 18,
+        "seconds": 95.8,
+        "supply": 18,
+        "time": 392448
+      },
+      {
+        "cap": 23,
+        "clock": 96,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 19,
+        "seconds": 96.1,
+        "supply": 19,
+        "time": 393472
+      },
+      {
+        "cap": 31,
+        "clock": 103,
+        "custom": false,
+        "handle": [
+          999,
+          16777300
+        ],
+        "name": "Gateway",
+        "order": 20,
+        "seconds": 103.9,
+        "supply": 19,
+        "time": 425728
+      },
+      {
+        "cap": 31,
+        "clock": 109,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 22,
+        "seconds": 109.9,
+        "supply": 20,
+        "time": 450304
+      },
+      {
+        "cap": 31,
+        "clock": 123,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 24,
+        "seconds": 123.8,
+        "supply": 21,
+        "time": 507136
+      },
+      {
+        "cap": 31,
+        "clock": 137,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 26,
+        "seconds": 137.7,
+        "supply": 22,
+        "time": 563968
+      },
+      {
+        "cap": 31,
+        "clock": 141,
+        "custom": false,
+        "handle": [
+          999,
+          16777300
+        ],
+        "name": "Gateway",
+        "order": 29,
+        "seconds": 141.3,
+        "supply": 22,
+        "time": 578816
+      },
+      {
+        "cap": 31,
+        "clock": 147,
+        "custom": false,
+        "handle": [
+          999,
+          16777310
+        ],
+        "name": "Cybernetics Core",
+        "order": 30,
+        "seconds": 147.1,
+        "supply": 22,
+        "time": 602368
+      },
+      {
+        "cap": 31,
+        "clock": 166,
+        "custom": false,
+        "handle": [
+          999,
+          16777298
+        ],
+        "name": "Pylon",
+        "order": 32,
+        "seconds": 166.3,
+        "supply": 22,
+        "time": 681216
+      },
+      {
+        "cap": 39,
+        "clock": 195,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 35,
+        "seconds": 195.1,
+        "supply": 23,
+        "time": 799232
+      },
+      {
+        "cap": 39,
+        "clock": 198,
+        "custom": false,
+        "handle": [
+          999,
+          33554519
+        ],
+        "name": "Warp Gate",
+        "order": 36,
+        "seconds": 198.2,
+        "supply": 23,
+        "time": 812032
+      },
+      {
+        "cap": 39,
+        "clock": 199,
+        "custom": false,
+        "handle": [
+          999,
+          16780079
+        ],
+        "name": "Stalker",
+        "order": 38,
+        "seconds": 199.6,
+        "supply": 25,
+        "time": 817664
+      },
+      {
+        "cap": 39,
+        "clock": 199,
+        "custom": false,
+        "handle": [
+          999,
+          16780079
+        ],
+        "name": "Stalker",
+        "order": 39,
+        "seconds": 199.8,
+        "supply": 27,
+        "time": 818176
+      },
+      {
+        "cap": 39,
+        "clock": 213,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 41,
+        "seconds": 213.3,
+        "supply": 28,
+        "time": 873728
+      },
+      {
+        "cap": 39,
+        "clock": 230,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 43,
+        "seconds": 230.3,
+        "supply": 29,
+        "time": 943360
+      },
+      {
+        "cap": 39,
+        "clock": 230,
+        "custom": false,
+        "handle": [
+          999,
+          16777300
+        ],
+        "name": "Gateway",
+        "order": 44,
+        "seconds": 230.9,
+        "supply": 29,
+        "time": 945920
+      },
+      {
+        "cap": 39,
+        "clock": 235,
+        "custom": false,
+        "handle": [
+          999,
+          16777303
+        ],
+        "name": "Twilight Council",
+        "order": 45,
+        "seconds": 235.5,
+        "supply": 29,
+        "time": 964608
+      },
+      {
+        "cap": 39,
+        "clock": 245,
+        "custom": false,
+        "handle": [
+          999,
+          16780733
+        ],
+        "name": "Dark Pylon",
+        "order": 46,
+        "seconds": 245.8,
+        "supply": 29,
+        "time": 1006848
+      },
+      {
+        "cap": 39,
+        "clock": 247,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 48,
+        "seconds": 247.2,
+        "supply": 30,
+        "time": 1012736
+      },
+      {
+        "cap": 47,
+        "clock": 264,
+        "custom": false,
+        "handle": [
+          999,
+          16780079
+        ],
+        "name": "Stalker",
+        "order": 51,
+        "seconds": 264.2,
+        "supply": 33,
+        "time": 1082112
+      },
+      {
+        "cap": 47,
+        "clock": 264,
+        "custom": false,
+        "handle": [
+          999,
+          16780079
+        ],
+        "name": "Stalker",
+        "order": 52,
+        "seconds": 264.8,
+        "supply": 35,
+        "time": 1084416
+      },
+      {
+        "cap": 47,
+        "clock": 264,
+        "custom": false,
+        "handle": [
+          999,
+          16780079
+        ],
+        "name": "Stalker",
+        "order": 53,
+        "seconds": 264.9,
+        "supply": 37,
+        "time": 1085184
+      },
+      {
+        "cap": 47,
+        "clock": 290,
+        "custom": false,
+        "handle": [
+          999,
+          16777297
+        ],
+        "name": "Nexus",
+        "order": 55,
+        "seconds": 290.2,
+        "supply": 36,
+        "time": 1188608
+      },
+      {
+        "cap": 47,
+        "clock": 296,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 58,
+        "seconds": 296.9,
+        "supply": 37,
+        "time": 1216256
+      },
+      {
+        "cap": 47,
+        "clock": 310,
+        "custom": false,
+        "handle": [
+          999,
+          16780079
+        ],
+        "name": "Stalker",
+        "order": 59,
+        "seconds": 310.8,
+        "supply": 39,
+        "time": 1272832
+      },
+      {
+        "cap": 47,
+        "clock": 313,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 60,
+        "seconds": 313.9,
+        "supply": 40,
+        "time": 1285888
+      },
+      {
+        "cap": 47,
+        "clock": 316,
+        "custom": false,
+        "handle": [
+          999,
+          16780079
+        ],
+        "name": "Stalker",
+        "order": 61,
+        "seconds": 316.3,
+        "supply": 42,
+        "time": 1295616
+      },
+      {
+        "cap": 47,
+        "clock": 330,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 64,
+        "seconds": 330.9,
+        "supply": 43,
+        "time": 1355264
+      },
+      {
+        "cap": 47,
+        "clock": 336,
+        "custom": false,
+        "handle": [
+          999,
+          16777307
+        ],
+        "name": "Dark Shrine",
+        "order": 65,
+        "seconds": 336.2,
+        "supply": 43,
+        "time": 1377024
+      },
+      {
+        "cap": 47,
+        "clock": 341,
+        "custom": false,
+        "handle": [
+          999,
+          16780733
+        ],
+        "name": "Dark Pylon",
+        "order": 66,
+        "seconds": 341.7,
+        "supply": 43,
+        "time": 1399552
+      },
+      {
+        "cap": 55,
+        "clock": 359,
+        "custom": false,
+        "handle": [
+          999,
+          16780075
+        ],
+        "name": "Centurion",
+        "order": 69,
+        "seconds": 359.2,
+        "supply": 45,
+        "time": 1471232
+      },
+      {
+        "cap": 55,
+        "clock": 359,
+        "custom": false,
+        "handle": [
+          999,
+          16780075
+        ],
+        "name": "Centurion",
+        "order": 70,
+        "seconds": 359.7,
+        "supply": 47,
+        "time": 1473280
+      },
+      {
+        "cap": 55,
+        "clock": 360,
+        "custom": false,
+        "handle": [
+          999,
+          16780075
+        ],
+        "name": "Centurion",
+        "order": 71,
+        "seconds": 360.1,
+        "supply": 49,
+        "time": 1475072
+      },
+      {
+        "cap": 70,
+        "clock": 374,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 72,
+        "seconds": 374.4,
+        "supply": 50,
+        "time": 1533696
+      },
+      {
+        "cap": 70,
+        "clock": 374,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 73,
+        "seconds": 374.6,
+        "supply": 51,
+        "time": 1534208
+      },
+      {
+        "cap": 70,
+        "clock": 380,
+        "custom": false,
+        "handle": [
+          999,
+          16780063
+        ],
+        "name": "Orbital Assimilator",
+        "order": 74,
+        "seconds": 380.7,
+        "supply": 51,
+        "time": 1559296
+      },
+      {
+        "cap": 70,
+        "clock": 388,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 75,
+        "seconds": 388.5,
+        "supply": 52,
+        "time": 1591296
+      },
+      {
+        "cap": 70,
+        "clock": 391,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 76,
+        "seconds": 391.4,
+        "supply": 53,
+        "time": 1603328
+      },
+      {
+        "cap": 70,
+        "clock": 402,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 77,
+        "seconds": 402.4,
+        "supply": 54,
+        "time": 1648128
+      },
+      {
+        "cap": 70,
+        "clock": 408,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 80,
+        "seconds": 408.4,
+        "supply": 55,
+        "time": 1672704
+      },
+      {
+        "cap": 70,
+        "clock": 415,
+        "custom": false,
+        "handle": [
+          999,
+          33554522
+        ],
+        "name": "Blink",
+        "order": 82,
+        "seconds": 415.1,
+        "supply": 55,
+        "time": 1700096
+      },
+      {
+        "cap": 70,
+        "clock": 416,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 83,
+        "seconds": 416.2,
+        "supply": 56,
+        "time": 1704960
+      },
+      {
+        "cap": 70,
+        "clock": 425,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 86,
+        "seconds": 425.3,
+        "supply": 57,
+        "time": 1742080
+      },
+      {
+        "cap": 70,
+        "clock": 428,
+        "custom": false,
+        "handle": [
+          999,
+          33555462
+        ],
+        "name": "Shadow Fury",
+        "order": 87,
+        "seconds": 428.4,
+        "supply": 57,
+        "time": 1754880
+      },
+      {
+        "cap": 70,
+        "clock": 449,
+        "custom": false,
+        "handle": [
+          999,
+          16780079
+        ],
+        "name": "Stalker",
+        "order": 90,
+        "seconds": 449.4,
+        "supply": 59,
+        "time": 1840640
+      },
+      {
+        "cap": 70,
+        "clock": 452,
+        "custom": false,
+        "handle": [
+          999,
+          16780084
+        ],
+        "name": "Dark Templar",
+        "order": 91,
+        "seconds": 452.6,
+        "supply": 61,
+        "time": 1853952
+      },
+      {
+        "cap": 70,
+        "clock": 453,
+        "custom": false,
+        "handle": [
+          999,
+          16780084
+        ],
+        "name": "Dark Templar",
+        "order": 92,
+        "seconds": 453.1,
+        "supply": 63,
+        "time": 1855744
+      },
+      {
+        "cap": 70,
+        "clock": 458,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 95,
+        "seconds": 458.5,
+        "supply": 64,
+        "time": 1878016
+      },
+      {
+        "cap": 70,
+        "clock": 458,
+        "custom": false,
+        "handle": [
+          999,
+          16777322
+        ],
+        "name": "Probe",
+        "order": 96,
+        "seconds": 458.8,
+        "supply": 65,
+        "time": 1879040
+      },
+      {
+        "cap": 70,
+        "clock": 463,
+        "custom": false,
+        "handle": [
+          999,
+          16780063
+        ],
+        "name": "Orbital Assimilator",
+        "order": 97,
+        "seconds": 463.1,
+        "supply": 65,
+        "time": 1896704
+      },
+      {
+        "cap": 70,
+        "clock": 464,
+        "custom": false,
+        "handle": [
+          999,
+          33555449
+        ],
+        "name": "Darkcoil",
+        "order": 98,
+        "seconds": 464.9,
+        "supply": 65,
+        "time": 1904128
+      },
+      {
+        "cap": 70,
+        "clock": 465,
+        "custom": false,
+        "handle": [
+          999,
+          16777298
+        ],
+        "name": "Pylon",
+        "order": 99,
+        "seconds": 465.4,
+        "supply": 65,
+        "time": 1906432
+      },
+      {
+        "cap": 70,
+        "clock": 466,
+        "custom": false,
+        "handle": [
+          999,
+          16777298
+        ],
+        "name": "Pylon",
+        "order": 100,
+        "seconds": 466.5,
+        "supply": 65,
+        "time": 1910784
+      },
+      {
+        "cap": 70,
+        "clock": 469,
+        "custom": false,
+        "handle": [
+          999,
+          16777298
+        ],
+        "name": "Pylon",
+        "order": 101,
+        "seconds": 469.1,
+        "supply": 65,
+        "time": 1921280
+      }
+    ],
+    "1": [
+      {
+        "cap": 15,
+        "clock": 4,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 0,
+        "seconds": 4.4,
+        "supply": 13,
+        "time": 17920
+      },
+      {
+        "cap": 15,
+        "clock": 21,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 2,
+        "seconds": 21.4,
+        "supply": 14,
+        "time": 87552
+      },
+      {
+        "cap": 15,
+        "clock": 27,
+        "custom": false,
+        "handle": [
+          999,
+          16777256
+        ],
+        "name": "Supply Depot",
+        "order": 5,
+        "seconds": 27.8,
+        "supply": 14,
+        "time": 113664
+      },
+      {
+        "cap": 15,
+        "clock": 38,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 6,
+        "seconds": 38.3,
+        "supply": 15,
+        "time": 156928
+      },
+      {
+        "cap": 15,
+        "clock": 45,
+        "custom": false,
+        "handle": [
+          999,
+          16777257
+        ],
+        "name": "Refinery",
+        "order": 9,
+        "seconds": 45.1,
+        "supply": 15,
+        "time": 184576
+      },
+      {
+        "cap": 23,
+        "clock": 71,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 13,
+        "seconds": 71.4,
+        "supply": 16,
+        "time": 292352
+      },
+      {
+        "cap": 23,
+        "clock": 88,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 16,
+        "seconds": 88.4,
+        "supply": 17,
+        "time": 361984
+      },
+      {
+        "cap": 23,
+        "clock": 92,
+        "custom": false,
+        "handle": [
+          999,
+          16777256
+        ],
+        "name": "Supply Depot",
+        "order": 17,
+        "seconds": 92.0,
+        "supply": 17,
+        "time": 376832
+      },
+      {
+        "cap": 23,
+        "clock": 105,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 21,
+        "seconds": 105.3,
+        "supply": 18,
+        "time": 431360
+      },
+      {
+        "cap": 31,
+        "clock": 122,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 23,
+        "seconds": 122.2,
+        "supply": 19,
+        "time": 500736
+      },
+      {
+        "cap": 31,
+        "clock": 133,
+        "custom": false,
+        "handle": [
+          999,
+          16777256
+        ],
+        "name": "Supply Depot",
+        "order": 25,
+        "seconds": 133.0,
+        "supply": 19,
+        "time": 544768
+      },
+      {
+        "cap": 31,
+        "clock": 138,
+        "custom": false,
+        "handle": [
+          999,
+          16780792
+        ],
+        "name": "Reaper",
+        "order": 27,
+        "seconds": 138.6,
+        "supply": 20,
+        "time": 567552
+      },
+      {
+        "cap": 31,
+        "clock": 139,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 28,
+        "seconds": 139.2,
+        "supply": 21,
+        "time": 570112
+      },
+      {
+        "cap": 31,
+        "clock": 161,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 31,
+        "seconds": 161.3,
+        "supply": 22,
+        "time": 660736
+      },
+      {
+        "cap": 39,
+        "clock": 183,
+        "custom": false,
+        "handle": [
+          999,
+          16780792
+        ],
+        "name": "Reaper",
+        "order": 33,
+        "seconds": 183.7,
+        "supply": 23,
+        "time": 752384
+      },
+      {
+        "cap": 39,
+        "clock": 186,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 34,
+        "seconds": 186.4,
+        "supply": 24,
+        "time": 763392
+      },
+      {
+        "cap": 39,
+        "clock": 198,
+        "custom": false,
+        "handle": [
+          999,
+          16777257
+        ],
+        "name": "Refinery",
+        "order": 37,
+        "seconds": 198.8,
+        "supply": 24,
+        "time": 814336
+      },
+      {
+        "cap": 39,
+        "clock": 205,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 40,
+        "seconds": 205.8,
+        "supply": 25,
+        "time": 843008
+      },
+      {
+        "cap": 39,
+        "clock": 222,
+        "custom": false,
+        "handle": [
+          999,
+          16780805
+        ],
+        "name": "Engineering Bay",
+        "order": 42,
+        "seconds": 222.7,
+        "supply": 25,
+        "time": 912128
+      },
+      {
+        "cap": 39,
+        "clock": 246,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 47,
+        "seconds": 246.1,
+        "supply": 26,
+        "time": 1007872
+      },
+      {
+        "cap": 39,
+        "clock": 263,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 49,
+        "seconds": 263.1,
+        "supply": 29,
+        "time": 1077504
+      },
+      {
+        "cap": 39,
+        "clock": 277,
+        "custom": false,
+        "handle": [
+          999,
+          16780802
+        ],
+        "name": "Command Center",
+        "order": 54,
+        "seconds": 277.1,
+        "supply": 29,
+        "time": 1134848
+      },
+      {
+        "cap": 39,
+        "clock": 295,
+        "custom": false,
+        "handle": [
+          999,
+          16780792
+        ],
+        "name": "Reaper",
+        "order": 56,
+        "seconds": 295.7,
+        "supply": 30,
+        "time": 1211136
+      },
+      {
+        "cap": 39,
+        "clock": 295,
+        "custom": false,
+        "handle": [
+          999,
+          16780792
+        ],
+        "name": "Reaper",
+        "order": 57,
+        "seconds": 295.9,
+        "supply": 31,
+        "time": 1212160
+      },
+      {
+        "cap": 39,
+        "clock": 329,
+        "custom": false,
+        "handle": [
+          999,
+          16780792
+        ],
+        "name": "Reaper",
+        "order": 62,
+        "seconds": 329.9,
+        "supply": 32,
+        "time": 1351424
+      },
+      {
+        "cap": 39,
+        "clock": 330,
+        "custom": false,
+        "handle": [
+          999,
+          16780792
+        ],
+        "name": "Reaper",
+        "order": 63,
+        "seconds": 330.2,
+        "supply": 33,
+        "time": 1352448
+      },
+      {
+        "cap": 39,
+        "clock": 350,
+        "custom": false,
+        "handle": [
+          999,
+          16777256
+        ],
+        "name": "Supply Depot",
+        "order": 67,
+        "seconds": 350.7,
+        "supply": 33,
+        "time": 1436416
+      },
+      {
+        "cap": 39,
+        "clock": 354,
+        "custom": false,
+        "handle": [
+          999,
+          16777256
+        ],
+        "name": "Supply Depot",
+        "order": 68,
+        "seconds": 354.5,
+        "supply": 32,
+        "time": 1452032
+      },
+      {
+        "cap": 70,
+        "clock": 404,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 78,
+        "seconds": 404.6,
+        "supply": 36,
+        "time": 1657088
+      },
+      {
+        "cap": 70,
+        "clock": 404,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 79,
+        "seconds": 404.8,
+        "supply": 37,
+        "time": 1658112
+      },
+      {
+        "cap": 70,
+        "clock": 414,
+        "custom": false,
+        "handle": [
+          999,
+          16777257
+        ],
+        "name": "Refinery",
+        "order": 81,
+        "seconds": 414.2,
+        "supply": 37,
+        "time": 1696768
+      },
+      {
+        "cap": 70,
+        "clock": 424,
+        "custom": false,
+        "handle": [
+          999,
+          16780792
+        ],
+        "name": "Reaper",
+        "order": 84,
+        "seconds": 424.3,
+        "supply": 38,
+        "time": 1737984
+      },
+      {
+        "cap": 70,
+        "clock": 424,
+        "custom": false,
+        "handle": [
+          999,
+          16780792
+        ],
+        "name": "Reaper",
+        "order": 85,
+        "seconds": 424.6,
+        "supply": 39,
+        "time": 1739008
+      },
+      {
+        "cap": 70,
+        "clock": 436,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 88,
+        "seconds": 436.2,
+        "supply": 40,
+        "time": 1786880
+      },
+      {
+        "cap": 70,
+        "clock": 436,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 89,
+        "seconds": 436.4,
+        "supply": 41,
+        "time": 1787648
+      },
+      {
+        "cap": 70,
+        "clock": 458,
+        "custom": false,
+        "handle": [
+          999,
+          16780794
+        ],
+        "name": "Hellbat",
+        "order": 93,
+        "seconds": 458.1,
+        "supply": 43,
+        "time": 1876480
+      },
+      {
+        "cap": 70,
+        "clock": 458,
+        "custom": false,
+        "handle": [
+          999,
+          16780794
+        ],
+        "name": "Hellbat",
+        "order": 94,
+        "seconds": 458.3,
+        "supply": 45,
+        "time": 1877248
+      },
+      {
+        "cap": 70,
+        "clock": 469,
+        "custom": false,
+        "handle": [
+          999,
+          16777267
+        ],
+        "name": "Armory",
+        "order": 102,
+        "seconds": 469.6,
+        "supply": 45,
+        "time": 1923584
+      },
+      {
+        "cap": 70,
+        "clock": 476,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 103,
+        "seconds": 476.9,
+        "supply": 46,
+        "time": 1953536
+      },
+      {
+        "cap": 70,
+        "clock": 480,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 104,
+        "seconds": 480.8,
+        "supply": 47,
+        "time": 1969408
+      },
+      {
+        "cap": 70,
+        "clock": 493,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 105,
+        "seconds": 493.9,
+        "supply": 48,
+        "time": 2023168
+      },
+      {
+        "cap": 70,
+        "clock": 497,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 106,
+        "seconds": 497.8,
+        "supply": 49,
+        "time": 2039040
+      },
+      {
+        "cap": 70,
+        "clock": 499,
+        "custom": false,
+        "handle": [
+          999,
+          16777256
+        ],
+        "name": "Supply Depot",
+        "order": 107,
+        "seconds": 499.4,
+        "supply": 49,
+        "time": 2045440
+      },
+      {
+        "cap": 70,
+        "clock": 510,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 108,
+        "seconds": 510.9,
+        "supply": 50,
+        "time": 2092544
+      },
+      {
+        "cap": 78,
+        "clock": 538,
+        "custom": false,
+        "handle": [
+          999,
+          16777267
+        ],
+        "name": "Armory",
+        "order": 109,
+        "seconds": 538.0,
+        "supply": 50,
+        "time": 2203648
+      },
+      {
+        "cap": 78,
+        "clock": 540,
+        "custom": false,
+        "handle": [
+          999,
+          16780792
+        ],
+        "name": "Reaper",
+        "order": 110,
+        "seconds": 540.3,
+        "supply": 51,
+        "time": 2213120
+      },
+      {
+        "cap": 78,
+        "clock": 540,
+        "custom": false,
+        "handle": [
+          999,
+          16780792
+        ],
+        "name": "Reaper",
+        "order": 111,
+        "seconds": 540.6,
+        "supply": 52,
+        "time": 2214144
+      },
+      {
+        "cap": 78,
+        "clock": 566,
+        "custom": false,
+        "handle": [
+          999,
+          16780792
+        ],
+        "name": "Reaper",
+        "order": 112,
+        "seconds": 566.9,
+        "supply": 61,
+        "time": 2322176
+      },
+      {
+        "cap": 78,
+        "clock": 567,
+        "custom": false,
+        "handle": [
+          999,
+          16780792
+        ],
+        "name": "Reaper",
+        "order": 113,
+        "seconds": 567.1,
+        "supply": 62,
+        "time": 2322688
+      },
+      {
+        "cap": 78,
+        "clock": 580,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 114,
+        "seconds": 580.3,
+        "supply": 63,
+        "time": 2376960
+      },
+      {
+        "cap": 78,
+        "clock": 582,
+        "custom": false,
+        "handle": [
+          999,
+          33555472
+        ],
+        "name": "Terran Vehicle And Ship Weapons Level 1",
+        "order": 115,
+        "seconds": 582.8,
+        "supply": 63,
+        "time": 2386944
+      },
+      {
+        "cap": 78,
+        "clock": 595,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 116,
+        "seconds": 595.4,
+        "supply": 64,
+        "time": 2438912
+      },
+      {
+        "cap": 78,
+        "clock": 597,
+        "custom": false,
+        "handle": [
+          999,
+          16781020
+        ],
+        "name": "SCV",
+        "order": 117,
+        "seconds": 597.3,
+        "supply": 65,
+        "time": 2446592
+      },
+      {
+        "cap": 78,
+        "clock": 602,
+        "custom": false,
+        "handle": [
+          999,
+          16777257
+        ],
+        "name": "Refinery",
+        "order": 118,
+        "seconds": 602.0,
+        "supply": 65,
+        "time": 2465792
+      },
+      {
+        "cap": 78,
+        "clock": 614,
+        "custom": false,
+        "handle": [
+          999,
+          33555475
+        ],
+        "name": "Terran Vehicle And Ship Plating Level 1",
+        "order": 119,
+        "seconds": 614.2,
+        "supply": 65,
+        "time": 2515968
+      },
+      {
+        "cap": 78,
+        "clock": 655,
+        "custom": false,
+        "handle": [
+          999,
+          16780794
+        ],
+        "name": "Hellbat",
+        "order": 120,
+        "seconds": 655.8,
+        "supply": 67,
+        "time": 2685952
+      },
+      {
+        "cap": 78,
+        "clock": 656,
+        "custom": false,
+        "handle": [
+          999,
+          16780794
+        ],
+        "name": "Hellbat",
+        "order": 121,
+        "seconds": 656.0,
+        "supply": 69,
+        "time": 2686976
+      },
+      {
+        "cap": 78,
+        "clock": 687,
+        "custom": false,
+        "handle": [
+          999,
+          16780794
+        ],
+        "name": "Hellbat",
+        "order": 122,
+        "seconds": 687.4,
+        "supply": 73,
+        "time": 2815488
+      },
+      {
+        "cap": 78,
+        "clock": 687,
+        "custom": false,
+        "handle": [
+          999,
+          16780794
+        ],
+        "name": "Hellbat",
+        "order": 123,
+        "seconds": 687.5,
+        "supply": 75,
+        "time": 2816000
+      },
+      {
+        "cap": 78,
+        "clock": 708,
+        "custom": false,
+        "handle": [
+          999,
+          16777256
+        ],
+        "name": "Supply Depot",
+        "order": 124,
+        "seconds": 708.2,
+        "supply": 75,
+        "time": 2900992
+      },
+      {
+        "cap": 78,
+        "clock": 711,
+        "custom": false,
+        "handle": [
+          999,
+          16777256
+        ],
+        "name": "Supply Depot",
+        "order": 125,
+        "seconds": 711.7,
+        "supply": 75,
+        "time": 2915072
+      },
+      {
+        "cap": 94,
+        "clock": 788,
+        "custom": false,
+        "handle": [
+          999,
+          33555473
+        ],
+        "name": "Terran Vehicle And Ship Weapons Level 2",
+        "order": 126,
+        "seconds": 788.1,
+        "supply": 82,
+        "time": 3227904
+      },
+      {
+        "cap": 94,
+        "clock": 788,
+        "custom": false,
+        "handle": [
+          999,
+          33555476
+        ],
+        "name": "Terran Vehicle And Ship Plating Level 2",
+        "order": 127,
+        "seconds": 788.8,
+        "supply": 82,
+        "time": 3230720
+      },
+      {
+        "cap": 94,
+        "clock": 826,
+        "custom": false,
+        "handle": [
+          999,
+          16777268
+        ],
+        "name": "Fusion Core",
+        "order": 128,
+        "seconds": 826.2,
+        "supply": 82,
+        "time": 3384320
+      }
+    ]
+  },
+  "consumedBytes": 219213,
+  "endTime": 1561407948,
+  "events": [
+    {
+      "id": 16780794,
+      "instanceIndex": 7,
+      "maximum": 6094918,
+      "name": "Hellbat",
+      "namespace": 999,
+      "rootIndex": 3,
+      "sampleIndex": 0,
+      "sequence": 93,
+      "slot": 1,
+      "supplyCap": 70,
+      "time": 1876480,
+      "value": 43,
+      "wholeGameSeconds": 458
+    },
+    {
+      "id": 16780794,
+      "instanceIndex": 7,
+      "maximum": 6160454,
+      "name": "Hellbat",
+      "namespace": 999,
+      "rootIndex": 3,
+      "sampleIndex": 1,
+      "sequence": 94,
+      "slot": 1,
+      "supplyCap": 70,
+      "time": 1877248,
+      "value": 45,
+      "wholeGameSeconds": 458
+    },
+    {
+      "id": 16780794,
+      "instanceIndex": 7,
+      "maximum": 7864398,
+      "name": "Hellbat",
+      "namespace": 999,
+      "rootIndex": 3,
+      "sampleIndex": 2,
+      "sequence": 120,
+      "slot": 1,
+      "supplyCap": 78,
+      "time": 2685952,
+      "value": 67,
+      "wholeGameSeconds": 655
+    },
+    {
+      "id": 16780794,
+      "instanceIndex": 7,
+      "maximum": 7929934,
+      "name": "Hellbat",
+      "namespace": 999,
+      "rootIndex": 3,
+      "sampleIndex": 3,
+      "sequence": 121,
+      "slot": 1,
+      "supplyCap": 78,
+      "time": 2686976,
+      "value": 69,
+      "wholeGameSeconds": 656
+    },
+    {
+      "id": 16780794,
+      "instanceIndex": 7,
+      "maximum": 7995470,
+      "name": "Hellbat",
+      "namespace": 999,
+      "rootIndex": 3,
+      "sampleIndex": 4,
+      "sequence": 122,
+      "slot": 1,
+      "supplyCap": 78,
+      "time": 2815488,
+      "value": 73,
+      "wholeGameSeconds": 687
+    },
+    {
+      "id": 16780794,
+      "instanceIndex": 7,
+      "maximum": 8061006,
+      "name": "Hellbat",
+      "namespace": 999,
+      "rootIndex": 3,
+      "sampleIndex": 5,
+      "sequence": 123,
+      "slot": 1,
+      "supplyCap": 78,
+      "time": 2816000,
+      "value": 75,
+      "wholeGameSeconds": 687
+    },
+    {
+      "id": 33555476,
+      "instanceIndex": 8,
+      "maximum": 8323166,
+      "name": "Terran Vehicle And Ship Plating Level 2",
+      "namespace": 999,
+      "rootIndex": 3,
+      "sampleIndex": 0,
+      "sequence": 127,
+      "slot": 1,
+      "supplyCap": 94,
+      "time": 3230720,
+      "value": 82,
+      "wholeGameSeconds": 788
+    },
+    {
+      "id": 16777267,
+      "instanceIndex": 6,
+      "maximum": 6684742,
+      "name": "Armory",
+      "namespace": 999,
+      "rootIndex": 4,
+      "sampleIndex": 0,
+      "sequence": 102,
+      "slot": 1,
+      "supplyCap": 70,
+      "time": 1923584,
+      "value": 45,
+      "wholeGameSeconds": 469
+    },
+    {
+      "id": 16777267,
+      "instanceIndex": 6,
+      "maximum": 7143502,
+      "name": "Armory",
+      "namespace": 999,
+      "rootIndex": 4,
+      "sampleIndex": 1,
+      "sequence": 109,
+      "slot": 1,
+      "supplyCap": 78,
+      "time": 2203648,
+      "value": 50,
+      "wholeGameSeconds": 538
+    },
+    {
+      "id": 33555472,
+      "instanceIndex": 9,
+      "maximum": 7536718,
+      "name": "Terran Vehicle And Ship Weapons Level 1",
+      "namespace": 999,
+      "rootIndex": 4,
+      "sampleIndex": 0,
+      "sequence": 115,
+      "slot": 1,
+      "supplyCap": 78,
+      "time": 2386944,
+      "value": 63,
+      "wholeGameSeconds": 582
+    },
+    {
+      "id": 33555449,
+      "instanceIndex": 0,
+      "maximum": 6422598,
+      "name": "Darkcoil",
+      "namespace": 999,
+      "rootIndex": 6,
+      "sampleIndex": 0,
+      "sequence": 98,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1904128,
+      "value": 65,
+      "wholeGameSeconds": 464
+    },
+    {
+      "id": 33554522,
+      "instanceIndex": 1,
+      "maximum": 5374022,
+      "name": "Blink",
+      "namespace": 999,
+      "rootIndex": 6,
+      "sampleIndex": 0,
+      "sequence": 82,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1700096,
+      "value": 55,
+      "wholeGameSeconds": 415
+    },
+    {
+      "id": 16777310,
+      "instanceIndex": 9,
+      "maximum": 1966111,
+      "name": "Cybernetics Core",
+      "namespace": 999,
+      "rootIndex": 6,
+      "sampleIndex": 0,
+      "sequence": 30,
+      "slot": 0,
+      "supplyCap": 31,
+      "time": 602368,
+      "value": 22,
+      "wholeGameSeconds": 147
+    },
+    {
+      "id": 16780075,
+      "instanceIndex": 3,
+      "maximum": 4522039,
+      "name": "Centurion",
+      "namespace": 999,
+      "rootIndex": 8,
+      "sampleIndex": 0,
+      "sequence": 69,
+      "slot": 0,
+      "supplyCap": 55,
+      "time": 1471232,
+      "value": 45,
+      "wholeGameSeconds": 359
+    },
+    {
+      "id": 16780075,
+      "instanceIndex": 3,
+      "maximum": 4587575,
+      "name": "Centurion",
+      "namespace": 999,
+      "rootIndex": 8,
+      "sampleIndex": 1,
+      "sequence": 70,
+      "slot": 0,
+      "supplyCap": 55,
+      "time": 1473280,
+      "value": 47,
+      "wholeGameSeconds": 359
+    },
+    {
+      "id": 16780075,
+      "instanceIndex": 3,
+      "maximum": 4653111,
+      "name": "Centurion",
+      "namespace": 999,
+      "rootIndex": 8,
+      "sampleIndex": 2,
+      "sequence": 71,
+      "slot": 0,
+      "supplyCap": 55,
+      "time": 1475072,
+      "value": 49,
+      "wholeGameSeconds": 360
+    },
+    {
+      "id": 16780733,
+      "instanceIndex": 4,
+      "maximum": 1179671,
+      "name": "Dark Pylon",
+      "namespace": 999,
+      "rootIndex": 8,
+      "sampleIndex": 0,
+      "sequence": 18,
+      "slot": 0,
+      "supplyCap": 23,
+      "time": 392448,
+      "value": 18,
+      "wholeGameSeconds": 95
+    },
+    {
+      "id": 16780733,
+      "instanceIndex": 4,
+      "maximum": 3014695,
+      "name": "Dark Pylon",
+      "namespace": 999,
+      "rootIndex": 8,
+      "sampleIndex": 1,
+      "sequence": 46,
+      "slot": 0,
+      "supplyCap": 39,
+      "time": 1006848,
+      "value": 29,
+      "wholeGameSeconds": 245
+    },
+    {
+      "id": 16780733,
+      "instanceIndex": 4,
+      "maximum": 4325423,
+      "name": "Dark Pylon",
+      "namespace": 999,
+      "rootIndex": 8,
+      "sampleIndex": 2,
+      "sequence": 66,
+      "slot": 0,
+      "supplyCap": 47,
+      "time": 1399552,
+      "value": 43,
+      "wholeGameSeconds": 341
+    },
+    {
+      "id": 16780792,
+      "instanceIndex": 5,
+      "maximum": 1769503,
+      "name": "Reaper",
+      "namespace": 999,
+      "rootIndex": 8,
+      "sampleIndex": 0,
+      "sequence": 27,
+      "slot": 1,
+      "supplyCap": 31,
+      "time": 567552,
+      "value": 20,
+      "wholeGameSeconds": 138
+    },
+    {
+      "id": 16780792,
+      "instanceIndex": 5,
+      "maximum": 2162727,
+      "name": "Reaper",
+      "namespace": 999,
+      "rootIndex": 8,
+      "sampleIndex": 1,
+      "sequence": 33,
+      "slot": 1,
+      "supplyCap": 39,
+      "time": 752384,
+      "value": 23,
+      "wholeGameSeconds": 183
+    },
+    {
+      "id": 16780792,
+      "instanceIndex": 5,
+      "maximum": 3670055,
+      "name": "Reaper",
+      "namespace": 999,
+      "rootIndex": 8,
+      "sampleIndex": 2,
+      "sequence": 56,
+      "slot": 1,
+      "supplyCap": 39,
+      "time": 1211136,
+      "value": 30,
+      "wholeGameSeconds": 295
+    },
+    {
+      "id": 16780792,
+      "instanceIndex": 5,
+      "maximum": 3735591,
+      "name": "Reaper",
+      "namespace": 999,
+      "rootIndex": 8,
+      "sampleIndex": 3,
+      "sequence": 57,
+      "slot": 1,
+      "supplyCap": 39,
+      "time": 1212160,
+      "value": 31,
+      "wholeGameSeconds": 295
+    },
+    {
+      "id": 16780792,
+      "instanceIndex": 5,
+      "maximum": 4063271,
+      "name": "Reaper",
+      "namespace": 999,
+      "rootIndex": 8,
+      "sampleIndex": 4,
+      "sequence": 62,
+      "slot": 1,
+      "supplyCap": 39,
+      "time": 1351424,
+      "value": 32,
+      "wholeGameSeconds": 329
+    },
+    {
+      "id": 16780792,
+      "instanceIndex": 5,
+      "maximum": 4128807,
+      "name": "Reaper",
+      "namespace": 999,
+      "rootIndex": 8,
+      "sampleIndex": 5,
+      "sequence": 63,
+      "slot": 1,
+      "supplyCap": 39,
+      "time": 1352448,
+      "value": 33,
+      "wholeGameSeconds": 330
+    },
+    {
+      "id": 16780792,
+      "instanceIndex": 5,
+      "maximum": 5505094,
+      "name": "Reaper",
+      "namespace": 999,
+      "rootIndex": 8,
+      "sampleIndex": 6,
+      "sequence": 84,
+      "slot": 1,
+      "supplyCap": 70,
+      "time": 1737984,
+      "value": 38,
+      "wholeGameSeconds": 424
+    },
+    {
+      "id": 16780792,
+      "instanceIndex": 5,
+      "maximum": 5570630,
+      "name": "Reaper",
+      "namespace": 999,
+      "rootIndex": 8,
+      "sampleIndex": 7,
+      "sequence": 85,
+      "slot": 1,
+      "supplyCap": 70,
+      "time": 1739008,
+      "value": 39,
+      "wholeGameSeconds": 424
+    },
+    {
+      "id": 16780792,
+      "instanceIndex": 5,
+      "maximum": 7209038,
+      "name": "Reaper",
+      "namespace": 999,
+      "rootIndex": 8,
+      "sampleIndex": 8,
+      "sequence": 110,
+      "slot": 1,
+      "supplyCap": 78,
+      "time": 2213120,
+      "value": 51,
+      "wholeGameSeconds": 540
+    },
+    {
+      "id": 16780792,
+      "instanceIndex": 5,
+      "maximum": 7274574,
+      "name": "Reaper",
+      "namespace": 999,
+      "rootIndex": 8,
+      "sampleIndex": 9,
+      "sequence": 111,
+      "slot": 1,
+      "supplyCap": 78,
+      "time": 2214144,
+      "value": 52,
+      "wholeGameSeconds": 540
+    },
+    {
+      "id": 16780792,
+      "instanceIndex": 5,
+      "maximum": 7340110,
+      "name": "Reaper",
+      "namespace": 999,
+      "rootIndex": 8,
+      "sampleIndex": 10,
+      "sequence": 112,
+      "slot": 1,
+      "supplyCap": 78,
+      "time": 2322176,
+      "value": 61,
+      "wholeGameSeconds": 566
+    },
+    {
+      "id": 16780792,
+      "instanceIndex": 5,
+      "maximum": 7405646,
+      "name": "Reaper",
+      "namespace": 999,
+      "rootIndex": 8,
+      "sampleIndex": 11,
+      "sequence": 113,
+      "slot": 1,
+      "supplyCap": 78,
+      "time": 2322688,
+      "value": 62,
+      "wholeGameSeconds": 567
+    },
+    {
+      "id": 33554519,
+      "instanceIndex": 2,
+      "maximum": 2359335,
+      "name": "Warp Gate",
+      "namespace": 999,
+      "rootIndex": 9,
+      "sampleIndex": 0,
+      "sequence": 36,
+      "slot": 0,
+      "supplyCap": 39,
+      "time": 812032,
+      "value": 23,
+      "wholeGameSeconds": 198
+    },
+    {
+      "id": 16777298,
+      "instanceIndex": 3,
+      "maximum": 196623,
+      "name": "Pylon",
+      "namespace": 999,
+      "rootIndex": 9,
+      "sampleIndex": 0,
+      "sequence": 3,
+      "slot": 0,
+      "supplyCap": 15,
+      "time": 95488,
+      "value": 13,
+      "wholeGameSeconds": 23
+    },
+    {
+      "id": 16777298,
+      "instanceIndex": 3,
+      "maximum": 2097183,
+      "name": "Pylon",
+      "namespace": 999,
+      "rootIndex": 9,
+      "sampleIndex": 1,
+      "sequence": 32,
+      "slot": 0,
+      "supplyCap": 31,
+      "time": 681216,
+      "value": 22,
+      "wholeGameSeconds": 166
+    },
+    {
+      "id": 16777298,
+      "instanceIndex": 3,
+      "maximum": 6488134,
+      "name": "Pylon",
+      "namespace": 999,
+      "rootIndex": 9,
+      "sampleIndex": 2,
+      "sequence": 99,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1906432,
+      "value": 65,
+      "wholeGameSeconds": 465
+    },
+    {
+      "id": 16777298,
+      "instanceIndex": 3,
+      "maximum": 6553670,
+      "name": "Pylon",
+      "namespace": 999,
+      "rootIndex": 9,
+      "sampleIndex": 3,
+      "sequence": 100,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1910784,
+      "value": 65,
+      "wholeGameSeconds": 466
+    },
+    {
+      "id": 16777298,
+      "instanceIndex": 3,
+      "maximum": 6619206,
+      "name": "Pylon",
+      "namespace": 999,
+      "rootIndex": 9,
+      "sampleIndex": 4,
+      "sequence": 101,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1921280,
+      "value": 65,
+      "wholeGameSeconds": 469
+    },
+    {
+      "id": 16777297,
+      "instanceIndex": 1,
+      "maximum": 3604527,
+      "name": "Nexus",
+      "namespace": 999,
+      "rootIndex": 10,
+      "sampleIndex": 0,
+      "sequence": 55,
+      "slot": 0,
+      "supplyCap": 47,
+      "time": 1188608,
+      "value": 36,
+      "wholeGameSeconds": 290
+    },
+    {
+      "id": 16780802,
+      "instanceIndex": 2,
+      "maximum": 3538983,
+      "name": "Command Center",
+      "namespace": 999,
+      "rootIndex": 10,
+      "sampleIndex": 0,
+      "sequence": 54,
+      "slot": 1,
+      "supplyCap": 39,
+      "time": 1134848,
+      "value": 29,
+      "wholeGameSeconds": 277
+    },
+    {
+      "id": 16780805,
+      "instanceIndex": 5,
+      "maximum": 2752551,
+      "name": "Engineering Bay",
+      "namespace": 999,
+      "rootIndex": 10,
+      "sampleIndex": 0,
+      "sequence": 42,
+      "slot": 1,
+      "supplyCap": 39,
+      "time": 912128,
+      "value": 25,
+      "wholeGameSeconds": 222
+    },
+    {
+      "id": 16777268,
+      "instanceIndex": 6,
+      "maximum": 8388702,
+      "name": "Fusion Core",
+      "namespace": 999,
+      "rootIndex": 10,
+      "sampleIndex": 0,
+      "sequence": 128,
+      "slot": 1,
+      "supplyCap": 94,
+      "time": 3384320,
+      "value": 82,
+      "wholeGameSeconds": 826
+    },
+    {
+      "id": 16780079,
+      "instanceIndex": 2,
+      "maximum": 2490407,
+      "name": "Stalker",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 0,
+      "sequence": 38,
+      "slot": 0,
+      "supplyCap": 39,
+      "time": 817664,
+      "value": 25,
+      "wholeGameSeconds": 199
+    },
+    {
+      "id": 16780079,
+      "instanceIndex": 2,
+      "maximum": 2555943,
+      "name": "Stalker",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 1,
+      "sequence": 39,
+      "slot": 0,
+      "supplyCap": 39,
+      "time": 818176,
+      "value": 27,
+      "wholeGameSeconds": 199
+    },
+    {
+      "id": 16780079,
+      "instanceIndex": 2,
+      "maximum": 3342383,
+      "name": "Stalker",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 2,
+      "sequence": 51,
+      "slot": 0,
+      "supplyCap": 47,
+      "time": 1082112,
+      "value": 33,
+      "wholeGameSeconds": 264
+    },
+    {
+      "id": 16780079,
+      "instanceIndex": 2,
+      "maximum": 3407919,
+      "name": "Stalker",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 3,
+      "sequence": 52,
+      "slot": 0,
+      "supplyCap": 47,
+      "time": 1084416,
+      "value": 35,
+      "wholeGameSeconds": 264
+    },
+    {
+      "id": 16780079,
+      "instanceIndex": 2,
+      "maximum": 3473455,
+      "name": "Stalker",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 4,
+      "sequence": 53,
+      "slot": 0,
+      "supplyCap": 47,
+      "time": 1085184,
+      "value": 37,
+      "wholeGameSeconds": 264
+    },
+    {
+      "id": 16780079,
+      "instanceIndex": 2,
+      "maximum": 3866671,
+      "name": "Stalker",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 5,
+      "sequence": 59,
+      "slot": 0,
+      "supplyCap": 47,
+      "time": 1272832,
+      "value": 39,
+      "wholeGameSeconds": 310
+    },
+    {
+      "id": 16780079,
+      "instanceIndex": 2,
+      "maximum": 3997743,
+      "name": "Stalker",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 6,
+      "sequence": 61,
+      "slot": 0,
+      "supplyCap": 47,
+      "time": 1295616,
+      "value": 42,
+      "wholeGameSeconds": 316
+    },
+    {
+      "id": 16780079,
+      "instanceIndex": 2,
+      "maximum": 5898310,
+      "name": "Stalker",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 7,
+      "sequence": 90,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1840640,
+      "value": 59,
+      "wholeGameSeconds": 449
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 15,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 0,
+      "sequence": 0,
+      "slot": 1,
+      "supplyCap": 15,
+      "time": 17920,
+      "value": 13,
+      "wholeGameSeconds": 4
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 131087,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 1,
+      "sequence": 2,
+      "slot": 1,
+      "supplyCap": 15,
+      "time": 87552,
+      "value": 14,
+      "wholeGameSeconds": 21
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 393231,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 2,
+      "sequence": 6,
+      "slot": 1,
+      "supplyCap": 15,
+      "time": 156928,
+      "value": 15,
+      "wholeGameSeconds": 38
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 851991,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 3,
+      "sequence": 13,
+      "slot": 1,
+      "supplyCap": 23,
+      "time": 292352,
+      "value": 16,
+      "wholeGameSeconds": 71
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 1048599,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 4,
+      "sequence": 16,
+      "slot": 1,
+      "supplyCap": 23,
+      "time": 361984,
+      "value": 17,
+      "wholeGameSeconds": 88
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 1376279,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 5,
+      "sequence": 21,
+      "slot": 1,
+      "supplyCap": 23,
+      "time": 431360,
+      "value": 18,
+      "wholeGameSeconds": 105
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 1507359,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 6,
+      "sequence": 23,
+      "slot": 1,
+      "supplyCap": 31,
+      "time": 500736,
+      "value": 19,
+      "wholeGameSeconds": 122
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 1835039,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 7,
+      "sequence": 28,
+      "slot": 1,
+      "supplyCap": 31,
+      "time": 570112,
+      "value": 21,
+      "wholeGameSeconds": 139
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 2031647,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 8,
+      "sequence": 31,
+      "slot": 1,
+      "supplyCap": 31,
+      "time": 660736,
+      "value": 22,
+      "wholeGameSeconds": 161
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 2228263,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 9,
+      "sequence": 34,
+      "slot": 1,
+      "supplyCap": 39,
+      "time": 763392,
+      "value": 24,
+      "wholeGameSeconds": 186
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 2621479,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 10,
+      "sequence": 40,
+      "slot": 1,
+      "supplyCap": 39,
+      "time": 843008,
+      "value": 25,
+      "wholeGameSeconds": 205
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 3080231,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 11,
+      "sequence": 47,
+      "slot": 1,
+      "supplyCap": 39,
+      "time": 1007872,
+      "value": 26,
+      "wholeGameSeconds": 246
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 3211303,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 12,
+      "sequence": 49,
+      "slot": 1,
+      "supplyCap": 39,
+      "time": 1077504,
+      "value": 29,
+      "wholeGameSeconds": 263
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 5111878,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 13,
+      "sequence": 78,
+      "slot": 1,
+      "supplyCap": 70,
+      "time": 1657088,
+      "value": 36,
+      "wholeGameSeconds": 404
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 5177414,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 14,
+      "sequence": 79,
+      "slot": 1,
+      "supplyCap": 70,
+      "time": 1658112,
+      "value": 37,
+      "wholeGameSeconds": 404
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 5767238,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 15,
+      "sequence": 88,
+      "slot": 1,
+      "supplyCap": 70,
+      "time": 1786880,
+      "value": 40,
+      "wholeGameSeconds": 436
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 5832774,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 16,
+      "sequence": 89,
+      "slot": 1,
+      "supplyCap": 70,
+      "time": 1787648,
+      "value": 41,
+      "wholeGameSeconds": 436
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 6750278,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 17,
+      "sequence": 103,
+      "slot": 1,
+      "supplyCap": 70,
+      "time": 1953536,
+      "value": 46,
+      "wholeGameSeconds": 476
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 6815814,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 18,
+      "sequence": 104,
+      "slot": 1,
+      "supplyCap": 70,
+      "time": 1969408,
+      "value": 47,
+      "wholeGameSeconds": 480
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 6881350,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 19,
+      "sequence": 105,
+      "slot": 1,
+      "supplyCap": 70,
+      "time": 2023168,
+      "value": 48,
+      "wholeGameSeconds": 493
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 6946886,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 20,
+      "sequence": 106,
+      "slot": 1,
+      "supplyCap": 70,
+      "time": 2039040,
+      "value": 49,
+      "wholeGameSeconds": 497
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 7077958,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 21,
+      "sequence": 108,
+      "slot": 1,
+      "supplyCap": 70,
+      "time": 2092544,
+      "value": 50,
+      "wholeGameSeconds": 510
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 7471182,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 22,
+      "sequence": 114,
+      "slot": 1,
+      "supplyCap": 78,
+      "time": 2376960,
+      "value": 63,
+      "wholeGameSeconds": 580
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 7602254,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 23,
+      "sequence": 116,
+      "slot": 1,
+      "supplyCap": 78,
+      "time": 2438912,
+      "value": 64,
+      "wholeGameSeconds": 595
+    },
+    {
+      "id": 16781020,
+      "instanceIndex": 3,
+      "maximum": 7667790,
+      "name": "SCV",
+      "namespace": 999,
+      "rootIndex": 11,
+      "sampleIndex": 24,
+      "sequence": 117,
+      "slot": 1,
+      "supplyCap": 78,
+      "time": 2446592,
+      "value": 65,
+      "wholeGameSeconds": 597
+    },
+    {
+      "id": 16780063,
+      "instanceIndex": 1,
+      "maximum": 524303,
+      "name": "Orbital Assimilator",
+      "namespace": 999,
+      "rootIndex": 12,
+      "sampleIndex": 0,
+      "sequence": 8,
+      "slot": 0,
+      "supplyCap": 15,
+      "time": 175872,
+      "value": 15,
+      "wholeGameSeconds": 42
+    },
+    {
+      "id": 16780063,
+      "instanceIndex": 1,
+      "maximum": 720919,
+      "name": "Orbital Assimilator",
+      "namespace": 999,
+      "rootIndex": 12,
+      "sampleIndex": 1,
+      "sequence": 11,
+      "slot": 0,
+      "supplyCap": 23,
+      "time": 237312,
+      "value": 16,
+      "wholeGameSeconds": 57
+    },
+    {
+      "id": 16780063,
+      "instanceIndex": 1,
+      "maximum": 4849734,
+      "name": "Orbital Assimilator",
+      "namespace": 999,
+      "rootIndex": 12,
+      "sampleIndex": 2,
+      "sequence": 74,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1559296,
+      "value": 51,
+      "wholeGameSeconds": 380
+    },
+    {
+      "id": 16780063,
+      "instanceIndex": 1,
+      "maximum": 6357062,
+      "name": "Orbital Assimilator",
+      "namespace": 999,
+      "rootIndex": 12,
+      "sampleIndex": 3,
+      "sequence": 97,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1896704,
+      "value": 65,
+      "wholeGameSeconds": 463
+    },
+    {
+      "id": 16777303,
+      "instanceIndex": 2,
+      "maximum": 2949159,
+      "name": "Twilight Council",
+      "namespace": 999,
+      "rootIndex": 12,
+      "sampleIndex": 0,
+      "sequence": 45,
+      "slot": 0,
+      "supplyCap": 39,
+      "time": 964608,
+      "value": 29,
+      "wholeGameSeconds": 235
+    },
+    {
+      "id": 33555462,
+      "instanceIndex": 3,
+      "maximum": 5701702,
+      "name": "Shadow Fury",
+      "namespace": 999,
+      "rootIndex": 12,
+      "sampleIndex": 0,
+      "sequence": 87,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1754880,
+      "value": 57,
+      "wholeGameSeconds": 428
+    },
+    {
+      "id": 16777257,
+      "instanceIndex": 1,
+      "maximum": 589839,
+      "name": "Refinery",
+      "namespace": 999,
+      "rootIndex": 13,
+      "sampleIndex": 0,
+      "sequence": 9,
+      "slot": 1,
+      "supplyCap": 15,
+      "time": 184576,
+      "value": 15,
+      "wholeGameSeconds": 45
+    },
+    {
+      "id": 16777257,
+      "instanceIndex": 1,
+      "maximum": 2424871,
+      "name": "Refinery",
+      "namespace": 999,
+      "rootIndex": 13,
+      "sampleIndex": 1,
+      "sequence": 37,
+      "slot": 1,
+      "supplyCap": 39,
+      "time": 814336,
+      "value": 24,
+      "wholeGameSeconds": 198
+    },
+    {
+      "id": 16777257,
+      "instanceIndex": 1,
+      "maximum": 5308486,
+      "name": "Refinery",
+      "namespace": 999,
+      "rootIndex": 13,
+      "sampleIndex": 2,
+      "sequence": 81,
+      "slot": 1,
+      "supplyCap": 70,
+      "time": 1696768,
+      "value": 37,
+      "wholeGameSeconds": 414
+    },
+    {
+      "id": 16777257,
+      "instanceIndex": 1,
+      "maximum": 7733326,
+      "name": "Refinery",
+      "namespace": 999,
+      "rootIndex": 13,
+      "sampleIndex": 3,
+      "sequence": 118,
+      "slot": 1,
+      "supplyCap": 78,
+      "time": 2465792,
+      "value": 65,
+      "wholeGameSeconds": 602
+    },
+    {
+      "id": 33555475,
+      "instanceIndex": 2,
+      "maximum": 7798862,
+      "name": "Terran Vehicle And Ship Plating Level 1",
+      "namespace": 999,
+      "rootIndex": 13,
+      "sampleIndex": 0,
+      "sequence": 119,
+      "slot": 1,
+      "supplyCap": 78,
+      "time": 2515968,
+      "value": 65,
+      "wholeGameSeconds": 614
+    },
+    {
+      "id": 16777256,
+      "instanceIndex": 0,
+      "maximum": 327695,
+      "name": "Supply Depot",
+      "namespace": 999,
+      "rootIndex": 14,
+      "sampleIndex": 0,
+      "sequence": 5,
+      "slot": 1,
+      "supplyCap": 15,
+      "time": 113664,
+      "value": 14,
+      "wholeGameSeconds": 27
+    },
+    {
+      "id": 16777256,
+      "instanceIndex": 0,
+      "maximum": 1114135,
+      "name": "Supply Depot",
+      "namespace": 999,
+      "rootIndex": 14,
+      "sampleIndex": 1,
+      "sequence": 17,
+      "slot": 1,
+      "supplyCap": 23,
+      "time": 376832,
+      "value": 17,
+      "wholeGameSeconds": 92
+    },
+    {
+      "id": 16777256,
+      "instanceIndex": 0,
+      "maximum": 1638431,
+      "name": "Supply Depot",
+      "namespace": 999,
+      "rootIndex": 14,
+      "sampleIndex": 2,
+      "sequence": 25,
+      "slot": 1,
+      "supplyCap": 31,
+      "time": 544768,
+      "value": 19,
+      "wholeGameSeconds": 133
+    },
+    {
+      "id": 16777256,
+      "instanceIndex": 0,
+      "maximum": 4390951,
+      "name": "Supply Depot",
+      "namespace": 999,
+      "rootIndex": 14,
+      "sampleIndex": 3,
+      "sequence": 67,
+      "slot": 1,
+      "supplyCap": 39,
+      "time": 1436416,
+      "value": 33,
+      "wholeGameSeconds": 350
+    },
+    {
+      "id": 16777256,
+      "instanceIndex": 0,
+      "maximum": 4456487,
+      "name": "Supply Depot",
+      "namespace": 999,
+      "rootIndex": 14,
+      "sampleIndex": 4,
+      "sequence": 68,
+      "slot": 1,
+      "supplyCap": 39,
+      "time": 1452032,
+      "value": 32,
+      "wholeGameSeconds": 354
+    },
+    {
+      "id": 16777256,
+      "instanceIndex": 0,
+      "maximum": 7012422,
+      "name": "Supply Depot",
+      "namespace": 999,
+      "rootIndex": 14,
+      "sampleIndex": 5,
+      "sequence": 107,
+      "slot": 1,
+      "supplyCap": 70,
+      "time": 2045440,
+      "value": 49,
+      "wholeGameSeconds": 499
+    },
+    {
+      "id": 16777256,
+      "instanceIndex": 0,
+      "maximum": 8126542,
+      "name": "Supply Depot",
+      "namespace": 999,
+      "rootIndex": 14,
+      "sampleIndex": 6,
+      "sequence": 124,
+      "slot": 1,
+      "supplyCap": 78,
+      "time": 2900992,
+      "value": 75,
+      "wholeGameSeconds": 708
+    },
+    {
+      "id": 16777256,
+      "instanceIndex": 0,
+      "maximum": 8192078,
+      "name": "Supply Depot",
+      "namespace": 999,
+      "rootIndex": 14,
+      "sampleIndex": 7,
+      "sequence": 125,
+      "slot": 1,
+      "supplyCap": 78,
+      "time": 2915072,
+      "value": 75,
+      "wholeGameSeconds": 711
+    },
+    {
+      "id": 16777307,
+      "instanceIndex": 5,
+      "maximum": 4259887,
+      "name": "Dark Shrine",
+      "namespace": 999,
+      "rootIndex": 14,
+      "sampleIndex": 0,
+      "sequence": 65,
+      "slot": 0,
+      "supplyCap": 47,
+      "time": 1377024,
+      "value": 43,
+      "wholeGameSeconds": 336
+    },
+    {
+      "id": 16777300,
+      "instanceIndex": 3,
+      "maximum": 917527,
+      "name": "Gateway",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 0,
+      "sequence": 14,
+      "slot": 0,
+      "supplyCap": 23,
+      "time": 315136,
+      "value": 17,
+      "wholeGameSeconds": 76
+    },
+    {
+      "id": 16777300,
+      "instanceIndex": 3,
+      "maximum": 1310751,
+      "name": "Gateway",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 1,
+      "sequence": 20,
+      "slot": 0,
+      "supplyCap": 31,
+      "time": 425728,
+      "value": 19,
+      "wholeGameSeconds": 103
+    },
+    {
+      "id": 16777300,
+      "instanceIndex": 3,
+      "maximum": 1900575,
+      "name": "Gateway",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 2,
+      "sequence": 29,
+      "slot": 0,
+      "supplyCap": 31,
+      "time": 578816,
+      "value": 22,
+      "wholeGameSeconds": 141
+    },
+    {
+      "id": 16777300,
+      "instanceIndex": 3,
+      "maximum": 2883623,
+      "name": "Gateway",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 3,
+      "sequence": 44,
+      "slot": 0,
+      "supplyCap": 39,
+      "time": 945920,
+      "value": 29,
+      "wholeGameSeconds": 230
+    },
+    {
+      "id": 33555473,
+      "instanceIndex": 4,
+      "maximum": 8257630,
+      "name": "Terran Vehicle And Ship Weapons Level 2",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 0,
+      "sequence": 126,
+      "slot": 1,
+      "supplyCap": 94,
+      "time": 3227904,
+      "value": 82,
+      "wholeGameSeconds": 788
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 65551,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 0,
+      "sequence": 1,
+      "slot": 0,
+      "supplyCap": 15,
+      "time": 46080,
+      "value": 13,
+      "wholeGameSeconds": 11
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 262159,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 1,
+      "sequence": 4,
+      "slot": 0,
+      "supplyCap": 15,
+      "time": 105472,
+      "value": 14,
+      "wholeGameSeconds": 25
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 458767,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 2,
+      "sequence": 7,
+      "slot": 0,
+      "supplyCap": 15,
+      "time": 162560,
+      "value": 15,
+      "wholeGameSeconds": 39
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 655383,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 3,
+      "sequence": 10,
+      "slot": 0,
+      "supplyCap": 23,
+      "time": 219392,
+      "value": 16,
+      "wholeGameSeconds": 53
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 786455,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 4,
+      "sequence": 12,
+      "slot": 0,
+      "supplyCap": 23,
+      "time": 276224,
+      "value": 17,
+      "wholeGameSeconds": 67
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 983063,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 5,
+      "sequence": 15,
+      "slot": 0,
+      "supplyCap": 23,
+      "time": 336384,
+      "value": 18,
+      "wholeGameSeconds": 82
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 1245207,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 6,
+      "sequence": 19,
+      "slot": 0,
+      "supplyCap": 23,
+      "time": 393472,
+      "value": 19,
+      "wholeGameSeconds": 96
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 1441823,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 7,
+      "sequence": 22,
+      "slot": 0,
+      "supplyCap": 31,
+      "time": 450304,
+      "value": 20,
+      "wholeGameSeconds": 109
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 1572895,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 8,
+      "sequence": 24,
+      "slot": 0,
+      "supplyCap": 31,
+      "time": 507136,
+      "value": 21,
+      "wholeGameSeconds": 123
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 1703967,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 9,
+      "sequence": 26,
+      "slot": 0,
+      "supplyCap": 31,
+      "time": 563968,
+      "value": 22,
+      "wholeGameSeconds": 137
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 2293799,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 10,
+      "sequence": 35,
+      "slot": 0,
+      "supplyCap": 39,
+      "time": 799232,
+      "value": 23,
+      "wholeGameSeconds": 195
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 2687015,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 11,
+      "sequence": 41,
+      "slot": 0,
+      "supplyCap": 39,
+      "time": 873728,
+      "value": 28,
+      "wholeGameSeconds": 213
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 2818087,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 12,
+      "sequence": 43,
+      "slot": 0,
+      "supplyCap": 39,
+      "time": 943360,
+      "value": 29,
+      "wholeGameSeconds": 230
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 3145767,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 13,
+      "sequence": 48,
+      "slot": 0,
+      "supplyCap": 39,
+      "time": 1012736,
+      "value": 30,
+      "wholeGameSeconds": 247
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 3801135,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 14,
+      "sequence": 58,
+      "slot": 0,
+      "supplyCap": 47,
+      "time": 1216256,
+      "value": 37,
+      "wholeGameSeconds": 296
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 3932207,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 15,
+      "sequence": 60,
+      "slot": 0,
+      "supplyCap": 47,
+      "time": 1285888,
+      "value": 40,
+      "wholeGameSeconds": 313
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 4194351,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 16,
+      "sequence": 64,
+      "slot": 0,
+      "supplyCap": 47,
+      "time": 1355264,
+      "value": 43,
+      "wholeGameSeconds": 330
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 4718662,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 17,
+      "sequence": 72,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1533696,
+      "value": 50,
+      "wholeGameSeconds": 374
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 4784198,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 18,
+      "sequence": 73,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1534208,
+      "value": 51,
+      "wholeGameSeconds": 374
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 4915270,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 19,
+      "sequence": 75,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1591296,
+      "value": 52,
+      "wholeGameSeconds": 388
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 4980806,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 20,
+      "sequence": 76,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1603328,
+      "value": 53,
+      "wholeGameSeconds": 391
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 5046342,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 21,
+      "sequence": 77,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1648128,
+      "value": 54,
+      "wholeGameSeconds": 402
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 5242950,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 22,
+      "sequence": 80,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1672704,
+      "value": 55,
+      "wholeGameSeconds": 408
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 5439558,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 23,
+      "sequence": 83,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1704960,
+      "value": 56,
+      "wholeGameSeconds": 416
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 5636166,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 24,
+      "sequence": 86,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1742080,
+      "value": 57,
+      "wholeGameSeconds": 425
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 6225990,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 25,
+      "sequence": 95,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1878016,
+      "value": 64,
+      "wholeGameSeconds": 458
+    },
+    {
+      "id": 16777322,
+      "instanceIndex": 5,
+      "maximum": 6291526,
+      "name": "Probe",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 26,
+      "sequence": 96,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1879040,
+      "value": 65,
+      "wholeGameSeconds": 458
+    },
+    {
+      "id": 16780084,
+      "instanceIndex": 6,
+      "maximum": 5963846,
+      "name": "Dark Templar",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 0,
+      "sequence": 91,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1853952,
+      "value": 61,
+      "wholeGameSeconds": 452
+    },
+    {
+      "id": 16780084,
+      "instanceIndex": 6,
+      "maximum": 6029382,
+      "name": "Dark Templar",
+      "namespace": 999,
+      "rootIndex": 15,
+      "sampleIndex": 1,
+      "sequence": 92,
+      "slot": 0,
+      "supplyCap": 70,
+      "time": 1855744,
+      "value": 63,
+      "wholeGameSeconds": 453
+    }
+  ],
+  "independentReference": "382b19359d9031ffbc1efe3cda211c8a91fabd09",
+  "inflatedBytes": 219213,
+  "inflatedSha256": "4caab0f5e2e16438377723415733d481c0a4ecb7b0b083d322d7b3e73688788c",
+  "map": "Oblivion Express",
+  "roots": [
+    {
+      "end": 99569,
+      "offset": 0,
+      "type": "Battlenet::S2Game::Summary::Data"
+    },
+    {
+      "end": 204772,
+      "offset": 99569,
+      "type": "Battlenet::Result::DefinitionListContainer"
+    },
+    {
+      "end": 205026,
+      "offset": 204772,
+      "type": "Battlenet::Result::PlayerListContainer"
+    },
+    {
+      "end": 205847,
+      "offset": 205026,
+      "type": "Battlenet::Result::InstanceListContainer"
+    },
+    {
+      "end": 207389,
+      "offset": 205847,
+      "type": "Battlenet::Result::InstanceListContainer"
+    },
+    {
+      "end": 208908,
+      "offset": 207389,
+      "type": "Battlenet::Result::InstanceListContainer"
+    },
+    {
+      "end": 209632,
+      "offset": 208908,
+      "type": "Battlenet::Result::InstanceListContainer"
+    },
+    {
+      "end": 210363,
+      "offset": 209632,
+      "type": "Battlenet::Result::InstanceListContainer"
+    },
+    {
+      "end": 211360,
+      "offset": 210363,
+      "type": "Battlenet::Result::InstanceListContainer"
+    },
+    {
+      "end": 212154,
+      "offset": 211360,
+      "type": "Battlenet::Result::InstanceListContainer"
+    },
+    {
+      "end": 212872,
+      "offset": 212154,
+      "type": "Battlenet::Result::InstanceListContainer"
+    },
+    {
+      "end": 214156,
+      "offset": 212872,
+      "type": "Battlenet::Result::InstanceListContainer"
+    },
+    {
+      "end": 215737,
+      "offset": 214156,
+      "type": "Battlenet::Result::InstanceListContainer"
+    },
+    {
+      "end": 216489,
+      "offset": 215737,
+      "type": "Battlenet::Result::InstanceListContainer"
+    },
+    {
+      "end": 217344,
+      "offset": 216489,
+      "type": "Battlenet::Result::InstanceListContainer"
+    },
+    {
+      "end": 219208,
+      "offset": 217344,
+      "type": "Battlenet::Result::InstanceListContainer"
+    },
+    {
+      "end": 219213,
+      "offset": 219208,
+      "type": "Battlenet::Result::InstanceListContainer"
+    }
+  ],
+  "schemaReference": "47a4ad3951e36a66ecd78c12b98e0fd24a61e49f"
+}

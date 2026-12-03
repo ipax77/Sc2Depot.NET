@@ -101,3 +101,15 @@ fixture. See [provenance](../../samples/localization/README.md) and
 separately from the unchanged original baselines. `--update` explicitly replaces
 only `samples/views/expected.json`; normal runs write actual output under ignored
 `artifacts/reference`. It never downloads data or modifies upstream tooling.
+
+### Real build-order completion
+
+`verify_views.py` also invokes `verify_build_order.py`: the unchanged public
+sc2reader Oblivion Express fixture, four additional hash-verified S2ML files,
+17 matching root boundaries, both schema-reference roundtrips, and all 128 events
+compared against sc2reader's independently pinned decoder and original semantic
+method. No installed sc2reader package is required. The original five fixtures
+and S08 synthetic expectations are unchanged. Run the independent check directly
+with `python -B tools/reference/verify_build_order.py`; its explicit `--update`
+regenerates only `samples/build-order/{structure,expected}.json` after all checks
+pass. See [provenance and scope](../../samples/build-order/README.md).

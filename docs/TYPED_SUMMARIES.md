@@ -153,9 +153,10 @@ map-entry codes, missing fields, unsigned extremes, raw clocks, and unknown
 recursive data. Stream tests cover short reads, current position, EOF, failures,
 ownership, compressed limits, and every public decoder-limit setting.
 
-This establishes structural field projection for the current corpus. Real
-observer, historical, melee, and co-op coverage is still missing. S07 now provides
+This establishes structural field projection for the current corpus. S08 adds
+a real 2019 co-op summary and independent checks of all 128 build events. Real
+observer/melee and broader historical coverage are still missing. S07 provides
 [statistic association and every raw sample](STATISTICS.md); S08 provides
-[caller-supplied localization and richer views](LOCALIZATION_AND_VIEWS.md), with real
-build-order validation still outstanding. No Direct Strike commander interpretation, inferred display
+[caller-supplied localization and richer views](LOCALIZATION_AND_VIEWS.md).
+No Direct Strike commander interpretation, inferred display
 names, teams inferred from lobby attributes, or semantic JSON export is promised.

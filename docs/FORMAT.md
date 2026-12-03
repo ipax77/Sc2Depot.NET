@@ -137,5 +137,6 @@ decoding with exact input consumption, and byte-identical raw/named-JSON roundtr
 for all five samples. Reference semantic views are saved under `samples/reference`.
 Complete C# trees now match all five preserved structural references, root spans,
 and exact consumption. S08 adds [real localization evidence and richer views](LOCALIZATION_AND_VIEWS.md).
-Independent real-game build-order validation remains outstanding.
+All 128 build events in a preserved 2019 co-op summary now agree with independent
+sc2reader decoding and semantics; see [real-fixture evidence](../samples/build-order/README.md).
 See [reference setup](../tools/reference/README.md).
