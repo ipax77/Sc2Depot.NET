@@ -8,9 +8,12 @@ production integration.
 
 - Confirm whether the desired contribution is a reusable BSN decoder plus S2GS
   interpretation, or a narrower library. Identify any existing C# components.
-- Confirm supported .NET versions, package ownership, naming and license.
+- Confirm whether the locally chosen .NET 10 target, package name and MIT license
+  fit Talv's integration needs; the local maintainer's release choices are recorded
+  in [release readiness](RELEASE_READINESS.md).
 - Request representative melee, co-op, observer and older-build fixtures, with
-  expected output and relevant S2ML files. Our five fixtures are Direct Strike.
+  expected output and relevant S2ML files. The seven-file corpus includes five
+  Direct Strike inputs, one co-op game, and one historical melee/observer game.
 - Clarify current Direct Strike collection enablement/author approval, archive
   access, raw-file retention and any planned mirror. Raw downloads by hash are
   already verified, so the original binary-access blocker is resolved.
@@ -24,7 +27,8 @@ production integration.
 - Released API compatibility policy. The initial S06 [public contract](TYPED_SUMMARIES.md)
   exposes typed views and lossless raw access, keeps streams caller-owned, and
   preserves unknown values. Schema bounds remain optional and resource limits
-  mandatory; a long-term release compatibility promise is not yet established.
+  mandatory. S09 defines the [preview policy](RELEASE_READINESS.md); a stable 1.0
+  compatibility promise and publication decision remain separate.
   S08 provides caller-supplied localization and optional richer views, validated
   against a real co-op build-order fixture and independent sc2reader sources.
 - Which clock units Direct Strike actually records, and how its commander and
@@ -37,8 +41,9 @@ production integration.
 The checked-in files establish container/depot behavior in US and EU and cover
 different Direct Strike variants/versions. S08 adds eight hash-verified S2ML files,
 real localized score/graph checks, and a 2019 Oblivion Express co-op summary with
-all 128 build events independently checked. Real observer/melee and broader
-historical/co-op coverage are still missing; corruption and build-order edge
+all 128 build events independently checked. S09 adds a real 2012 WoL-era
+melee/observer summary with six Watcher roles and 128 events, including repeated
+instances. Broader historical/co-op/melee coverage is still missing; corruption and build-order edge
 behavior have synthetic tests. Pinned Python
 structural and semantic outputs are now included in `samples/reference`, with exact
 input consumption and raw/named-JSON roundtrips verified. Two matching PAX SC2Replay files are included;

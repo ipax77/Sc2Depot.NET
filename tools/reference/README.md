@@ -113,3 +113,13 @@ and S08 synthetic expectations are unchanged. Run the independent check directly
 with `python -B tools/reference/verify_build_order.py`; its explicit `--update`
 regenerates only `samples/build-order/{structure,expected}.json` after all checks
 pass. See [provenance and scope](../../samples/build-order/README.md).
+
+## S09 historical melee and observer evidence
+
+Run `python -B tools/reference/verify_release_fixture.py` for the additional
+unchanged sc2reader WoL-era summary: nine roots, six real Watcher roles, both
+schema roundtrips, and 128 build events checked against the independent wire
+decoder. The preserved expectations record every source position and separately
+record the lossy 96-event semantic view, which overwrites a repeated instance.
+Only explicit `--update` replaces `samples/release-readiness/{structure,expected}.json`.
+See [provenance and limitations](../../samples/release-readiness/README.md).

@@ -1,0 +1,84 @@
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text.Json;
+using Sc2GameSummary;
+
+if (args.Length != 3)
+{
+    throw new ArgumentException("Expected fixture directory, schema hash, and schema-license hash.");
+}
+
+string fixtures = Path.GetFullPath(args[0]);
+Assembly assembly = typeof(GameSummary).Assembly;
+Require(assembly.GetExportedTypes().All(type => type.Namespace == "Sc2GameSummary"), "Unexpected public implementation namespace.");
+string[] resources = assembly.GetManifestResourceNames();
+Require(resources.Length == 2, "Unexpected embedded resource inventory.");
+CheckResource("Sc2GameSummary.Schema96921.json", args[1]);
+CheckResource("Sc2GameSummary.SchemaLicense.txt", args[2]);
+
+using JsonDocument manifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(fixtures, "manifest.json")));
+int summaries = 0;
+foreach (JsonElement entry in manifest.RootElement.GetProperty("samples").EnumerateArray())
+{
+    byte[] bytes = File.ReadAllBytes(Path.Combine(fixtures, entry.GetProperty("file").GetString()!));
+    GameSummary result = GameSummaryParser.Parse(bytes);
+    Require(result.Roots.Count == 15 && result.Statistics.Definitions.Count == 643, "Direct Strike parsing failed.");
+    using MemoryStream stream = new(bytes);
+    Require(GameSummaryParser.Parse(stream).ConsumedBytes == result.ConsumedBytes && stream.CanRead, "Stream API/ownership failed.");
+    summaries++;
+}
+
+string realDirectory = Path.Combine(fixtures, "build-order");
+using JsonDocument realManifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(realDirectory, "manifest.json")));
+GameSummary coop = GameSummaryParser.Parse(File.ReadAllBytes(Path.Combine(realDirectory, realManifest.RootElement.GetProperty("file").GetString()!)));
+Dictionary<string, S2mlStringTable> tables = [];
+foreach (JsonElement entry in realManifest.RootElement.GetProperty("stringFiles").EnumerateArray())
+{
+    using FileStream stream = File.OpenRead(Path.Combine(realDirectory, entry.GetProperty("file").GetString()!));
+    tables.Add(entry.GetProperty("sha256").GetString()!, S2mlStringTable.Parse(stream));
+    Require(stream.CanRead, "S2ML stream was closed.");
+}
+
+SummaryStringReference mapReference = coop.MapNameReference ?? throw new InvalidDataException("Missing map reference.");
+SummaryLocalizedString title = coop.Localization.Resolve(mapReference, [new(0x656E5553)], file => tables.GetValueOrDefault(file.Sha256!));
+Require(title.Text == "Oblivion Express", "Packaged localization failed.");
+SummaryStatisticViews views = coop.Statistics.CreateViews();
+Require(views.BuildOrders.Count == 2 && views.BuildOrders.Sum(build => build.Entries.Count) == 128, "Packaged build-order views failed.");
+Require(views.BuildOrders[0].OrderedEntries[0].WholeGameSeconds == 11, "Packaged build-order clock failed.");
+summaries++;
+
+string historicalDirectory = Path.Combine(fixtures, "release-readiness");
+using JsonDocument historicalManifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(historicalDirectory, "manifest.json")));
+GameSummary historical = GameSummaryParser.Parse(File.ReadAllBytes(Path.Combine(historicalDirectory, historicalManifest.RootElement.GetProperty("file").GetString()!)));
+Require(historical.Roots.Count == 9 && historical.Players.Count(player => player.Role?.Name == "Watcher") == 6, "Packaged historical/observer parsing failed.");
+SummaryStatisticViews historicalViews = historical.Statistics.CreateViews();
+Require(historicalViews.BuildOrders.Select(build => build.Slot).SequenceEqual([10, 11]), "Historical slots were renumbered.");
+Require(historicalViews.BuildOrders.All(build => build.Entries.Count == 64), "Historical repeated instances were lost.");
+summaries++;
+
+try
+{
+    _ = GameSummaryParser.Parse(new byte[] { 0 });
+    throw new InvalidOperationException("Malformed data was accepted.");
+}
+catch (InvalidDataException)
+{
+    // The documented package error contract is observable by an ordinary consumer.
+}
+
+Console.WriteLine($"Packed consumer passed: {summaries} real summaries, six observer roles, 128 co-op and 128 historical build events, embedded schema/licenses, and stream ownership.");
+Console.WriteLine($"Loaded package assembly: {assembly.Location}");
+
+static void Require(bool condition, string message)
+{
+    if (!condition)
+    {
+        throw new InvalidDataException(message);
+    }
+}
+
+void CheckResource(string name, string expectedHash)
+{
+    using Stream stream = assembly.GetManifestResourceStream(name) ?? throw new InvalidDataException("Missing embedded resource: " + name);
+    Require(Convert.ToHexStringLower(SHA256.HashData(stream)) == expectedHash, "Embedded content differs: " + name);
+}

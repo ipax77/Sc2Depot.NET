@@ -1,0 +1,122 @@
+# Release readiness: 0.1.0-preview.1
+
+## Agreed identity and policy
+
+On 3 December 2026 the maintainer approved package ID `Sc2GameSummary`, initial
+version `0.1.0-preview.1`, author/maintainer `ipax77`, local/CI package validation,
+and manual publication only after a separate release decision. The project is
+MIT-licensed and targets .NET 10. This does not claim endorsement or ownership
+by Talv, sc2arcade, Blizzard, or sc2reader's authors.
+
+This is a preview API. Later preview versions may change signatures and behavior;
+changes must be described in release notes. Do not silently replace an already
+published package version. Stable 1.0 compatibility is not promised by this
+candidate; decide the stable compatibility contract before a 1.0 release.
+No package has been published by this validation work. A configured `Authors`
+field is metadata, not proof of control of a NuGet.org account/package ID.
+
+There is no configured Git remote in this checkout, so no repository URL or
+Source Link URL is fabricated. Before publication, confirm the canonical source
+repository and registry owner, supply accurate repository metadata, review the
+candidate and hosted CI results, choose the publication channel, then obtain the
+separate publication decision. The repository has no automatic push workflow.
+
+## Public API and documentation review
+
+Reviewed the public surface and documented contracts for the initial preview:
+
+| Surface | Review result |
+| --- | --- |
+| `GameSummaryParser`, `GameSummaryParseOptions` | Both byte/stream overloads share limits; ownership, argument errors, malformed-data errors, synchronous I/O and lenient/strict policy documented |
+| `GameSummary`, map/player/toon/instance/reference models | Nullable absence and raw clocks/IDs preserved; no identity joins or slot compaction; model construction remains internal |
+| `SummaryValue`, FourCC, enum/variant/field records | Complete raw access retained; collections are read-only; memory belongs to the result and must not be mutated through low-level APIs; repeated raw access allocates wrappers |
+| Statistic definitions/instances/series/samples and keys | Complete namespace/ID matching, duplicate definitions/instances, all sample positions and unknowns retained |
+| `SummaryLocalization`, locale/file/result models, `S2mlStringTable` | Caller-controlled resolution, no hidden I/O/cache, explicit provenance/fallback, bounded XML, single entity decoding and caller-owned streams documented |
+| Groups, graph selections, build orders | Optional view construction; no recursive group expansion; raw/source and ordered lists distinct; interpretation and evidence limits documented |
+| Assembly surface and dependencies | Public types are confined to `Sc2GameSummary`; schema/decoder/container implementation stays internal; no third-party runtime NuGet dependencies |
+
+No signature or runtime behavior changes were needed for this review. The
+expanded real observer fixture checks zero-payload Null choices and original
+slots through both public entry points. It also checks all 128 historical build
+events and their original sample positions: the pinned semantic reference drops
+32 events when it overwrites a repeated statistic instance, while the complete
+schema tree, independent wire decoder, and library preserve both instances.
+The packed consumer compiles as an
+ordinary assembly without access to internals and exercises the shipped APIs.
+The package includes XML API documentation and the detailed API/support contracts.
+
+## Performance review
+
+The retained full tree deliberately prioritizes fidelity. Existing measurements
+show about 19.53–19.55 MiB cumulative managed allocations per Direct Strike parse,
+19.88–19.90 MiB with richer views, and about 23,987.93 KiB for the real co-op parse
+plus views. Constructing only the co-op views measured 792.13 KiB / 512.5 µs.
+These are allocation totals per operation, not retained size or process peak RAM.
+
+ShortRun timing variation, including large variation in unchanged controls,
+prevents useful regression thresholds or throughput guarantees. The current
+costs are documented for the preview; callers should bound input and concurrency,
+retain views they reuse, and measure their own workload. Input/node budgets do
+not promise a fixed process-memory ceiling. Before promising production throughput
+or stable performance thresholds, use longer controlled runs across representative
+workloads. No parser path changed in S09, so existing benchmarks remain the review
+baseline; the packed-consumer smoke check is correctness validation, not a timing
+measurement. See `BENCHMARKS.md` for exact runs and limitations.
+
+## Package and legal-content checks
+
+The generated `.nuspec` must identify `Sc2GameSummary` / `0.1.0-preview.1` /
+`ipax77`, declare SPDX `MIT`, point to the packaged README, and declare no runtime
+package dependencies. The archive allowlist includes the net10.0 DLL and XML
+documentation, README, project license, runtime notices, unchanged schema license,
+and reviewed documentation. Game-data fixtures, Python scripts, test/benchmark
+binaries, and executable build hooks are excluded.
+
+The package smoke check compares project/schema license and runtime notice bytes
+with their repository originals. Its consumer verifies both embedded schema and
+embedded license against SHA-256s of the pinned source files. The repository's
+broader third-party notice additionally records development-only sources and
+fixture provenance. The package does not relicense third-party game data.
+
+## Reproducible validation
+
+From the repository root, with the selected SDK and restored development packages:
+
+```powershell
+dotnet restore Sc2GameSummary.slnx
+dotnet build Sc2GameSummary.slnx -c Release --no-restore
+dotnet format Sc2GameSummary.slnx --verify-no-changes --no-restore
+dotnet test Sc2GameSummary.slnx -c Release --no-build
+pwsh -NoProfile -File tools/package-smoke/verify.ps1
+python -B tools/reference/run.py
+python -B tools/reference/verify_views.py
+python -B tools/reference/verify_release_fixture.py
+```
+
+The smoke script packs the validated Release build into a fresh ignored directory
+under `artifacts/package-smoke`, verifies the archive, and copies a standalone
+consumer project there. A fresh package cache and explicit local-only NuGet
+configuration ensure restore uses the package just built; the cached `.nupkg`
+hash is checked against it. The consumer has exactly one PackageReference and no
+ProjectReference, builds with the shared quality baseline, and runs all seven
+real summaries, localization/build views, real observers, stream ownership, and
+malformed-input behavior. Python reference validation is separate from the .NET
+and package-consumer checks. CI runs both kinds of check; package publishing is
+deliberately not a CI action.
+
+## Local validation result — 3 December 2026
+
+Windows, .NET SDK 10.0.403, Python 3.13.2:
+
+- Release solution build: zero warnings or errors; formatting verification passed.
+- MSTest: 226 passed, zero failed or skipped, including both public input paths
+  for the new historical observer/repeated-instance fixture.
+- Original Python reference: four self-tests and all 11 preserved outputs passed.
+  Localization, independent co-op verification, and the historical fixture's
+  full roundtrips and independent sample checks also passed without regeneration.
+- Package metadata/content/license checks passed. Fresh local-only restore and
+  consumer build passed with zero warnings/errors; the consumer ran all seven
+  summaries, including 128 co-op and 128 historical build events.
+
+S09's local readiness gates are complete. Windows/Linux hosted CI is configured
+but has not been observed in this checkout. No registry publication was performed.

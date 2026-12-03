@@ -4,10 +4,10 @@ Starting point for a standalone C#/.NET library that reads StarCraft II Battle.n
 game summaries (`.s2gs`). Created on 3 December 2026 from the Talv discussion,
 published format research, and live API/depot checks.
 
-**Status: public parsing, caller-supplied localization, and richer statistic views.** The
+**Status: S09 release readiness; local preview package `0.1.0-preview.1`.** The
 solution contains a library, MSTest tests, and a BenchmarkDotNet runner under
-shared quality gates. MSTest verifies five Direct Strike inputs plus a real co-op
-build-order fixture and their saved
+shared quality gates. MSTest verifies five Direct Strike inputs, a real co-op
+build-order fixture, and a historical melee/observer fixture against their saved
 structural baselines. An internal container reader validates headers, inflates
 bounded payloads, and rejects incomplete or trailing compressed data. The BSN
 decoder reads the full root sequence using the embedded pinned schema. Every
@@ -18,7 +18,11 @@ definitions and samples by namespace/ID without losing unknown definitions or
 empty value slots. S08 adds bounded S2ML loading, explicit locale fallback, score
 groups, graphs, and build-order projections. All 128 events in a preserved real
 co-op summary agree with an independent decoder and build-order implementation.
-S08 is complete; see the [roadmap](roadmap.md).
+S09 adds verified package contents and a consumer restored from a fresh local feed.
+The historical fixture checks six real observers and all 128 build events,
+including repeated instances that the upstream semantic view drops.
+Publication requires a separate manual decision; see the [roadmap](roadmap.md)
+and [release policy and review](docs/RELEASE_READINESS.md).
 
 ## Start here
 
@@ -29,10 +33,12 @@ S08 is complete; see the [roadmap](roadmap.md).
 - [Typed summary API](docs/TYPED_SUMMARIES.md): usage, models, raw access, errors, and stream ownership.
 - [Statistics API](docs/STATISTICS.md): namespace/ID associations, duplicate keys, slots, and complete raw samples.
 - [Localization and richer views](docs/LOCALIZATION_AND_VIEWS.md): S2ML resolution, groups, graphs, build orders, and evidence limits.
+- [Preview support matrix](docs/SUPPORTED_CASES.md): verified cases and explicit limits.
+- [Release readiness](docs/RELEASE_READINESS.md): package identity, API/performance review, validation, and publication policy.
 - [API and raw file access](docs/API_ACCESS.md): verified acquisition path and draft differences.
 - [Open questions](docs/OPEN_QUESTIONS.md): decisions and evidence still needed.
 - [Sources](docs/SOURCES.md): primary references and validation evidence.
-- [Samples](samples/README.md): five Direct Strike summaries, a real co-op build-order summary, two paired replays,
+- [Samples](samples/README.md): five Direct Strike summaries, co-op and historical observer summaries, two paired replays,
   provenance and validation.
 - [Python reference decoder](tools/reference/README.md): pinned offline tooling,
   self-tests and reproducible expected JSON for all five samples.
@@ -78,6 +84,7 @@ dotnet restore Sc2GameSummary.slnx
 dotnet build Sc2GameSummary.slnx --configuration Release --no-restore
 dotnet format Sc2GameSummary.slnx --verify-no-changes --no-restore
 dotnet test Sc2GameSummary.slnx --configuration Release --no-build
+pwsh -NoProfile -File tools/package-smoke/verify.ps1
 ```
 
 `Directory.Build.props` applies nullable reference types, .NET analyzers, style
@@ -89,6 +96,10 @@ for MSTest's default discovery and BenchmarkDotNet's generated assembly access.
 The synthetic container test-data helper has a method-scoped `CA5394` exception
 for deliberately reproducible pseudo-random bytes; runtime code has no analyzer suppressions.
 CI runs the same checks on Windows and Linux, plus a benchmark smoke run.
+The package check verifies metadata, licenses, exact archive contents and embedded
+resources, restores only the newly built package into a fresh cache, and runs an
+ordinary consumer against all seven real summaries. It writes the validated
+`.nupkg` under `artifacts/package-smoke/<run>/feed/`; it does not publish.
 
 MSTest loads the library and checks its target framework, then verifies fixture
 inventory, input/replay hashes and sizes, saved API match hashes, and all ten
@@ -167,11 +178,14 @@ Verify the separate Python reference baseline with Python 3.13.2 (no pip depende
 ```powershell
 python tools/reference/run.py
 python -B tools/reference/verify_views.py
+python -B tools/reference/verify_release_fixture.py
 ```
 
 CI runs these commands in a separate Python reference job. The S08 check verifies
 eight real S2ML files and the additional semantic fixtures without network access,
 including all 128 real build events against independent sc2reader sources.
+The S09 check verifies the historical fixture's complete tree, observers, and
+all 128 events, preserving repeated instances lost by the semantic reference.
 The .NET build and test
 jobs do not require Python. Normal verification writes only ignored artifacts;
 baseline regeneration is an explicit, reviewed reference-tooling operation.

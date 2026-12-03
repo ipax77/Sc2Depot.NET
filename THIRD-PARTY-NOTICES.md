@@ -43,4 +43,5 @@ Copyright (c) 2011–2013 Graylin Kim. The full unchanged notice is preserved in
 [the source lock](tools/reference/sc2reader/upstream.lock.json). These files are
 not runtime dependencies and are not shipped in the library assembly/package.
 The real summary and S2ML game-data provenance and limits are recorded in
-[samples/build-order/README.md](samples/build-order/README.md).
+[samples/build-order/README.md](samples/build-order/README.md) and
+[samples/release-readiness/README.md](samples/release-readiness/README.md).

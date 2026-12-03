@@ -1,0 +1,11 @@
+{
+  "file": "29e1ca9a46a6a8eac9d859433042f988d733f845f60713e3c818d395e3fedf7f.s2gs",
+  "sha256": "29e1ca9a46a6a8eac9d859433042f988d733f845f60713e3c818d395e3fedf7f",
+  "bytes": 8761,
+  "gitBlobSha": "6bf828a16592f2d1151bf05bd0ed127ee6ecb353",
+  "repository": "https://github.com/ggtracker/sc2reader",
+  "revision": "382b19359d9031ffbc1efe3cda211c8a91fabd09",
+  "originalPath": "test_s2gs/s2gs1.s2gs",
+  "url": "https://raw.githubusercontent.com/ggtracker/sc2reader/382b19359d9031ffbc1efe3cda211c8a91fabd09/test_s2gs/s2gs1.s2gs",
+  "retrieved": "2026-12-03"
+}

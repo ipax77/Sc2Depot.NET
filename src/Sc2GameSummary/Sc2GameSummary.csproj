@@ -1,4 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>Sc2GameSummary</PackageId>
+    <Version>0.1.0-preview.1</Version>
+    <Authors>ipax77</Authors>
+    <Copyright>Copyright (c) 2026 ipax77</Copyright>
+    <Description>Offline .NET 10 parser for StarCraft II S2GS game summaries, with lossless raw data, statistics, caller-supplied localization, and build-order views.</Description>
+    <PackageTags>StarCraft2;S2GS;parser;game-summary</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>Initial preview. See docs/RELEASE_READINESS.md and docs/SUPPORTED_CASES.md in the package for validation scope and compatibility policy.</PackageReleaseNotes>
+  </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Sc2GameSummary.Tests" />
     <InternalsVisibleTo Include="Sc2GameSummary.Benchmarks" />
@@ -8,6 +19,11 @@
                       LogicalName="Sc2GameSummary.Schema96921.json" />
     <EmbeddedResource Include="../../tools/reference/upstream/LICENSE-MIT"
                       LogicalName="Sc2GameSummary.SchemaLicense.txt" />
-    <None Include="../../THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="" />
+    <None Include="../../docs/PACKAGE_NOTICES.md" Pack="true" PackagePath="THIRD-PARTY-NOTICES.md" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="" />
+    <None Include="../../docs/PACKAGE_README.md" Pack="true" PackagePath="README.md" />
+    <None Include="../../tools/reference/upstream/LICENSE-MIT" Pack="true" PackagePath="licenses/" />
+    <None Include="../../docs/TYPED_SUMMARIES.md;../../docs/STATISTICS.md;../../docs/LOCALIZATION_AND_VIEWS.md;../../docs/SUPPORTED_CASES.md;../../docs/RELEASE_READINESS.md;../../docs/BENCHMARKS.md;../../docs/BSN_DECODER.md"
+          Pack="true" PackagePath="docs/" />
   </ItemGroup>
 </Project>

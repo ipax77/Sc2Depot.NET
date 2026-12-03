@@ -196,6 +196,14 @@ This validates one real historical co-op summary through independent
 implementations, not a paired replay or new client-screen capture. Its caps are
 all at most 255 (the independent legacy implementation uses an eight-bit mask),
 clocks are nonnegative, and per-slot sequences are unique. Wider pairs, negative
-clocks, and ambiguous ordering remain synthetic-test coverage. Broader
-melee/co-op/observer and historical coverage remains S09/later work.
+clocks, and ambiguous ordering remain synthetic-test coverage.
+
+S09 adds a [2012 melee/observer fixture](../samples/release-readiness/README.md)
+with six Watcher roles and 128 events at slots 10/11. Its repeated statistic
+instances demonstrate why lossless source retention matters: the pinned Python
+semantic analyzer overwrites one instance and reports only 96 events. The C#
+views retain all 128, checked against the full schema tree and sc2reader's
+independent wire decoder, including each source position. No localization claim
+is made for this additional fixture. Broader game-mode/historical coverage
+remains later work; see the [support matrix](SUPPORTED_CASES.md).
 See [benchmark measurements](BENCHMARKS.md) for parsing/view allocation costs.

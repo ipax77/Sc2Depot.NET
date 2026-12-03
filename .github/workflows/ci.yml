@@ -20,6 +20,8 @@ jobs:
         run: python tools/reference/run.py
       - name: Verify localization and richer-view evidence
         run: python tools/reference/verify_views.py
+      - name: Verify historical melee and observer evidence
+        run: python tools/reference/verify_release_fixture.py
 
   build:
     strategy:
@@ -39,6 +41,9 @@ jobs:
         run: dotnet format Sc2GameSummary.slnx --verify-no-changes --no-restore
       - name: Test
         run: dotnet test Sc2GameSummary.slnx --configuration Release --no-build --logger trx --results-directory artifacts/test-results
+      - name: Verify packed library consumer
+        shell: pwsh
+        run: ./tools/package-smoke/verify.ps1
       - name: Benchmark runner smoke test
         run: dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*' --job Dry --artifacts artifacts/benchmarks
       - name: Upload validation reports

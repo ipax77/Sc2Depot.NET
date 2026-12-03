@@ -4,7 +4,8 @@
 container. It runs bounded ZpmC inflation, complete structural decoding, and typed
 projection using the embedded build-96921 `Battlenet_Client` schema. The runtime
 does not read files, contact services, invoke Python, or require an SC2 install.
-The API is an initial implementation contract, not a released compatibility promise.
+The API is the initial preview contract; see the [release policy](RELEASE_READINESS.md)
+for compatibility and publication decisions.
 
 ```csharp
 using Sc2GameSummary;
@@ -154,8 +155,10 @@ recursive data. Stream tests cover short reads, current position, EOF, failures,
 ownership, compressed limits, and every public decoder-limit setting.
 
 This establishes structural field projection for the current corpus. S08 adds
-a real 2019 co-op summary and independent checks of all 128 build events. Real
-observer/melee and broader historical coverage are still missing. S07 provides
+a real 2019 co-op summary and independent checks of all 128 build events. S09 adds
+a real historical melee summary with six Watcher roles and 128 retained events.
+Broader historical and game-mode coverage remains limited; see the
+[support matrix](SUPPORTED_CASES.md). S07 provides
 [statistic association and every raw sample](STATISTICS.md); S08 provides
 [caller-supplied localization and richer views](LOCALIZATION_AND_VIEWS.md).
 No Direct Strike commander interpretation, inferred display

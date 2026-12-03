@@ -28,5 +28,8 @@
     <None Include="../../samples/build-order/*.s2gs;../../samples/build-order/*.s2ml;../../samples/build-order/*.json"
           Link="Fixtures/build-order/%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/release-readiness/*.s2gs;../../samples/release-readiness/*.json"
+          Link="Fixtures/release-readiness/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

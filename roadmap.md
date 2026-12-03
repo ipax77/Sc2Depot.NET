@@ -216,21 +216,43 @@ slice rather than expanding this document into a specification.
     These are preliminary measurements; CI's existing wildcard includes the new cases.
     A hosted CI run has not yet been observed.
 
-- [ ] **S09 — Release readiness**
+- [x] **S09 — Release readiness**
   - Outcome: prepare a documented, validated library package.
   - Done when: public API and documentation are reviewed; fixture coverage is
     expanded and supported cases documented; performance is reviewed; package
     identity, ownership, and release policy are agreed; [MIT license](LICENSE)
     metadata and third-party notices are verified; a packed-library consumer smoke
     test passes.
-  - Evidence: —
+  - Evidence: [release/API/performance review and agreed policy](docs/RELEASE_READINESS.md),
+    [support matrix](docs/SUPPORTED_CASES.md),
+    [package metadata](src/Sc2GameSummary/Sc2GameSummary.csproj),
+    [runtime notices](docs/PACKAGE_NOTICES.md),
+    [packed-consumer verification](tools/package-smoke/verify.ps1), and
+    [expanded historical melee/observer fixture](samples/release-readiness/README.md).
+    Maintainer-approved identity: `Sc2GameSummary`, `ipax77`, `0.1.0-preview.1`;
+    publication requires a separate manual decision. Local Windows validation on
+    3 December 2026 with SDK 10.0.403: Release build passed with zero warnings/errors;
+    formatting verification and all 226 MSTest cases passed. Python 3.13.2 passed
+    all original self-tests/baselines, localization/co-op checks, and the new
+    historical full-tree/roundtrip/independent-wire check. The real 2012 fixture
+    adds six zero-payload Watcher roles and all 128 build events at original slots
+    10/11; repeated instances remain intact despite the pinned semantic view
+    dropping 32 events. No runtime parsing change was required. Package metadata,
+    allowlisted contents, license bytes, and embedded schema/license hashes pass.
+    A fresh local-feed/cache restore builds and runs an ordinary PackageReference
+    consumer over all seven summaries without project references or Python.
+    Existing performance measurements were reviewed; no new throughput promise
+    or regression threshold is made. CI includes package verification on
+    Windows/Linux and the new Python check; hosted results are still unobserved.
+    No package has been published; registry ownership and canonical repository
+    metadata remain publication prerequisites under the agreed policy.
 
 ## Boundaries and later work
 
 Structural reference agreement is required; matching the Python semantic views
 alone does not establish correct units, labels, or Direct Strike commander data.
-One historical co-op fixture is covered; real observer/melee and broader
-co-op/historical-build coverage are still missing. Use
+One historical co-op fixture and one historical melee/observer fixture are covered;
+broader co-op/melee/historical-build coverage is still missing. Use
 synthetic cases for parser edge conditions while collecting broader evidence.
 
 API signatures and detailed compatibility policies belong to their implementation

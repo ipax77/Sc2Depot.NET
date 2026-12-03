@@ -11,8 +11,11 @@ The initial design proposed a schema-driven decoder plus typed summary models.
 That architecture, the name Sc2GameSummary, .NET 10, a NuGet package, and an MIT
 license were proposals; Talv has not confirmed them here. The current
 [roadmap](../roadmap.md) targets .NET 10, and the repository now includes an
-[MIT license](../LICENSE). Package identity, ownership and release policy remain
-undecided.
+[MIT license](../LICENSE). S09 records the maintainer-approved package ID
+`Sc2GameSummary`, author/maintainer `ipax77`, initial version `0.1.0-preview.1`,
+and [manual publication policy](RELEASE_READINESS.md). Registry ownership and
+the canonical repository must be confirmed before a separate publication decision;
+these local choices do not imply Talv's approval.
 
 ## Proposed boundaries
 
