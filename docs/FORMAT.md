@@ -106,6 +106,12 @@ carry samples, associated by namespace and statistic ID. Values are indexed by
 the original player slot. A sample includes value, optional maximum/pair, and
 time; keep raw fields alongside any interpreted values.
 
+The S07 [statistics API](STATISTICS.md) exposes the complete definition/instance
+lists and indexes complete namespace/ID pairs without overwriting duplicates.
+All value slots and samples remain in wire order, including empty lists and
+instances with no definition. Positional result-player references are preserved
+without an inferred identity join to the separate summary-player list.
+
 Labels reference `(fileIndex, id)` in an S2ML XML string table. The working set
 contains per-locale file-handle tables; zero handles and missing locales must not
 shift indices. Some labels require game-data tags rather than S2ML alone.

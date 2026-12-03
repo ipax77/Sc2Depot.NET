@@ -139,3 +139,49 @@ The report is ignored at
 Managed allocations are cumulative per operation, not retained size. The existing
 CI wildcard Dry job includes the five typed-parser cases automatically; a hosted
 run has not yet been observed.
+
+## S07 statistics measurement — 3 December 2026
+
+`ParseTypedSummary` now eagerly projects all statistic definitions, instances,
+slot series, and samples, then constructs the complete namespace/ID index. The
+same five fixtures and three benchmark methods were rerun with the S06 environment
+and ShortRun settings (one launch, three warmups, three measured iterations).
+File I/O, schema initialization, stream buffering, and later raw-view traversal
+remain outside measurement. No other builds or tests were launched during the run.
+
+| Fixture | S06 typed mean | S07 typed mean | S07 std. dev. | S06 allocation | S07 allocation |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| eu-commanders | 17.83 ms | 19.36 ms | 0.139 ms | 18.02 MiB | 19.29 MiB |
+| eu-pax-11256 | 17.60 ms | 19.73 ms | 0.265 ms | 18.02 MiB | 19.29 MiB |
+| eu-pax-11257 | 17.24 ms | 19.60 ms | 0.065 ms | 18.02 MiB | 19.38 MiB |
+| eu-talv-example | 17.63 ms | 19.45 ms | 0.520 ms | 18.02 MiB | 19.29 MiB |
+| us-commanders | 17.47 ms | 19.96 ms | 0.599 ms | 18.00 MiB | 19.27 MiB |
+
+The additional managed allocation includes the statistics views, transient
+projection/grouping data, and the index. Allocation is cumulative per operation,
+not retained memory or peak usage. Timings are preliminary and confidence intervals
+are wide; this comparison does not isolate a precise statistics-only time cost.
+No regression thresholds are established.
+
+The unchanged structural methods completed as controls. Their managed allocations
+match S06 at reported precision: 17.80–17.82 MiB decode-only and 17.98–18.00 MiB
+with inflation. Compare the S06 table above for the previous timing observations.
+
+| Fixture | Decode mean | Std. dev. | Inflate + decode mean | Std. dev. |
+| --- | ---: | ---: | ---: | ---: |
+| eu-commanders | 17.72 ms | 0.202 ms | 17.23 ms | 0.339 ms |
+| eu-pax-11256 | 17.61 ms | 0.228 ms | 17.80 ms | 0.357 ms |
+| eu-pax-11257 | 16.90 ms | 0.272 ms | 17.63 ms | 0.943 ms |
+| eu-talv-example | 17.82 ms | 0.379 ms | 17.66 ms | 0.355 ms |
+| us-commanders | 17.12 ms | 0.205 ms | 17.39 ms | 0.262 ms |
+
+All 15 measurements completed using:
+
+```powershell
+dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' --job Short --artifacts artifacts/benchmarks/s07
+```
+
+The ignored report is
+`artifacts/benchmarks/s07/results/Sc2GameSummary.Benchmarks.StructuralDecodingBenchmarks-report-github.md`.
+CI's existing wildcard Dry job exercises the updated typed parser automatically;
+a hosted run has not yet been observed.

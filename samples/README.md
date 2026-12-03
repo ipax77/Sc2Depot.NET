@@ -96,6 +96,12 @@ references. Each real fixture is exercised through both byte and stream entry
 points. Computer, Watcher, unknown-value, and missing-field cases use separate
 synthetic wire fixtures; they do not expand the real-world corpus coverage.
 
+S07 additionally compares every statistic definition, instance, slot, and sample
+with these structural references: 643 definitions, 107 instances, and 1,380
+samples per fixture. Each includes 158 definitions outside namespace 999 and two
+instance keys without definitions. Duplicate/partial-key and sample-order edge
+cases remain separate synthetic tests rather than regenerated expectations.
+
 ## Paired PAX replays
 
 | Replay | S2GS | API lobby |

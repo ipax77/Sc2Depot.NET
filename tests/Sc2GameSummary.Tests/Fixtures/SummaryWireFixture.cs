@@ -58,11 +58,11 @@ internal static class SummaryWireFixture
 
     private static byte[] Choice(int tag, byte[] child) => [3, .. Vint(tag), .. child];
 
-    private static byte[] Number(BigInteger number) => [9, .. Vint(number)];
+    internal static byte[] Number(BigInteger number) => [9, .. Vint(number)];
 
-    private static byte[] Array(params byte[][] children) => [0, .. Vint(children.Length), .. children.SelectMany(child => child)];
+    internal static byte[] Array(params byte[][] children) => [0, .. Vint(children.Length), .. children.SelectMany(child => child)];
 
-    private static byte[] Struct(params (int Tag, byte[] Value)[] fields) =>
+    internal static byte[] Struct(params (int Tag, byte[] Value)[] fields) =>
         [5, .. Vint(fields.Length), .. fields.SelectMany(member => Vint(member.Tag).Concat(member.Value))];
 
     private static byte[] Vint(BigInteger number)

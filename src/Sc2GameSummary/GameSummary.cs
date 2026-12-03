@@ -19,6 +19,7 @@ public sealed class GameSummary
             .Select((player, slot) => new SummaryPlayer(slot, player)).ToArray());
         ResultPlayers = Array.AsReadOnly((Roots[2].GetField("m_playerList")?.Items ?? [])
             .Select(player => new SummaryPlayerObject(player)).ToArray());
+        Statistics = new(Roots, ResultPlayers);
         ConsumedBytes = structure.ConsumedBytes;
     }
 
@@ -43,7 +44,10 @@ public sealed class GameSummary
     /// <summary>Gets the separate result-player list in its own wire order; it is not joined or compacted.</summary>
     public IReadOnlyList<SummaryPlayerObject> ResultPlayers { get; }
 
-    /// <summary>Gets every complete raw root, including definitions and all instance lists reserved for later interpretation.</summary>
+    /// <summary>Gets statistic definitions, instances, and every sample, associated by namespace and ID.</summary>
+    public SummaryStatistics Statistics { get; }
+
+    /// <summary>Gets every complete raw root, including definitions and all instance lists.</summary>
     public IReadOnlyList<SummaryValue> Roots { get; }
 
     /// <summary>Gets the exact number of consumed inflated bytes.</summary>

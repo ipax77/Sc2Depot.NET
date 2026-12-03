@@ -4,7 +4,7 @@ Starting point for a standalone C#/.NET library that reads StarCraft II Battle.n
 game summaries (`.s2gs`). Created on 3 December 2026 from the Talv discussion,
 published format research, and live API/depot checks.
 
-**Status: public byte/stream parsing with typed map, player, and result views.** The
+**Status: public parsing with typed map, player, result, and statistics views.** The
 solution contains a library, MSTest tests, and a BenchmarkDotNet runner under
 shared quality gates. MSTest verifies the five real inputs and their saved
 structural baselines. An internal container reader validates headers, inflates
@@ -12,8 +12,9 @@ bounded payloads, and rejects incomplete or trailing compressed data. The BSN
 decoder reads the full root sequence using the embedded pinned schema. Every
 serialized value, root boundary, and consumed byte count matches the saved
 structural references. Typed views preserve original slots, raw clocks, and
-unknown values; complete raw roots remain accessible. Statistics and localization
-follow in the [roadmap](roadmap.md).
+unknown values; complete raw roots remain accessible. Statistics associate all
+definitions and samples by namespace/ID without losing unknown definitions or
+empty value slots. Localization and richer views follow in the [roadmap](roadmap.md).
 
 ## Start here
 
@@ -22,6 +23,7 @@ follow in the [roadmap](roadmap.md).
 - [Binary format notes](docs/FORMAT.md): container, decoder, statistics and pitfalls.
 - [BSN decoder contract](docs/BSN_DECODER.md): values, defaults, schema selection, and limits.
 - [Typed summary API](docs/TYPED_SUMMARIES.md): usage, models, raw access, errors, and stream ownership.
+- [Statistics API](docs/STATISTICS.md): namespace/ID associations, duplicate keys, slots, and complete raw samples.
 - [API and raw file access](docs/API_ACCESS.md): verified acquisition path and draft differences.
 - [Open questions](docs/OPEN_QUESTIONS.md): decisions and evidence still needed.
 - [Sources](docs/SOURCES.md): primary references and validation evidence.
@@ -50,6 +52,12 @@ empty/computer/observer slots, unknown numeric values, and raw timestamps.
 `GameSummaryParseOptions` configures bounded resource use and optional schema
 bounds. See the [API contract](docs/TYPED_SUMMARIES.md) before interpreting clock
 units or handling missing fields and unknown values.
+
+`summary.Statistics.Definitions` and `.Instances` retain their source ordering.
+`.ByKey[new StatisticKey(namespaceNumber, statisticId)]` returns all matching
+definitions and instances, including repeated keys. Each instance retains every
+player-value slot and sample; an unknown definition never discards data. See the
+[statistics contract](docs/STATISTICS.md) for positional associations and raw clocks.
 
 ## Build and validate
 
@@ -106,6 +114,9 @@ nodes and bytes without adding a JSON export API. Public typed-view tests compar
 all five fixtures' map, player, and result fields and exercise synthetic unknown,
 empty/computer/observer cases. Byte and stream parsing share limits; tests cover
 short reads, current positions, EOF, ownership on failure, and input independence.
+Statistic tests compare all 1,380 samples per real fixture and exercise custom
+namespaces, missing/duplicate definitions, repeated instances, incomplete keys,
+empty slots, and missing/unknown/raw values with synthetic wire fixtures.
 
 List available benchmarks, then exercise the runner with a short smoke job:
 
@@ -126,11 +137,12 @@ dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Releas
 Measure structural and typed decoding with a warm schema, excluding file I/O:
 
 ```powershell
-dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' --job Short --artifacts artifacts/benchmarks/s06
+dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' --job Short --artifacts artifacts/benchmarks/s07
 ```
 
 `DecodePayload` measures BSN decoding alone; `InflateAndDecode` also includes the
-container reader; `ParseTypedSummary` also constructs public typed views. See
+container reader; `ParseTypedSummary` also constructs public typed views and the
+statistics index. See
 [measurements](docs/BENCHMARKS.md) for the results and their
 limits. CI executes all benchmarks as Dry smoke jobs. Reports are ignored
 under `artifacts/`; the default `BenchmarkDotNet.Artifacts/` directory is also ignored.

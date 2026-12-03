@@ -155,12 +155,27 @@ slice rather than expanding this document into a specification.
     17.24–17.83 ms / 18.00–18.02 MiB. Structural allocation baselines are unchanged
     at reported precision; timings remain preliminary. See [measurements](docs/BENCHMARKS.md).
     The existing CI wildcard includes the new cases; a hosted run has not yet been observed.
+    Implementation commit: `2446f18`.
 
-- [ ] **S07 — Statistics**
+- [x] **S07 — Statistics**
   - Outcome: associate statistic definitions and samples by `(namespace, id)`.
   - Done when: tests show that custom statistics, unknown definitions, raw values,
     original player-slot associations, and every time-series sample are retained.
-  - Evidence: —
+  - Evidence: [statistics models/index](src/Sc2GameSummary/SummaryStatistics.cs),
+    [contract](docs/STATISTICS.md), [tests](tests/Sc2GameSummary.Tests/SummaryStatisticsTests.cs),
+    and [benchmark comparison](docs/BENCHMARKS.md).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
+    passed with zero warnings/errors; formatting verification passed; all 186
+    MSTest cases passed. Each fixture's 643 definitions, 107 instances, and 1,380
+    samples match unchanged structural references, including 158 custom-namespace
+    definitions and two instance keys without definitions. Synthetic cases cover
+    namespace collisions, duplicate definitions/repeated instances, partial handles,
+    genuine zero keys, missing data, empty/out-of-range slots, independent player-list
+    positions, raw numeric extremes, repeated/decreasing clocks, and unknown fields.
+    All 15 ShortRun benchmarks completed: typed parsing with statistics measured
+    19.36–19.96 ms / 19.27–19.38 MiB; structural allocations remain unchanged at
+    reported precision. Measurements remain preliminary. Existing CI exercises
+    the updated parser; a hosted run has not yet been observed.
 
 - [ ] **S08 — Localization and richer views**
   - Outcome: support caller-supplied S2ML localization, score groups, graphs, and
