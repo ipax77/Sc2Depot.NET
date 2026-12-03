@@ -145,6 +145,7 @@ python -B tools/reference/verify_release_fixture.py
 python -B tools/reference/verify_map_headers.py
 python -B tools/reference/verify_map_info.py
 python -B tools/reference/verify_matchmaker_headers.py
+python -B tools/reference/verify_matchmaker_localization.py
 ```
 
 These commands are manual development checks, outside automatic CI. Run them
@@ -168,6 +169,9 @@ The isolated package consumer exercises all four S2MI files as well.
 S15 adds four S2QH fixtures with full byte/stream tree comparisons, both reference
 roundtrips, library package consumption and installed CLI export checks. See
 [matchmaker-header evidence](samples/matchmaker-headers/README.md).
+S16 adds eight hash-linked S2QL tables, checks every string with both ElementTree
+and the pinned text decoder, and exercises library resolution and installed CLI
+localization export. See [localization evidence](samples/matchmaker-localization/README.md).
 The .NET build and test
 jobs do not require Python. Normal verification writes only ignored artifacts;
 baseline regeneration is an explicit, reviewed reference-tooling operation.

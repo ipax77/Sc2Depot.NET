@@ -160,3 +160,13 @@ S2QH inputs, pinned catalog identity, full trees, exact consumption and both
 byte-exact roundtrips. Normal validation is offline and leaves expectations
 unchanged. Explicit `--update` only replaces this corpus's structural JSON and
 reference manifest. See [provenance and policy](../../samples/matchmaker-headers/README.md).
+
+## S16 matchmaker localization
+
+Run `python -B tools/reference/verify_matchmaker_localization.py` to verify eight
+S2QL tables against their original S15 header handles and preserved XML strings.
+It checks bytes, hashes, locale/file slots, baseline integrity and pinned source
+identity, then compares ElementTree with the pinned `load_s2ml` text extractor.
+The supported S2QL files use lowercase `<locale locale="…">`; the reference's
+S2ML resolver is not used. Verification is offline and never rewrites expectations.
+See [provenance and evidence limits](../../samples/matchmaker-localization/README.md).

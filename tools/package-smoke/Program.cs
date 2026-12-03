@@ -138,6 +138,31 @@ foreach (JsonElement entry in queueManifest.RootElement.GetProperty("samples").E
 }
 
 Require(queues == 4, "Missing packaged-consumer S2QH cases.");
+string localizationDirectory = Path.Combine(fixtures, "matchmaker-localization");
+using JsonDocument localizationManifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(localizationDirectory, "manifest.json")));
+using JsonDocument localizationExpected = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(localizationDirectory, "expected.json")));
+int localizedQueues = 0;
+foreach (JsonElement entry in localizationManifest.RootElement.GetProperty("files").EnumerateArray())
+{
+    string sha = entry.GetProperty("sha256").GetString()!;
+    byte[] data = File.ReadAllBytes(Path.Combine(localizationDirectory, sha + ".s2ql"));
+    Require(Convert.ToHexStringLower(SHA256.HashData(data)) == sha, "S2QL fixture hash mismatch.");
+    using MemoryStream stream = new(data);
+    S2qlStringTable table = S2qlStringTable.Parse(stream);
+    Require(stream.CanRead && table.Locale == entry.GetProperty("locale").GetString(), "S2QL locale/ownership failed.");
+    MatchmakerHeader header = MatchmakerHeaderParser.Parse(File.ReadAllBytes(Path.Combine(queueDirectory, entry.GetProperty("header").GetString()!)));
+    FourCC locale = header.Localization.Locales[entry.GetProperty("localeIndex").GetInt32()].Code!.Value;
+    MatchmakerHeaderStrings strings = header.ResolveStrings([locale], file => file.Sha256 == sha ? table : null);
+    JsonElement expected = localizationExpected.RootElement.GetProperty(sha);
+    Require(strings.Name?.Text == expected.GetProperty("0").GetString()
+        && strings.ShortName?.Text == expected.GetProperty("1").GetString()
+        && strings.Description?.Text == expected.GetProperty("2").GetString(), "Packaged S2QL resolution failed.");
+    Require(strings.Name?.File?.Sha256 == sha && strings.Name?.Locale?.Code == locale, "S2QL provenance failed.");
+    localizedQueues++;
+}
+
+Require(localizedQueues == 8, "Missing packaged-consumer S2QL cases.");
+Console.WriteLine($"Packed S2QL consumer passed: {localizedQueues} real localized headers.");
 Console.WriteLine($"Packed consumer passed: {summaries} real summaries, {headers} map headers, {informationFiles} map information files, {queues} matchmaker headers, six observer roles, 128 co-op and 128 historical build events, embedded schema/licenses, and stream ownership.");
 Console.WriteLine($"Loaded package assembly: {assembly.Location}");
 

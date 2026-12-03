@@ -13,6 +13,17 @@ publication remains a manual maintainer action.
 
 ## Agreed identity and policy
 
+### Unreleased S16 localization support
+
+Source builds add `S2qlStringTable`, `SummaryLocalization.ResolveS2ql`,
+`MatchmakerHeader.ResolveStrings` and `MatchmakerHeaderStrings`. The CLI accepts
+`--s2ql-directory` plus ordered `--locale` options for S2QH export. Eight real
+tables cover English/German names and descriptions for the four S15 headers.
+The [contract](MATCHMAKER_HEADERS.md#s2ql-string-tables-and-resolution-s16)
+documents bounded lowercase XML decoding and unresolved-reference behavior.
+Package versions remain unchanged; publication requires a new version and a
+separate maintainer decision. Validation evidence is in S16 of the roadmap.
+
 ### Unreleased S15 matchmaker-header support
 
 Source builds add `MatchmakerHeaderParser`, `MatchmakerHeaderParseOptions` and

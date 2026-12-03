@@ -233,5 +233,36 @@ foreach ($case in @(
     $result = Invoke-Cli -Arguments $case.Arguments
     Require ($result.Code -eq $case.Code -and $result.Out -eq '' -and $result.Err.Length -gt 0) 'S2QH failure exit/stream contract differs.'
 }
-Write-Output "Verified CLI package (seven summaries, four map headers, four map information files, four matchmaker headers, raw/stdin exports and format selection): $package"
+$localizationDirectory = Join-Path $repoRoot 'samples/matchmaker-localization'
+$localizationManifest = Get-Content -LiteralPath (Join-Path $localizationDirectory 'manifest.json') -Raw | ConvertFrom-Json
+$localizationExpected = Get-Content -LiteralPath (Join-Path $localizationDirectory 'expected.json') -Raw | ConvertFrom-Json -AsHashtable
+Require ($localizationManifest.files.Count -eq 8) 'Expected eight S2QL fixtures.'
+foreach ($sample in $localizationManifest.files) {
+    $queuePath = Join-Path $queueDirectory $sample.header
+    $localized = Invoke-Cli -Arguments @('--format', 's2qh', '--raw', '--compact', '--s2ql-directory',
+        $localizationDirectory, '--locale', 'zzZZ', '--locale', $sample.locale, '-') -InputFile $queuePath
+    Require ($localized.Code -eq 0 -and $localized.Err -eq '') "Localized S2QH export failed: $($localized.Err)"
+    $json = $localized.Out | ConvertFrom-Json -Depth 512
+    $expected = $localizationExpected[$sample.sha256]
+    Require ($json.localizedStrings.name.text -ceq $expected['0'] -and
+        $json.localizedStrings.shortName.text -ceq $expected['1'] -and
+        $json.localizedStrings.description.text -ceq $expected['2']) 'Localized queue strings differ.'
+    Require ($json.localizedStrings.name.file.sha256 -ceq $sample.sha256 -and
+        $json.localizedStrings.name.locale.code -ceq $sample.locale) 'Localization provenance differs.'
+    $rawBytes = [Convert]::FromBase64String($json.matchmakerHeader.raw.wireBytes)
+    Require ([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($rawBytes)).ToLowerInvariant() -ceq
+        [IO.Path]::GetFileNameWithoutExtension($sample.header)) 'Localization altered raw S2QH bytes.'
+}
+$emptyLocalizationDirectory = Join-Path $runRoot 'empty-localization'
+New-Item -ItemType Directory -Path $emptyLocalizationDirectory | Out-Null
+$missingLocalization = Invoke-Cli -Arguments @('--s2ql-directory', $emptyLocalizationDirectory, '--locale', 'enUS', $uppercaseQueuePath)
+Require ($missingLocalization.Code -eq 0 -and $missingLocalization.Err -eq '') 'Missing S2QL should remain unresolved.'
+Require ($null -eq ($missingLocalization.Out | ConvertFrom-Json).localizedStrings.name.text) 'Missing S2QL resolved unexpectedly.'
+$english = $localizationManifest.files | Where-Object { $_.header -ceq $queueManifest.samples[0].file -and $_.locale -ceq 'enUS' } | Select-Object -First 1
+[IO.File]::WriteAllText((Join-Path $emptyLocalizationDirectory ($english.sha256 + '.s2ql')), '<locale/>')
+$corruptLocalization = Invoke-Cli -Arguments @('--s2ql-directory', $emptyLocalizationDirectory, '--locale', 'enUS', $uppercaseQueuePath)
+Require ($corruptLocalization.Code -eq 1 -and $corruptLocalization.Out -eq '' -and $corruptLocalization.Err.Contains('SHA-256')) 'S2QL hash mismatch did not fail atomically.'
+$invalidLocalization = Invoke-Cli -Arguments @('--locale', 'enUS', $uppercaseQueuePath)
+Require ($invalidLocalization.Code -eq 2 -and $invalidLocalization.Out -eq '' -and $invalidLocalization.Err.Length -gt 0) 'Invalid S2QL options did not fail.'
+Write-Output "Verified CLI package (seven summaries, four map headers, four map information files, four matchmaker headers, eight localizations, raw/stdin exports and format selection): $package"
 Write-Output "SHA-256: $((Get-FileHash -LiteralPath $package).Hash.ToLowerInvariant())"

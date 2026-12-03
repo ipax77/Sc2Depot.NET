@@ -377,6 +377,34 @@ slice rather than expanding this document into a specification.
     unchanged. S2QL handles remain unresolved; this is structural evidence, not
     independent semantic validation. Package versions are unchanged; nothing was published.
 
+- [x] **S16 — S2QL localization and matchmaker string resolution**
+  - Outcome: bounded offline S2QL XML decoding, explicit library resolution of
+    queue names/short names/descriptions, and opt-in CLI export from local files.
+  - Done when: preserved real files match original header handles and independent
+    XML expectations; missing references, locale fallback, malformed XML, resource
+    limits and stream ownership pass tests; CLI integrity/error contracts,
+    Release/format/package checks and parsing benchmark comparison pass.
+  - Evidence: [API contract](MATCHMAKER_HEADERS.md#s2ql-string-tables-and-resolution-s16),
+    [eight real tables](../samples/matchmaker-localization/README.md),
+    [library tests](../tests/Sc2Depot.Tests/MatchmakerLocalizationTests.cs),
+    [XML boundary tests](../tests/Sc2Depot.Tests/S2qlStringTableTests.cs),
+    [CLI tests](../tests/Sc2Depot.Tests/MatchmakerLocalizationCliTests.cs), and
+    [reference verification](../tools/reference/verify_matchmaker_localization.py).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: restore and
+    Release build passed with zero warnings/errors; formatting verification and
+    all 490 MSTest cases passed, including 62 new cases. Eight unchanged cache
+    files cover deDE/enUS for all four S15 headers; hashes, original slots and all
+    strings match preserved expectations, ElementTree and pinned text decoding.
+    All existing Python reference checks pass without baseline changes.
+    Both package checks passed, including isolated library consumption and installed
+    CLI resolution, raw/stdin preservation, missing files and hash mismatch errors.
+    S2ML and S2QL ShortRun benchmarks completed; S2ML allocations are unchanged
+    at reported precision and timing intervals overlap. See [measurements](BENCHMARKS.md#s16-localization-decoding--3-december-2026).
+    S2ML's XML dialect and resolver restriction are preserved; S2QL supports the
+    evidenced lowercase dialect. No rendered-UI or general-dialect claim is made.
+    Existing fixtures/baselines and BSN parsing behavior are unchanged. Package
+    versions remain unchanged and no packages were published.
+
 ## Project rename — 3 December 2026
 
 Renamed the solution to `Sc2Depot.NET.slnx`, the library/package namespace to
@@ -400,7 +428,8 @@ entries record the CI configuration used at those milestones.
 
 The library/package namespace is now `Sc2Depot`, with canonical repository
 [ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET). S15 source builds add plain-BSN `.s2qh` matchmaker-header parsing and CLI export;
-S2QL localization decoding remains future work. S11 and S13 source builds add
+S16 adds caller-supplied S2QL localization decoding and opt-in queue-string
+resolution in the library and CLI. S11 and S13 source builds add
 plain-BSN `.s2mh` and `.s2mi` parsing;
 published preview support remains S2GS and S2ML
 as described in the [scope](SCOPE.md#format-scope).

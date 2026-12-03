@@ -20,6 +20,8 @@ Selection used the smallest file, largest file, smallest file with present
 timestamps do not establish publication dates or originating client builds.
 Region prefixes agree with the stored string-file handle regions. These handles
 use S2QL; no localization files, map archives or linked resources are included.
+S16 preserves the English and German S2QL files separately in
+[matchmaker-localization](../matchmaker-localization/README.md).
 
 [manifest.json](manifest.json) records source-relative paths, acquisition times,
 byte sizes, SHA-256s, observed handles/map counts and pinned reference identity.

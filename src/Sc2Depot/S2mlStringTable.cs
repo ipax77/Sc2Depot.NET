@@ -1,17 +1,15 @@
 using System.Collections.Frozen;
-using System.Globalization;
 using System.Numerics;
-using System.Xml;
 
 namespace Sc2Depot;
 
 /// <summary>An immutable, caller-loaded S2ML localization table.</summary>
 public sealed class S2mlStringTable
 {
-    private S2mlStringTable(string? locale, Dictionary<BigInteger, string> entries)
+    private S2mlStringTable(string? locale, FrozenDictionary<BigInteger, string> entries)
     {
         Locale = locale;
-        Entries = entries.ToFrozenDictionary();
+        Entries = entries;
     }
 
     /// <summary>Gets the XML region attribute, or null when absent.</summary>
@@ -32,76 +30,8 @@ public sealed class S2mlStringTable
     /// <remarks>DTD and external entity resolution are prohibited. Source I/O exceptions propagate.</remarks>
     public static S2mlStringTable Parse(Stream source, int maximumCharacters = 4 * 1024 * 1024, int maximumEntries = 65536)
     {
-        ArgumentNullException.ThrowIfNull(source);
-        if (!source.CanRead)
-        {
-            throw new ArgumentException("The S2ML source must be readable.", nameof(source));
-        }
-
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maximumCharacters);
-        ArgumentOutOfRangeException.ThrowIfNegative(maximumEntries);
-        XmlReaderSettings settings = new()
-        {
-            DtdProcessing = DtdProcessing.Prohibit,
-            XmlResolver = null,
-            CloseInput = false,
-            MaxCharactersInDocument = maximumCharacters,
-            IgnoreComments = true,
-            IgnoreProcessingInstructions = true,
-        };
-        try
-        {
-            using XmlReader reader = XmlReader.Create(source, settings);
-            reader.MoveToContent();
-            if (reader.Name != "Locale" || reader.NamespaceURI.Length != 0)
-            {
-                throw new InvalidDataException("S2ML requires a Locale root element.");
-            }
-
-            string? locale = reader.GetAttribute("region");
-            bool empty = reader.IsEmptyElement;
-            reader.ReadStartElement("Locale");
-            Dictionary<BigInteger, string> entries = [];
-            while (!empty && reader.MoveToContent() != XmlNodeType.EndElement)
-            {
-                if (reader.NodeType != XmlNodeType.Element || reader.Name != "e" || reader.NamespaceURI.Length != 0)
-                {
-                    throw new InvalidDataException("S2ML Locale may contain only text entries.");
-                }
-
-                string? idText = reader.GetAttribute("id");
-                if (idText is null || !uint.TryParse(idText, NumberStyles.None, CultureInfo.InvariantCulture, out uint id))
-                {
-                    throw new InvalidDataException("S2ML entry requires an unsigned 32-bit decimal ID.");
-                }
-
-                if (entries.Count >= maximumEntries)
-                {
-                    throw new InvalidDataException("S2ML entry limit exceeded.");
-                }
-
-                string value = reader.ReadElementContentAsString();
-                if (!entries.TryAdd(id, value))
-                {
-                    throw new InvalidDataException("Duplicate S2ML entry ID.");
-                }
-            }
-
-            if (!empty)
-            {
-                reader.ReadEndElement();
-            }
-
-            if (reader.MoveToContent() != XmlNodeType.None)
-            {
-                throw new InvalidDataException("Trailing S2ML document content.");
-            }
-
-            return new(locale, entries);
-        }
-        catch (XmlException exception)
-        {
-            throw new InvalidDataException("Invalid or oversized S2ML XML.", exception);
-        }
+        (string? locale, FrozenDictionary<BigInteger, string> entries) = LocaleXmlReader.Parse(source,
+            maximumCharacters, maximumEntries, "S2ML", "Locale", "region");
+        return new(locale, entries);
     }
 }

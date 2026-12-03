@@ -432,3 +432,29 @@ case) prevent ranking similar timings. Allocations cover the retained tree and
 temporary decoding work, not peak memory or input size. No cold-start, stream or
 CLI throughput claim is made. Reports remain ignored under
 `artifacts/benchmarks/s15/` and `artifacts/benchmarks/s15-repeat/`.
+
+## S16 localization decoding — 3 December 2026
+
+`LocalizationBenchmarks` measures XML table parsing from in-memory streams,
+excluding file I/O, hash checks, header decoding and CLI serialization. The S2ML
+case uses the unchanged 10,238-byte `5c64cd37…` localization fixture; S2QL uses
+the 417-byte English tournament table `9391ad55…` with three strings. The S2ML
+case was run before and after extracting the shared XML reader, under the same
+BenchmarkDotNet 0.15.8 ShortRun settings (one launch, three warmups, three measured
+iterations), .NET SDK 10.0.403/runtime 10.0.15, Windows 11 and i9-12900K.
+
+| Workload | Before mean | After mean | Before allocation | After allocation |
+| --- | ---: | ---: | ---: | ---: |
+| Parse S2ML | 46.918 µs | 47.324 µs | 102.79 KiB | 102.79 KiB |
+| Parse S2QL | Not implemented | 1.725 µs | Not implemented | 5.58 KiB |
+
+S2ML 99.9% intervals overlap (42.296–51.541 µs before, 43.694–50.953 µs after);
+S2QL's interval is wide (0.883–2.566 µs). These preliminary measurements make no
+throughput or speed-improvement claim. S2ML allocations are unchanged at reported
+precision. Other validation work occurred during the after run. BSN/header parse
+paths are unchanged; resolution is opt-in. Reports are ignored under
+`artifacts/benchmarks/s16-before` and `artifacts/benchmarks/s16-after`.
+
+```powershell
+dotnet run --project benchmarks/Sc2Depot.Benchmarks -c Release --no-build -- --filter '*LocalizationBenchmarks*' --job Short --artifacts artifacts/benchmarks/s16-after
+```

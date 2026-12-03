@@ -126,3 +126,17 @@ live matchmaking verification or universal build compatibility. Published
 `0.1.0-preview.1` does not include these additions. See
 [the API contract](MATCHMAKER_HEADERS.md) and repository
 `samples/matchmaker-headers/README.md`.
+
+## S2QL matchmaker localization (S16, unreleased)
+
+Eight hash-preserved cache files cover `deDE` and `enUS` for all four S15 headers.
+Source builds decode their lowercase `<locale locale="…">` XML through
+`S2qlStringTable` and resolve names, short names and descriptions with explicit
+locale order. The CLI can load a caller-selected flat directory of hash-named
+files. Every string and original header link has offline fixture coverage,
+including escaped markup, Unicode and multiline descriptions.
+
+S2ML's uppercase dialect and resolver remain separate. No broader S2QL dialect,
+rendered UI or live service compatibility is claimed. See the
+[contract](MATCHMAKER_HEADERS.md#s2ql-string-tables-and-resolution-s16) and
+repository `samples/matchmaker-localization/README.md`.

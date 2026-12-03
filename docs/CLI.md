@@ -167,7 +167,8 @@ pwsh -NoProfile -File tools/cli-smoke/verify.ps1
 
 This packs the tool, installs from an isolated local feed into a fresh tool path
 and package cache, and exercises the installed command against seven real summaries,
-four real map headers and four real map-information files, raw export, binary stdin,
+four real map headers, four real map-information files, four matchmaker headers,
+eight S2QL tables, raw export, binary stdin,
 legacy suffix preservation, case-insensitive extensions,
 explicit format overrides, help/version, and failure exit codes. CI runs it on
 Windows and Linux. It does not publish or install a global tool.
@@ -187,8 +188,42 @@ value, missing-field record, exact span and original wire byte. Its root
 use the existing JSON convention (finite numbers or named nonfinite strings);
 wire bytes preserve exact IEEE bits. Ordinary output omits the complete root.
 
-S2QL handles remain unresolved; the CLI neither downloads nor decodes those
-localization files. Stored active/tournament settings are not live service state.
+S2QL handles remain unresolved by default. S16 adds the opt-in local resolution
+below. Stored active/tournament settings are not live service state.
 Only plain BSN is supported; all suffixes and additional roots are rejected.
 `--strict` enables pinned schema bounds; `--allow-legacy-trailing-byte` remains
 S2MI-only and is a usage error with S2QH. See [the API contract](https://github.com/ipax77/Sc2Depot.NET/blob/main/docs/MATCHMAKER_HEADERS.md).
+
+## S2QL localization for matchmaker headers (S16, unreleased)
+
+```powershell
+sc2depot --s2ql-directory ./locales --locale deDE --locale enUS queue.s2qh > queue.json
+```
+
+Supply a flat directory containing `<lowercase-sha256>.s2ql` files named by the
+header's original handles. `--s2ql-directory` is accepted once and requires at
+least one `--locale`; both options require S2QH. Repeat `--locale` in fallback
+order, using exactly four ASCII letters/digits with the original case. No locale
+is implicit. These options also work with `--format s2qh -`, `--raw`, `--compact`
+and `--strict`. There is no standalone S2QL JSON format selector.
+
+The export adds a top-level `localizedStrings` object with `name`, `shortName`
+and `description`. Each contains `reference`, `text`, `locale` and `file`, with
+original indices and hashes. Missing references are null; unresolved references
+retain their IDs with null text/source. Empty strings remain resolved. All
+existing `matchmakerHeader` properties and raw bytes are unchanged. Without
+these options, the JSON shape is unchanged.
+
+Only referenced files are opened, with successful and missing loads cached for
+the export. Missing files and IDs allow fallback; malformed/zero/wrong-usage
+handles never cause filesystem access. No recursive cache search, downloads or
+automatic fallback occur. The CLI checks SHA-256 against the handle and limits
+each file to 16 MiB before parsing with the library's 4 Mi-character/65,536-entry
+limits. XML locale attributes are preserved but do not override the header's
+selected locale. Game markup remains text, including escaped `<n/>` and newlines.
+
+Invalid option combinations are exit 2. A missing/inaccessible directory,
+unreadable file, hash mismatch, malformed XML or exhausted limit is exit 1, with
+diagnostics on stderr and no partial JSON on stdout. Missing individual files
+alone are not errors. `--strict` still applies only to the BSN header; XML resource
+limits and validation always apply.

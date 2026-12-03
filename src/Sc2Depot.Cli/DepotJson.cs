@@ -26,6 +26,10 @@ internal static class DepotJson
     internal static string Serialize(MatchmakerHeader header, bool includeRaw, bool compact) =>
         JsonSerializer.Serialize(new { FormatVersion = 1, MatchmakerHeader = header }, Formats[(includeRaw ? 2 : 0) + (compact ? 1 : 0)]);
 
+    internal static string Serialize(MatchmakerHeader header, MatchmakerHeaderStrings strings, bool includeRaw, bool compact) =>
+        JsonSerializer.Serialize(new { FormatVersion = 1, MatchmakerHeader = header, LocalizedStrings = strings },
+            Formats[(includeRaw ? 2 : 0) + (compact ? 1 : 0)]);
+
     private static JsonSerializerOptions CreateOptions(bool includeRaw, bool compact)
     {
         DefaultJsonTypeInfoResolver resolver = new();

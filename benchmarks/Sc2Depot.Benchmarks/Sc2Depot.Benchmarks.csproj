@@ -10,6 +10,12 @@
     <ProjectReference Include="../../src/Sc2Depot/Sc2Depot.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="../../samples/localization/*.s2ml"
+          Link="Fixtures/localization/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/matchmaker-localization/*.s2ql"
+          Link="Fixtures/matchmaker-localization/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../samples/manifest.json;../../samples/*.s2gs"
           Link="Fixtures/%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />

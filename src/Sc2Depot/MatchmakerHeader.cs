@@ -86,8 +86,24 @@ public sealed class MatchmakerHeader
     /// <summary>Gets the unresolved string reference; no S2QL resource is loaded.</summary>
     public SummaryStringReference? DescriptionReference { get; }
 
-    /// <summary>Gets every locale and string-file slot in wire order; S2QL handles remain unresolved.</summary>
+    /// <summary>Gets every locale and string-file slot in wire order, available for explicit S2QL resolution.</summary>
     public SummaryLocalization Localization { get; }
+
+    /// <summary>Resolves the queue's name, short name and description using caller-loaded S2QL tables.</summary>
+    /// <param name="localeOrder">Exact locale FourCCs in fallback order; enumerated once.</param>
+    /// <param name="resolver">Returns a table for a valid nonzero S2QL handle, or null when unavailable.</param>
+    /// <returns>Strings with original references and source slots; absent references remain null.</returns>
+    /// <remarks>No I/O or caching occurs. Resolution follows <see cref="SummaryLocalization.ResolveS2ql"/>.</remarks>
+    public MatchmakerHeaderStrings ResolveStrings(IEnumerable<FourCC> localeOrder, Func<SummaryStringFile, S2qlStringTable?> resolver)
+    {
+        ArgumentNullException.ThrowIfNull(localeOrder);
+        ArgumentNullException.ThrowIfNull(resolver);
+        FourCC[] order = localeOrder.ToArray();
+        return new(
+            NameReference is null ? null : Localization.ResolveS2ql(NameReference, order, resolver),
+            ShortNameReference is null ? null : Localization.ResolveS2ql(ShortNameReference, order, resolver),
+            DescriptionReference is null ? null : Localization.ResolveS2ql(DescriptionReference, order, resolver));
+    }
 
     /// <summary>Gets every map entry, including its link and deltas, preserving order and duplicates.</summary>
     public IReadOnlyList<SummaryValue> Maps { get; }
@@ -107,3 +123,10 @@ public sealed class MatchmakerHeader
     /// <summary>Gets the complete stored configuration without inferring gameplay semantics.</summary>
     public SummaryValue? AlliedCommanderSettings { get; }
 }
+
+/// <summary>Queue strings with explicit provenance and unresolved references preserved.</summary>
+/// <param name="Name">Name resolution, or null if the header has no name reference.</param>
+/// <param name="ShortName">Short-name resolution, or null if the header has no short-name reference.</param>
+/// <param name="Description">Description resolution, or null if the header has no description reference.</param>
+public sealed record MatchmakerHeaderStrings(SummaryLocalizedString? Name, SummaryLocalizedString? ShortName,
+    SummaryLocalizedString? Description);

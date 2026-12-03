@@ -4,11 +4,11 @@
     <Version>0.1.0-preview.1</Version>
     <Authors>ipax77</Authors>
     <Copyright>Copyright (c) 2026 ipax77</Copyright>
-    <Description>Offline .NET 10 readers for StarCraft II Battle.net depot files. Supports S2GS game summaries, plain-BSN S2MH map headers, S2MI map information, S2QH matchmaker headers and S2ML localization, with lossless raw data, statistics, and build-order views.</Description>
-    <PackageTags>StarCraft2;BattleNet;depot;S2GS;S2MH;S2MI;S2QH;S2ML;parser;game-summary;map-header</PackageTags>
+    <Description>Offline .NET 10 readers for StarCraft II Battle.net depot files. Supports S2GS game summaries, plain-BSN S2MH map headers, S2MI map information, S2QH matchmaker headers and S2ML/S2QL localization, with lossless raw BSN data, statistics, and build-order views.</Description>
+    <PackageTags>StarCraft2;BattleNet;depot;S2GS;S2MH;S2MI;S2QH;S2ML;S2QL;parser;game-summary;map-header</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>Unreleased source changes add offline plain-BSN S2MH, S2MI and S2QH parsers. See docs/MATCHMAKER_HEADERS.md, docs/MAP_INFO.md, docs/MAP_HEADERS.md, docs/RELEASE_READINESS.md and docs/SUPPORTED_CASES.md. A new version must be chosen before publication.</PackageReleaseNotes>
+    <PackageReleaseNotes>Unreleased source changes add offline plain-BSN S2MH, S2MI and S2QH parsers and S2QL localization resolution. See docs/MATCHMAKER_HEADERS.md, docs/MAP_INFO.md, docs/MAP_HEADERS.md, docs/RELEASE_READINESS.md and docs/SUPPORTED_CASES.md. A new version must be chosen before publication.</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Sc2Depot.Tests" />

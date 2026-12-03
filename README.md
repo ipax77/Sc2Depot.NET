@@ -20,7 +20,8 @@ Source builds also include the unreleased [plain-BSN map-header reader](docs/MAP
 and [CLI export](docs/CLI.md) for `.s2mh` files; these features are not in the
 published `0.1.0-preview.1` packages. Source builds also add the
 [map-information decoder](docs/MAP_INFO.md) and CLI export for `.s2mi` files,
-and [matchmaker-header decoding](docs/MATCHMAKER_HEADERS.md) and CLI export for `.s2qh`.
+and [matchmaker-header decoding](docs/MATCHMAKER_HEADERS.md) and CLI export for `.s2qh`,
+including names and descriptions resolved from caller-supplied `.s2ql` files.
 
 ## Features
 

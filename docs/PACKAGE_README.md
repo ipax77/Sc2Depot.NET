@@ -5,8 +5,8 @@
 readers for StarCraft II Battle.net depot files. This source build supports game
 summaries (`.s2gs`), plain-BSN map headers (`.s2mh`), map information (`.s2mi`),
 and caller-supplied localization tables (`.s2ml`). Source builds also decode [S2QH matchmaker headers](docs/MATCHMAKER_HEADERS.md)
-with complete raw data and unresolved localization references.
-Maintained by `ipax77`. S2MH, S2MI and S2QH support are unreleased and not in the published
+with complete raw data and opt-in names/descriptions from caller-supplied `.s2ql` tables.
+Maintained by `ipax77`. S2MH, S2MI, S2QH and S2QL support are unreleased and not in the published
 `0.1.0-preview.1`; local validation retains that base version until the maintainer
 chooses a new release version. These local artifacts must not replace the published package.
 It has no third-party runtime package dependencies and does not require Python,

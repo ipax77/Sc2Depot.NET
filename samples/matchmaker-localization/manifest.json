@@ -1,0 +1,107 @@
+{
+  "formatVersion": 1,
+  "files": [
+    {
+      "header": "114b22a83e8e536d559de2bd386db4958c41cea8a8a4ea5088aa920dce43d79b.s2qh",
+      "label": "eu-smallest",
+      "locale": "deDE",
+      "localeIndex": 0,
+      "fileIndex": 0,
+      "handle": "7332716c0000455533015d59a4abe00aa3d4bb548b4b4f57ae739e7cf2ad0ea7caf9711294e546b2",
+      "sha256": "33015d59a4abe00aa3d4bb548b4b4f57ae739e7cf2ad0ea7caf9711294e546b2",
+      "bytes": 391,
+      "sourceRelativePath": "33/01/33015d59a4abe00aa3d4bb548b4b4f57ae739e7cf2ad0ea7caf9711294e546b2.s2ql",
+      "acquiredAtUtc": "2026-12-03T19:04:43.026108+00:00"
+    },
+    {
+      "header": "114b22a83e8e536d559de2bd386db4958c41cea8a8a4ea5088aa920dce43d79b.s2qh",
+      "label": "eu-smallest",
+      "locale": "enUS",
+      "localeIndex": 2,
+      "fileIndex": 0,
+      "handle": "7332716c000045559e22eeb76247fde4faa12a961bd5f6219caa431a8adc38c6d8ffb3b11efe5ce3",
+      "sha256": "9e22eeb76247fde4faa12a961bd5f6219caa431a8adc38c6d8ffb3b11efe5ce3",
+      "bytes": 350,
+      "sourceRelativePath": "9e/22/9e22eeb76247fde4faa12a961bd5f6219caa431a8adc38c6d8ffb3b11efe5ce3.s2ql",
+      "acquiredAtUtc": "2026-12-03T19:04:43.027147+00:00"
+    },
+    {
+      "header": "05ac2dad452a38b26301c0d4a638c23fbce8bed90ea3b9980d65d8de01a84514.s2qh",
+      "label": "us-large-map-pool",
+      "locale": "deDE",
+      "localeIndex": 0,
+      "fileIndex": 0,
+      "handle": "7332716c0000555345110f641333f06ddd23d812772fa82b55543d438e75dc7d4839c8b35b1d1600",
+      "sha256": "45110f641333f06ddd23d812772fa82b55543d438e75dc7d4839c8b35b1d1600",
+      "bytes": 254,
+      "sourceRelativePath": "45/11/45110f641333f06ddd23d812772fa82b55543d438e75dc7d4839c8b35b1d1600.s2ql",
+      "acquiredAtUtc": "2026-12-03T19:04:43.033860+00:00"
+    },
+    {
+      "header": "05ac2dad452a38b26301c0d4a638c23fbce8bed90ea3b9980d65d8de01a84514.s2qh",
+      "label": "us-large-map-pool",
+      "locale": "enUS",
+      "localeIndex": 2,
+      "fileIndex": 0,
+      "handle": "7332716c000055539b9240a17f74a24af41478938395b30726a30c9143577b6bf1f675b0befce621",
+      "sha256": "9b9240a17f74a24af41478938395b30726a30c9143577b6bf1f675b0befce621",
+      "bytes": 254,
+      "sourceRelativePath": "9b/92/9b9240a17f74a24af41478938395b30726a30c9143577b6bf1f675b0befce621.s2ql",
+      "acquiredAtUtc": "2026-12-03T19:04:43.034760+00:00"
+    },
+    {
+      "header": "1714be4dde3d2b42a143c3569a342a39f07440d4b8f86e74e5843ddf347277f2.s2qh",
+      "label": "commander-settings",
+      "locale": "deDE",
+      "localeIndex": 0,
+      "fileIndex": 0,
+      "handle": "7332716c00005553139ea2f200aad2d917b644332032c808e571f10870b2d3122d115db09acf35d0",
+      "sha256": "139ea2f200aad2d917b644332032c808e571f10870b2d3122d115db09acf35d0",
+      "bytes": 277,
+      "sourceRelativePath": "13/9e/139ea2f200aad2d917b644332032c808e571f10870b2d3122d115db09acf35d0.s2ql",
+      "acquiredAtUtc": "2026-12-03T19:04:43.035948+00:00"
+    },
+    {
+      "header": "1714be4dde3d2b42a143c3569a342a39f07440d4b8f86e74e5843ddf347277f2.s2qh",
+      "label": "commander-settings",
+      "locale": "enUS",
+      "localeIndex": 2,
+      "fileIndex": 0,
+      "handle": "7332716c00005553f3eb886b3aecaab724c7a32e544758666d8536d5236ea1b1557de8fbc376da6a",
+      "sha256": "f3eb886b3aecaab724c7a32e544758666d8536d5236ea1b1557de8fbc376da6a",
+      "bytes": 266,
+      "sourceRelativePath": "f3/eb/f3eb886b3aecaab724c7a32e544758666d8536d5236ea1b1557de8fbc376da6a.s2ql",
+      "acquiredAtUtc": "2026-12-03T19:04:43.036504+00:00"
+    },
+    {
+      "header": "b29305f19e76182aeb81ad360950f86ba77dd161b848f830d084683da6eb4067.s2qh",
+      "label": "eu-tournament",
+      "locale": "deDE",
+      "localeIndex": 0,
+      "fileIndex": 0,
+      "handle": "7332716c00004555fd19141c8f117be060f089cd1112870faf9c20d8c14c5f012affe43347f58018",
+      "sha256": "fd19141c8f117be060f089cd1112870faf9c20d8c14c5f012affe43347f58018",
+      "bytes": 419,
+      "sourceRelativePath": "fd/19/fd19141c8f117be060f089cd1112870faf9c20d8c14c5f012affe43347f58018.s2ql",
+      "acquiredAtUtc": "2026-12-03T19:04:43.037516+00:00"
+    },
+    {
+      "header": "b29305f19e76182aeb81ad360950f86ba77dd161b848f830d084683da6eb4067.s2qh",
+      "label": "eu-tournament",
+      "locale": "enUS",
+      "localeIndex": 2,
+      "fileIndex": 0,
+      "handle": "7332716c000045559391ad55c3a496b0a921644ead7920af3054735da892bb08364d2fa4cbc73cbb",
+      "sha256": "9391ad55c3a496b0a921644ead7920af3054735da892bb08364d2fa4cbc73cbb",
+      "bytes": 417,
+      "sourceRelativePath": "93/91/9391ad55c3a496b0a921644ead7920af3054735da892bb08364d2fa4cbc73cbb.s2ql",
+      "acquiredAtUtc": "2026-12-03T19:04:43.038205+00:00"
+    }
+  ],
+  "expectedSha256": "cfe82a3ca8683462d5627dc2ddab452386e816519c26ba916e60e9fe3c658d4b",
+  "reference": {
+    "repository": "https://github.com/sc2-arcade-watcher/sc2-file-format-docs",
+    "revision": "47a4ad3951e36a66ecd78c12b98e0fd24a61e49f",
+    "textDecoderGitBlobSha": "1b4aeddb4e05fffa51868f7f1d44cc92266450c1"
+  }
+}
