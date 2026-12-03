@@ -18,13 +18,22 @@ publication remains a manual maintainer action.
 Source builds add `MapHeaderParser`, `MapHeaderParseOptions`, `MapHeader`, and
 `DepotCacheHandle`, reusing the existing public raw-value and localization types.
 The [map-header contract](MAP_HEADERS.md) describes the additive API and the four
-real fixtures used for validation. Plain-BSN headers are supported; the CLI is
-unchanged. The library package includes the new contract, and its isolated consumer
+real fixtures used for validation. Plain-BSN headers are supported; S11 itself
+made no CLI change (S12 adds export below). The library package includes the new contract, and its isolated consumer
 check exercises all four headers as well as the existing seven summaries.
 
 These additions are not in the published `0.1.0-preview.1` packages. Local package
 checks retain the existing version; choose a new version before any publication.
 No package publication is part of S11.
+
+### Unreleased S12 CLI changes
+
+S12 source changes add S2MH CLI export selected by `.s2mh`/`.s2gs` extensions,
+case-insensitively, with `--format s2gs|s2mh` for overrides and binary stdin.
+Bare stdin retains its S2GS default, and the S2GS JSON envelope remains unchanged.
+The additive `mapHeader` JSON envelope and raw-root behavior are documented in
+the [CLI contract](CLI.md). These CLI changes are also unreleased; package checks
+build local artifacts only and do not replace the published preview.
 
 ### Existing release policy
 

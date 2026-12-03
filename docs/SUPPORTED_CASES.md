@@ -34,8 +34,10 @@ trailing/truncated input and stream ownership. Package-consumer checks exercise
 all four headers. See [the API contract](MAP_HEADERS.md).
 
 This is structural reference agreement, not independent semantic validation or
-universal map-header compatibility. ZpmC-wrapped S2MH is unsupported. The CLI still
-exports S2GS only; the published `0.1.0-preview.1` packages do not contain this API.
+universal map-header compatibility. ZpmC-wrapped S2MH is unsupported. S12 source
+builds add CLI export with extension selection and an explicit format option;
+all four headers have ordinary/raw JSON tests and installed-tool checks. The
+published `0.1.0-preview.1` packages do not contain these S2MH features.
 
 ## BSN schema compatibility
 

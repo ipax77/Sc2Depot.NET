@@ -287,6 +287,25 @@ slice rather than expanding this document into a specification.
     preserved baselines are unchanged. This is unreleased source support; the CLI
     remains S2GS-only, package versions are unchanged, and nothing was published.
 
+- [x] **S12 — CLI map-header export and format selection**
+  - Outcome: export S2GS and plain-BSN S2MH using case-insensitive filename
+    extensions, with an explicit format option for stdin and renamed files.
+  - Done when: all four headers export through the CLI with typed metadata and
+    optional complete raw roots; format/error/stream behavior and existing S2GS
+    output pass tests; Release, formatting and both package checks pass.
+  - Evidence: [CLI contract](CLI.md),
+    [tests](../tests/Sc2Depot.Tests/MapHeaderCliTests.cs), and
+    [installed-tool checks](../tools/cli-smoke/verify.ps1).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: restore and
+    Release build passed with zero warnings/errors; formatting verification and
+    all 307 MSTest cases passed, including 28 new CLI cases. Both local package
+    checks passed. The installed CLI exported all seven summaries and four map
+    headers, verified binary stdin/raw-header hash identity, case-insensitive
+    extension selection, explicit overrides and error exit codes. Documentation
+    links resolve. S2GS JSON conventions, runtime parsers, and fixture baselines
+    are unchanged; no parsing benchmark or performance claim was added. Package
+    versions remain unchanged and no packages were published.
+
 ## Project rename — 3 December 2026
 
 Renamed the solution to `Sc2Depot.NET.slnx`, the library/package namespace to

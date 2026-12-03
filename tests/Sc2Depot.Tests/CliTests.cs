@@ -100,7 +100,7 @@ public sealed class CliTests
     public void RawExportPreservesLargeIntegers()
     {
         GameSummary summary = GameSummaryParser.Parse(SummaryWireFixture.Container(SummaryWireFixture.Payload()));
-        using JsonDocument document = JsonDocument.Parse(SummaryJson.Serialize(summary, true, true));
+        using JsonDocument document = JsonDocument.Parse(DepotJson.Serialize(summary, true, true));
         Assert.AreEqual("18446744073709551615", document.RootElement.GetProperty("summary").GetProperty("simulationTime").GetString());
         JsonElement roots = document.RootElement.GetProperty("summary").GetProperty("roots");
         for (int index = 0; index < summary.Roots.Count; index++)

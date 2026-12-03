@@ -17,7 +17,8 @@ or third-party runtime NuGet dependencies.
 **Preview:** targets .NET 10; version `0.1.0-preview.1` is published on NuGet.
 The API may change during preview; see the [release policy](docs/RELEASE_READINESS.md).
 Source builds also include the unreleased [plain-BSN map-header reader](docs/MAP_HEADERS.md)
-for `.s2mh` files; it is not in the published `0.1.0-preview.1` packages.
+and [CLI export](docs/CLI.md) for `.s2mh` files; these features are not in the
+published `0.1.0-preview.1` packages.
 
 ## Features
 
@@ -54,6 +55,15 @@ sc2depot samples/f832a479883421a26422d27535e4ee726bbefd04315f43f47af34038336cff8
 Add `--raw` before the filename to include the full decoded tree. JSON goes to
 standard output and diagnostics to standard error. See the [CLI guide](docs/CLI.md)
 for options, output conventions, and source-build instructions.
+
+For map-header export with a source build, the CLI selects the decoder by file
+extension (case-insensitive):
+
+```powershell
+dotnet run --project src/Sc2Depot.Cli -- map.s2mh > map.json
+```
+
+Use `--format s2mh` for renamed files or binary stdin; bare `-` still means S2GS.
 
 ### Use the library
 

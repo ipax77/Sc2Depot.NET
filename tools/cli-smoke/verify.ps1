@@ -108,13 +108,48 @@ $raw = Invoke-Cli -Arguments @('--raw', '--compact', '-') -InputFile $samples[0]
 Require ($raw.Code -eq 0 -and $raw.Err -eq '') 'Raw stdin export failed.'
 $rawJson = $raw.Out | ConvertFrom-Json -Depth 512
 Require ($rawJson.summary.roots.Count -gt 0 -and $rawJson.summary.roots[0].wireBytes.Length -gt 0) 'Missing raw roots/wire bytes.'
+$mapDirectory = Join-Path $repoRoot 'samples/map-headers'
+$mapManifest = Get-Content -LiteralPath (Join-Path $mapDirectory 'manifest.json') -Raw | ConvertFrom-Json
+Require ($mapManifest.samples.Count -eq 4) 'Expected four map-header fixtures.'
+foreach ($sample in $mapManifest.samples) {
+    $result = Invoke-Cli -Arguments @('--compact', (Join-Path $mapDirectory $sample.file))
+    Require ($result.Code -eq 0 -and $result.Err -eq '') "Map-header export failed: $($sample.file): $($result.Err)"
+    $json = $result.Out | ConvertFrom-Json -Depth 512
+    Require ($json.formatVersion -eq 1 -and $json.mapHeader.id -ceq [string] $sample.observed.mapId -and
+        $json.mapHeader.version -ceq [string] $sample.observed.rawVersion -and
+        $json.mapHeader.fileName -ceq $sample.observed.filename -and
+        $json.mapHeader.resultDefinitions.Count -eq $sample.observed.resultDefinitionCount -and
+        $json.mapHeader.consumedBytes -eq $sample.bytes) 'Incomplete map-header JSON.'
+    Require ($json.mapHeader.PSObject.Properties.Name -cnotcontains 'raw') 'Unexpected complete raw header in default output.'
+}
+$smallHeader = $mapManifest.samples | Sort-Object bytes | Select-Object -First 1
+$smallPath = Join-Path $mapDirectory $smallHeader.file
+$mapRaw = Invoke-Cli -Arguments @('--format', 's2mh', '--raw', '--compact', '-') -InputFile $smallPath
+Require ($mapRaw.Code -eq 0 -and $mapRaw.Err -eq '') 'Map-header stdin export failed.'
+$mapRawJson = $mapRaw.Out | ConvertFrom-Json -Depth 512
+$rawBytes = [Convert]::FromBase64String($mapRawJson.mapHeader.raw.wireBytes)
+Require ([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($rawBytes)).ToLowerInvariant() -ceq $smallHeader.sha256) 'Raw map header differs from the original file.'
+$uppercasePath = Join-Path $runRoot 'map.S2MH'
+[IO.File]::Copy($smallPath, $uppercasePath)
+$uppercase = Invoke-Cli -Arguments @('--compact', $uppercasePath)
+Require ($uppercase.Code -eq 0 -and $uppercase.Err -eq '') 'Uppercase extension selection failed.'
+$renamedPath = Join-Path $runRoot 'map.bin'
+[IO.File]::Copy($smallPath, $renamedPath)
+$explicit = Invoke-Cli -Arguments @('--format', 'S2MH', '--compact', $renamedPath)
+Require ($explicit.Code -eq 0 -and $explicit.Err -eq '' -and $explicit.Out -ceq $uppercase.Out) 'Explicit format override differs from automatic selection.'
 foreach ($case in @(
     @{ Arguments = @(); Code = 2 },
     @{ Arguments = @('--unknown'); Code = 2 },
+    @{ Arguments = @('--format'); Code = 2 },
+    @{ Arguments = @('--format', 's2ml', '-'); Code = 2 },
+    @{ Arguments = @($renamedPath); Code = 2 },
     @{ Arguments = @((Join-Path $runRoot 'missing.s2gs')); Code = 1 },
+    @{ Arguments = @((Join-Path $runRoot 'missing.s2mh')); Code = 1 },
+    @{ Arguments = @('--format', 's2gs', $uppercasePath); Code = 1 },
+    @{ Arguments = @('--format', 's2mh', '-'); Code = 1 },
     @{ Arguments = @('-'); Code = 1 })) {
     $result = Invoke-Cli -Arguments $case.Arguments
     Require ($result.Code -eq $case.Code -and $result.Out -eq '' -and $result.Err.Length -gt 0) 'Failure exit/stream contract differs.'
 }
-Write-Output "Verified CLI package: $package"
+Write-Output "Verified CLI package (seven summaries, four map headers, raw/stdin exports and format selection): $package"
 Write-Output "SHA-256: $((Get-FileHash -LiteralPath $package).Hash.ToLowerInvariant())"

@@ -2,7 +2,8 @@
 
 Source builds expose an offline S2MH reader. This API is not included in the
 published `0.1.0-preview.1` packages; a new release version and publication remain
-separate decisions. The CLI continues to export S2GS summaries only.
+separate decisions. S12 source builds also provide [CLI JSON export](CLI.md),
+selecting S2MH automatically from the input file's extension.
 
 ```csharp
 using Sc2Depot;

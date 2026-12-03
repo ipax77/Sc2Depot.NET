@@ -5,11 +5,13 @@ namespace Sc2Depot.Cli;
 internal static class CliApplication
 {
     private const string Help = """
-        Usage: sc2depot [--raw] [--compact] [--strict] [--] <file.s2gs|->
+        Usage: sc2depot [--format s2gs|s2mh] [--raw] [--compact] [--strict] [--] <file|->
 
-        Parse one local S2GS file and write JSON to standard output.
-        Use - to read binary S2GS data from standard input.
+        Parse one local S2GS summary or plain-BSN S2MH map header and write JSON.
+        Select the format by file extension (.s2gs or .s2mh, case-insensitive).
+        Use - for binary stdin (defaults to S2GS); use --format s2mh - for a header.
 
+          --format    Override the extension with s2gs or s2mh, including for stdin.
           --raw       Include complete decoded roots and their original wire bytes.
           --compact   Write compact JSON instead of indented JSON.
           --strict    Enforce the pinned schema's bounds and string validity.
@@ -42,8 +44,10 @@ internal static class CliApplication
         bool compact = false;
         bool strict = false;
         bool pathsOnly = false;
-        foreach (string argument in args)
+        string? format = null;
+        for (int index = 0; index < args.Length; index++)
         {
+            string argument = args[index];
             if (!pathsOnly)
             {
                 switch (argument)
@@ -52,6 +56,15 @@ internal static class CliApplication
                     case "--compact": compact = true; continue;
                     case "--strict": strict = true; continue;
                     case "--": pathsOnly = true; continue;
+                    case "--format":
+                        if (format is not null || index + 1 >= args.Length || !TryFormat(args[index + 1], out format))
+                        {
+                            error.WriteLine("Specify --format once with s2gs or s2mh. Use --help for usage.");
+                            return 2;
+                        }
+
+                        index++;
+                        continue;
                 }
 
                 if (argument.StartsWith('-') && argument != "-")
@@ -78,19 +91,32 @@ internal static class CliApplication
 
         try
         {
-            GameSummaryParseOptions options = new() { StrictSchemaBounds = strict };
-            GameSummary summary;
+            if (format is null)
+            {
+                string extension = Path.GetExtension(path);
+                if (path == "-")
+                {
+                    format = "s2gs";
+                }
+                else if (!TryFormat(extension.StartsWith('.') ? extension[1..] : extension, out format))
+                {
+                    error.WriteLine("Cannot select a format: use a .s2gs or .s2mh file, or specify --format s2gs|s2mh.");
+                    return 2;
+                }
+            }
+
+            string json;
             if (path == "-")
             {
-                summary = GameSummaryParser.Parse(input, options);
+                json = ParseAndSerialize(input, format, raw, compact, strict);
             }
             else
             {
                 using FileStream file = File.OpenRead(path);
-                summary = GameSummaryParser.Parse(file, options);
+                json = ParseAndSerialize(file, format, raw, compact, strict);
             }
 
-            output.WriteLine(SummaryJson.Serialize(summary, raw, compact));
+            output.WriteLine(json);
             return 0;
         }
         catch (Exception exception) when (exception is IOException or InvalidDataException
@@ -100,4 +126,16 @@ internal static class CliApplication
             return 1;
         }
     }
+
+    private static bool TryFormat(string value, out string? format)
+    {
+        format = value.Equals("s2gs", StringComparison.OrdinalIgnoreCase) ? "s2gs"
+            : value.Equals("s2mh", StringComparison.OrdinalIgnoreCase) ? "s2mh" : null;
+        return format is not null;
+    }
+
+    private static string ParseAndSerialize(Stream input, string? format, bool raw, bool compact, bool strict) =>
+        format == "s2mh"
+            ? DepotJson.Serialize(MapHeaderParser.Parse(input, new() { StrictSchemaBounds = strict }), raw, compact)
+            : DepotJson.Serialize(GameSummaryParser.Parse(input, new() { StrictSchemaBounds = strict }), raw, compact);
 }

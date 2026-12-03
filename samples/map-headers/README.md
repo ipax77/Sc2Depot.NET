@@ -8,7 +8,8 @@ download was needed.
 
 S10 was a fixture and reference-validation milestone. S11 source builds now expose
 the public [S2MH decoder](../../docs/MAP_HEADERS.md), validated against these
-unchanged baselines. This API is unreleased; the CLI still exports S2GS only.
+unchanged baselines. S12 adds [CLI export](../../docs/CLI.md) for these files.
+Both S2MH APIs and CLI support are unreleased source-build features.
 
 ## Corpus and provenance
 
