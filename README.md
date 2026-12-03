@@ -120,7 +120,8 @@ summary files separately.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the repository layout, build and test
 commands, reference validation, and benchmarking. [AGENTS.md](AGENTS.md) provides
 repository guidance for coding agents. CI is configured to build, test, and verify
-packages on Windows and Linux, with a separate Python reference-validation job.
+packages on Windows and Linux. Python reference verification is available as a
+manual development check.
 
 ## License
 

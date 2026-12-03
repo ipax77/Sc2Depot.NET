@@ -103,8 +103,9 @@ hash is checked against it. The consumer has exactly one PackageReference and no
 ProjectReference, builds with the shared quality baseline, and runs all seven
 real summaries, localization/build views, real observers, stream ownership, and
 malformed-input behavior. Python reference validation is separate from the .NET
-and package-consumer checks. CI runs both kinds of check; package publishing is
-deliberately not a CI action.
+and package-consumer checks. CI runs the .NET tests and package checks; Python
+reference verification is a manual development/release check. Package publishing
+is deliberately not a CI action.
 
 ## Local validation result — 3 December 2026
 

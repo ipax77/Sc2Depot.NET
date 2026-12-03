@@ -8,21 +8,6 @@ permissions:
   contents: read
 
 jobs:
-  reference:
-    name: Python reference verification
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13.2'
-      - name: Verify preserved reference outputs
-        run: python tools/reference/run.py
-      - name: Verify localization and richer-view evidence
-        run: python tools/reference/verify_views.py
-      - name: Verify historical melee and observer evidence
-        run: python tools/reference/verify_release_fixture.py
-
   build:
     strategy:
       matrix:

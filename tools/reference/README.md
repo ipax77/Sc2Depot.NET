@@ -4,7 +4,8 @@ Tested with **Python 3.13.2** on Windows. The runner requires Python 3.13 or
 newer. No pip packages, virtual environment, installed StarCraft II, credentials,
 or network access are needed. Python is development/test tooling only.
 
-CI runs this verification in its own Python job. The separate
+Run this verification manually when changing reference tooling, schemas,
+fixtures, or preserved baselines; it is not part of automatic CI. The separate
 [.NET fixture harness](../../samples/README.md#net-fixture-verification) loads and
 checks the preserved inputs and baselines without invoking this runner. Neither
 the .NET runtime library nor its tests depend on Python.
@@ -97,7 +98,7 @@ Run `python -B tools/reference/verify_views.py` to verify four hash-addressed S2
 files, their original summary slots, every string against both ElementTree and
 the pinned loader, localized real score/graph views, and a synthetic build-order
 fixture. See [provenance](../../samples/localization/README.md) and
-[evidence boundaries](../../samples/views/README.md). CI runs this offline check
+[evidence boundaries](../../samples/views/README.md). Run this offline check
 separately from the unchanged original baselines. `--update` explicitly replaces
 only `samples/views/expected.json`; normal runs write actual output under ignored
 `artifacts/reference`. It never downloads data or modifies upstream tooling.

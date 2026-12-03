@@ -264,6 +264,11 @@ are unchanged; the rename adds no new format support or performance claim.
 
 ## Boundaries and later work
 
+Automatic CI runs the .NET build, tests, package checks, and benchmark smoke jobs
+on Windows and Linux. Python reference verification is now manual; see
+[contributor commands](../CONTRIBUTING.md#reference-validation). Earlier slice
+entries record the CI configuration used at those milestones.
+
 The library/package namespace is now `Sc2Depot`, with canonical repository
 [ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET). Potential extensions
 include `.s2mh` map headers, `.s2mi` map information, and `.s2qh` matchmaker headers.

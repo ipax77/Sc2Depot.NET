@@ -144,7 +144,9 @@ python -B tools/reference/verify_views.py
 python -B tools/reference/verify_release_fixture.py
 ```
 
-CI runs these commands in a separate Python reference job. The S08 check verifies
+These commands are manual development checks, outside automatic CI. Run them
+when changing reference tooling, schemas, fixtures, or preserved baselines.
+The S08 check verifies
 eight real S2ML files and the additional semantic fixtures without network access,
 including all 128 real build events against independent sc2reader sources.
 The S09 check verifies the historical fixture's complete tree, observers, and
