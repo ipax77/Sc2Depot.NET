@@ -96,7 +96,7 @@ a JSON export API; JSON export is provided by the separate CLI. Public typed-vie
 the original five fixtures' map, player, and result fields and exercise synthetic unknown,
 empty/computer/observer cases. Byte and stream parsing share limits; tests cover
 short reads, current positions, EOF, ownership on failure, and input independence.
-Statistic tests compare all 1,380 samples per real fixture and exercise custom
+Statistic tests compare all 1,380 samples per original Direct Strike fixture and exercise custom
 namespaces, missing/duplicate definitions, repeated instances, incomplete keys,
 empty slots, and missing/unknown/raw values with synthetic wire fixtures.
 
@@ -158,8 +158,9 @@ fetching, API authentication, database ingestion and dsstats ratings
 belong outside its core. The `src/tools/sc2arcade.v2test` tool in the dsstats repository investigates API
 ingestion independently.
 
-These notes distinguish Talv's statements, upstream findings, local observations,
-and our proposed design. See the dated evidence before relying on an API detail.
+The [source notes](docs/SOURCES.md) distinguish Talv's statements, upstream findings,
+local observations, and proposed design. See the dated evidence before relying
+on an API detail.
 
 ## Repository history and releases
 

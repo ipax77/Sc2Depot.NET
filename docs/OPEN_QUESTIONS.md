@@ -1,8 +1,8 @@
 # Open questions
 
-No additional information is needed to preserve this research or start a decoder.
-The following items matter before committing to a public library contract or
-production integration.
+The initial preview parser and its validation corpus are implemented. The
+following questions remain for broader compatibility, a stable public contract,
+and production integration.
 
 ## With Talv
 

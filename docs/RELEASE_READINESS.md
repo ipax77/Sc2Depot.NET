@@ -15,11 +15,11 @@ candidate; decide the stable compatibility contract before a 1.0 release.
 No package has been published by this validation work. A configured `Authors`
 field is metadata, not proof of control of a NuGet.org account/package ID.
 
-There is no configured Git remote in this checkout, so no repository URL or
-Source Link URL is fabricated. Before publication, confirm the canonical source
+At the 3 December 2026 local review, no Git remote was configured and package
+repository/Source Link metadata was not set. Before publishing a package, confirm the canonical source
 repository and registry owner, supply accurate repository metadata, review the
 candidate and hosted CI results, choose the publication channel, then obtain the
-separate publication decision. The repository has no automatic push workflow.
+separate publication decision. CI does not publish packages automatically.
 
 ## Public API and documentation review
 

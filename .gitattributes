@@ -7,6 +7,8 @@
 /tools/reference/upstream.lock.json text eol=lf
 /samples/reference/**/*.json text eol=lf
 *.s2ml binary
+*.s2gs binary
+*.SC2Replay binary
 /samples/views/*.json text eol=lf
 /samples/localization/*.json text eol=lf
 /samples/build-order/*.json text eol=lf

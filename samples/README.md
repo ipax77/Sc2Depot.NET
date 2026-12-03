@@ -40,7 +40,7 @@ The filenames are:
 - [EU commanders](787155199d95d1e9434d1e15b160a32cd35d16049dd8d5f05ef8df67d3690803.s2gs)
 
 These are game-data fixtures with public player identifiers, not synthetic data
-or project-authored content. The project scaffold's future license does not
+or project-authored content. The project's MIT license does not
 establish a license for these third-party bytes. Keep their provenance when moving
 them to a separate repository or packaging fixtures.
 
@@ -160,4 +160,4 @@ for sample in manifest["samples"]:
 ```
 
 Run without Python's `-O` flag so assertions remain enabled. This check is a
-fixture integrity aid, not the future .NET parser's input-validation design.
+fixture integrity aid, not the .NET parser's input-validation design.

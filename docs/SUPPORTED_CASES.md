@@ -56,8 +56,10 @@ and [compiled catalog layout](https://github.com/sc2-arcade-watcher/sc2-file-for
 
 ## Explicit exclusions
 
-- No replay reconstruction, writing/encoding API, semantic JSON exporter,
+- The library has no replay reconstruction, writing/encoding API, JSON exporter,
   downloader/cache service, database integration, or dsstats rating logic.
+  JSON export is available through the separate `Sc2GameSummary.Cli` tool;
+  see the repository's `docs/CLI.md` for its output contract.
 - No Direct Strike commander inference, game-data label fallback, implicit map
   lookup, or promise that S2ML alone names every score row.
 - No wall-clock conversion: `WholeGameSeconds` is an arithmetic Q12 shift;

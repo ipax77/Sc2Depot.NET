@@ -7,17 +7,16 @@ Talv invited help with a C#/.NET library for parsing the S2GS data used by his n
 backend. He described access to score-screen statistics and build orders. A
 reusable parser can serve his backend and applications such as dsstats.
 
-The initial design proposed a schema-driven decoder plus typed summary models.
-That architecture, the name Sc2GameSummary, .NET 10, a NuGet package, and an MIT
-license were proposals; Talv has not confirmed them here. The current
-[roadmap](roadmap.md) targets .NET 10, and the repository now includes an
-[MIT license](../LICENSE). S09 records the maintainer-approved package ID
+The library implements a schema-driven decoder with typed summary models,
+targeting .NET 10 under the [MIT license](../LICENSE). The
+[roadmap](roadmap.md) records implementation and validation milestones.
+S09 records the maintainer-approved package ID
 `Sc2GameSummary`, author/maintainer `ipax77`, initial version `0.1.0-preview.1`,
 and [manual publication policy](RELEASE_READINESS.md). Registry ownership and
 the canonical repository must be confirmed before a separate publication decision;
 these local choices do not imply Talv's approval.
 
-## Proposed boundaries
+## Architecture and boundaries
 
 | Layer | Responsibility |
 | --- | --- |
@@ -25,11 +24,12 @@ these local choices do not imply Talv's approval.
 | BSN decoder | Load an explicit protocol schema and decode typed values, defaults and unknown fields |
 | S2GS models | Interpret roots as map, players, results, definitions and statistic samples |
 | Localization | Resolve S2ML references through a caller-supplied resolver |
-| Optional tooling | Depot/cache adapter, diagnostic CLI and JSON export |
+| CLI | JSON export through the separate `Sc2GameSummary.Cli` project |
+| Caller integrations | Network/depot access, caching, authentication, and storage |
 
-These can begin as namespaces in one assembly. Separate packages are not required
-to establish the boundaries. Core parsing must work offline with no dsstats,
-EF Core, ASP.NET, credentials or installed SC2 dependency.
+The parser, decoder, models, and localization live in one library assembly. The
+CLI is a separate tool package. Core parsing works offline with no dsstats,
+EF Core, ASP.NET, credentials, or installed SC2 dependency.
 
 ## Work sequence
 
