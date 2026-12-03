@@ -3,7 +3,7 @@ using System.IO.Compression;
 
 namespace Sc2GameSummary.Containers;
 
-// This low-level contract stays internal until the typed parsing API is designed.
+// Internal inflation primitive used by the public typed parsing API.
 internal static class ZpmcContainerReader
 {
     internal const int HeaderSize = 16;

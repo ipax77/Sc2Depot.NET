@@ -21,9 +21,11 @@ production integration.
   with explicit catalog selection; numeric type IDs remain catalog/build-specific.
 - Authentic per-field client default values: the pinned schema has none. S04
   preserves absence and accepts explicitly supplied defaults rather than guessing.
-- Public compatibility policy. S04 makes schema bounds optional and resource
-  limits mandatory, and retains unknown fields/enums and original bytes. See the
-  [decoder contract](BSN_DECODER.md); unresolved string views still belong to S08.
+- Released API compatibility policy. The initial S06 [public contract](TYPED_SUMMARIES.md)
+  exposes typed views and lossless raw access, keeps streams caller-owned, and
+  preserves unknown values. Schema bounds remain optional and resource limits
+  mandatory; a long-term release compatibility promise is not yet established.
+  Localization still belongs to S08.
 - Which clock units Direct Strike actually records, and how its commander and
   custom-statistic fields map to dsstats concepts.
 - Whether encoding/roundtripping is required or only decoding. Encoding is useful

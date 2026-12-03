@@ -93,3 +93,49 @@ All 15 measurements completed. Reports are ignored under
 `Sc2GameSummary.Benchmarks.ContainerBenchmarks-report-github.md`. CI's existing
 wildcard Dry job automatically includes the ten new structural benchmarks;
 a hosted run has not yet been observed.
+
+## S06 typed parsing measurement — 3 December 2026
+
+`StructuralDecodingBenchmarks.ParseTypedSummary` calls the public byte-memory
+parser on a complete container. This includes validation, inflation, full BSN
+decoding, and typed map/player/result views with all raw roots retained. Schema
+initialization and file I/O remain outside measurement. It does not measure the
+stream overload's compressed buffering, later raw-view traversal, or localization.
+
+The environment and ShortRun settings match S05: SDK 10.0.403, runtime 10.0.15,
+BenchmarkDotNet 0.15.8, one launch, three warmups, and three measured iterations.
+No additional builds or test runs were launched during measurement. These remain
+preliminary observations with wide confidence intervals, not regression thresholds.
+
+| Fixture | Typed parse mean | Standard deviation | Allocated per operation |
+| --- | ---: | ---: | ---: |
+| eu-commanders | 17.83 ms | 0.189 ms | 18.02 MiB |
+| eu-pax-11256 | 17.60 ms | 0.086 ms | 18.02 MiB |
+| eu-pax-11257 | 17.24 ms | 0.271 ms | 18.02 MiB |
+| eu-talv-example | 17.63 ms | 0.064 ms | 18.02 MiB |
+| us-commanders | 17.47 ms | 0.294 ms | 18.00 MiB |
+
+The two established structural methods were rerun in the same invocation. Their
+implementation is unchanged; allocation matches S05 at the reported precision
+(17.80–17.82 MiB decode-only; 17.98–18.00 MiB with inflation). Timing differences
+are noisy; they do not establish a speedup, slowdown, or exact projection overhead.
+
+| Fixture | S05 decode mean | S06 decode mean (std. dev.) | S05 inflate + decode mean | S06 inflate + decode mean (std. dev.) |
+| --- | ---: | ---: | ---: | ---: |
+| eu-commanders | 17.16 ms | 17.73 ms (0.486 ms) | 17.19 ms | 17.54 ms (0.154 ms) |
+| eu-pax-11256 | 17.23 ms | 17.34 ms (0.189 ms) | 17.16 ms | 17.10 ms (0.993 ms) |
+| eu-pax-11257 | 17.66 ms | 17.36 ms (0.297 ms) | 17.59 ms | 17.40 ms (0.390 ms) |
+| eu-talv-example | 17.73 ms | 16.31 ms (0.251 ms) | 17.83 ms | 17.81 ms (0.150 ms) |
+| us-commanders | 17.02 ms | 16.82 ms (0.453 ms) | 17.45 ms | 16.53 ms (1.101 ms) |
+
+All 15 measurements completed using:
+
+```powershell
+dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' --job Short --artifacts artifacts/benchmarks/s06
+```
+
+The report is ignored at
+`artifacts/benchmarks/s06/results/Sc2GameSummary.Benchmarks.StructuralDecodingBenchmarks-report-github.md`.
+Managed allocations are cumulative per operation, not retained size. The existing
+CI wildcard Dry job includes the five typed-parser cases automatically; a hosted
+run has not yet been observed.

@@ -42,4 +42,9 @@ public class StructuralDecodingBenchmarks
     /// <returns>The complete structural tree and owned inflated payload.</returns>
     [Benchmark]
     public object InflateAndDecode() => S2gsStructuralReader.Read(container);
+
+    /// <summary>Parses a complete container and constructs public typed views with all raw roots retained.</summary>
+    /// <returns>The owned typed summary.</returns>
+    [Benchmark]
+    public GameSummary ParseTypedSummary() => GameSummaryParser.Parse(container);
 }

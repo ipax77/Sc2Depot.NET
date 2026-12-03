@@ -32,7 +32,8 @@ assume every localization file is hosted in the match's region.
 assemblies. It takes one complete `ReadOnlyMemory<byte>` container and returns a
 new owned byte array containing the inflated BSN bytes. It neither mutates nor
 copies the input, performs file/network I/O, nor interprets BSN roots. Caller-owned
-stream handling and the public typed parsing API are deferred to S06.
+stream handling and the public typed parsing API are provided by the S06
+[GameSummaryParser](TYPED_SUMMARIES.md), which wraps this internal reader.
 
 The reader requires the 16-byte header, exact `ZpmC` magic, version zero, and an
 unsigned little-endian 64-bit payload length. Default limits are 16 MiB for the

@@ -130,14 +130,31 @@ slice rather than expanding this document into a specification.
     17.16–17.83 ms / 17.98–18.00 MiB. These are preliminary warm-schema managed
     allocation/time baselines; container allocations are unchanged. The existing
     CI wildcard includes the new benchmarks; a hosted run has not yet been observed.
+    Implementation commit: `52f9ee6`.
 
-- [ ] **S06 — Typed summary models**
+- [x] **S06 — Typed summary models**
   - Outcome: expose map, player, and result data through byte/stream parsing
     entry points.
   - Done when: tests preserve original player slots, raw clocks, and unknown
     values, including empty/computer/observer cases; parsing failures and stream
     ownership are documented.
-  - Evidence: —
+  - Evidence: [public parser](src/Sc2GameSummary/GameSummaryParser.cs),
+    [typed models](src/Sc2GameSummary/GameSummary.cs),
+    [lossless raw views](src/Sc2GameSummary/SummaryValue.cs),
+    [API and ownership contract](docs/TYPED_SUMMARIES.md),
+    [model tests](tests/Sc2GameSummary.Tests/GameSummaryTests.cs), and
+    [input/stream tests](tests/Sc2GameSummary.Tests/GameSummaryParserTests.cs).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
+    passed with zero warnings/errors; formatting verification passed; all 177
+    MSTest cases passed. All five fixtures' typed fields match preserved structural
+    data through the byte/stream API; synthetic cases retain empty/computer/Watcher
+    slots, unknown variants/enums/fields, raw clocks, unsigned extremes, and absent
+    fields. Tests cover non-seekable short reads, current position, source ownership
+    on success/failure, input independence, malformed data, and every public limit.
+    Fifteen BenchmarkDotNet ShortRun measurements completed; typed parsing means
+    17.24–17.83 ms / 18.00–18.02 MiB. Structural allocation baselines are unchanged
+    at reported precision; timings remain preliminary. See [measurements](docs/BENCHMARKS.md).
+    The existing CI wildcard includes the new cases; a hosted run has not yet been observed.
 
 - [ ] **S07 — Statistics**
   - Outcome: associate statistic definitions and samples by `(namespace, id)`.

@@ -4,14 +4,16 @@ Starting point for a standalone C#/.NET library that reads StarCraft II Battle.n
 game summaries (`.s2gs`). Created on 3 December 2026 from the Talv discussion,
 published format research, and live API/depot checks.
 
-**Status: complete internal structural decoding of the five preserved S2GS fixtures.** The
+**Status: public byte/stream parsing with typed map, player, and result views.** The
 solution contains a library, MSTest tests, and a BenchmarkDotNet runner under
 shared quality gates. MSTest verifies the five real inputs and their saved
 structural baselines. An internal container reader validates headers, inflates
 bounded payloads, and rejects incomplete or trailing compressed data. The BSN
 decoder reads the full root sequence using the embedded pinned schema. Every
 serialized value, root boundary, and consumed byte count matches the saved
-structural references. The public summary API follows in the [roadmap](roadmap.md).
+structural references. Typed views preserve original slots, raw clocks, and
+unknown values; complete raw roots remain accessible. Statistics and localization
+follow in the [roadmap](roadmap.md).
 
 ## Start here
 
@@ -19,6 +21,7 @@ structural references. The public summary API follows in the [roadmap](roadmap.m
 - [Scope and boundaries](docs/SCOPE.md): library purpose and research guidance.
 - [Binary format notes](docs/FORMAT.md): container, decoder, statistics and pitfalls.
 - [BSN decoder contract](docs/BSN_DECODER.md): values, defaults, schema selection, and limits.
+- [Typed summary API](docs/TYPED_SUMMARIES.md): usage, models, raw access, errors, and stream ownership.
 - [API and raw file access](docs/API_ACCESS.md): verified acquisition path and draft differences.
 - [Open questions](docs/OPEN_QUESTIONS.md): decisions and evidence still needed.
 - [Sources](docs/SOURCES.md): primary references and validation evidence.
@@ -26,6 +29,27 @@ structural references. The public summary API follows in the [roadmap](roadmap.m
   provenance and validation.
 - [Python reference decoder](tools/reference/README.md): pinned offline tooling,
   self-tests and reproducible expected JSON for all five samples.
+
+## Parse a summary
+
+```csharp
+using Sc2GameSummary;
+
+GameSummary summary = GameSummaryParser.Parse(File.ReadAllBytes("match.s2gs"));
+foreach (SummaryPlayer player in summary.Players)
+{
+    Console.WriteLine($"Slot {player.Slot}: {player.PlayerObject?.ObjectType?.Name}, {player.Result?.Name}");
+}
+
+using FileStream stream = File.OpenRead("match.s2gs");
+GameSummary fromStream = GameSummaryParser.Parse(stream); // Leaves stream open.
+```
+
+The parser reads one complete ZpmC container using the embedded schema. It keeps
+empty/computer/observer slots, unknown numeric values, and raw timestamps.
+`GameSummaryParseOptions` configures bounded resource use and optional schema
+bounds. See the [API contract](docs/TYPED_SUMMARIES.md) before interpreting clock
+units or handling missing fields and unknown values.
 
 ## Build and validate
 
@@ -78,7 +102,10 @@ The structural tests compare every decoded value directly with the unchanged
 Python JSON, including all 15 root types/spans and exact consumption per fixture.
 Malformed sequences, incomplete roots, variable root counts, and shared limits
 have additional coverage. JSON comparison is test-only; the library retains raw
-nodes and bytes without adding a JSON export API or interpreting game semantics.
+nodes and bytes without adding a JSON export API. Public typed-view tests compare
+all five fixtures' map, player, and result fields and exercise synthetic unknown,
+empty/computer/observer cases. Byte and stream parsing share limits; tests cover
+short reads, current positions, EOF, ownership on failure, and input independence.
 
 List available benchmarks, then exercise the runner with a short smoke job:
 
@@ -96,14 +123,15 @@ I/O. Run a short measurement or omit `--job Short` for the default full job:
 dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*ContainerBenchmarks*' --job Short --artifacts artifacts/benchmarks/s03
 ```
 
-Measure full structural decoding with a warm schema, excluding file I/O:
+Measure structural and typed decoding with a warm schema, excluding file I/O:
 
 ```powershell
-dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' --job Short --artifacts artifacts/benchmarks/s05
+dotnet run --project benchmarks/Sc2GameSummary.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks*' --job Short --artifacts artifacts/benchmarks/s06
 ```
 
 `DecodePayload` measures BSN decoding alone; `InflateAndDecode` also includes the
-container reader. See [measurements](docs/BENCHMARKS.md) for the results and their
+container reader; `ParseTypedSummary` also constructs public typed views. See
+[measurements](docs/BENCHMARKS.md) for the results and their
 limits. CI executes all benchmarks as Dry smoke jobs. Reports are ignored
 under `artifacts/`; the default `BenchmarkDotNet.Artifacts/` directory is also ignored.
 Package restore needs NuGet access or a populated package cache; the runtime
@@ -121,8 +149,8 @@ CI runs this command in a separate Python reference job. The .NET build and test
 jobs do not require Python. Normal verification writes only ignored artifacts;
 baseline regeneration is an explicit, reviewed reference-tooling operation.
 
-The parser should eventually accept bytes or a stream and return game-summary
-data. Network fetching, API authentication, database ingestion and dsstats ratings
+The parser accepts bytes or a stream and returns game-summary data. Network
+fetching, API authentication, database ingestion and dsstats ratings
 belong outside its core. The `src/tools/sc2arcade.v2test` tool in the dsstats repository investigates API
 ingestion independently.
 

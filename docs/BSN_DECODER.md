@@ -3,7 +3,7 @@
 The internal `BsnSchema`, `BsnDecoder`, and node types implement one-value decoding
 against an explicit catalog. `S2gsStructuralReader` drives the complete S2GS root
 sequence, and tests compare its trees directly with the saved structural JSON.
-The public summary API belongs to S06.
+The public S06 parser and typed/raw views are described in [TYPED_SUMMARIES.md](TYPED_SUMMARIES.md).
 
 ## Schema selection and distribution
 

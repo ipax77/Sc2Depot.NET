@@ -90,6 +90,12 @@ including root types, contiguous spans, and exact consumption. They require no
 Python and never replace expected files. The separately run Python check still
 performs both roundtrips; C# encoding remains outside the current scope.
 
+S06 public-parser tests also compare typed map entries, player objects, roles,
+results, raw clocks, and all 16 summary-player slots with these structural
+references. Each real fixture is exercised through both byte and stream entry
+points. Computer, Watcher, unknown-value, and missing-field cases use separate
+synthetic wire fixtures; they do not expand the real-world corpus coverage.
+
 ## Paired PAX replays
 
 | Replay | S2GS | API lobby |
