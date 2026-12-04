@@ -1,135 +1,97 @@
-# Release readiness: 0.1.0-preview.1
+# Release readiness: 1.0.0 (unpublished)
 
-## Publication status
+## Status and identity
 
-The maintainer published both preview packages on NuGet on 3 December 2026:
+Both projects now build local `1.0.0` packages: library/namespace `Sc2Depot`,
+tool package `Sc2Depot.Cli`, command `sc2depot`. Maintainer: `ipax77`;
+license: MIT; target: .NET 10; canonical source:
+[ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET).
 
-- [Sc2Depot 0.1.0-preview.1](https://www.nuget.org/packages/Sc2Depot/0.1.0-preview.1)
-- [Sc2Depot.Cli 0.1.0-preview.1](https://www.nuget.org/packages/Sc2Depot.Cli/0.1.0-preview.1)
+The maintainer requested 1.0 preparation on 3 December 2026 and explicitly
+excluded publication. **1.0.0 has not been published by this preparation pass.**
+The previously published packages are
+[Sc2Depot 0.1.0-preview.1](https://www.nuget.org/packages/Sc2Depot/0.1.0-preview.1)
+and [Sc2Depot.Cli 0.1.0-preview.1](https://www.nuget.org/packages/Sc2Depot.Cli/0.1.0-preview.1).
+Local checks must never replace those immutable registry versions.
 
-The [Windows/Linux CI run](https://github.com/ipax77/Sc2Depot.NET/actions/runs/47154235459)
-passed. The local validation record below describes the earlier readiness review;
-publication remains a manual maintainer action.
+The [1.x compatibility policy](COMPATIBILITY.md) freezes the public API and
+documents CLI/JSON evolution, behavior guarantees and evidence limits. See the
+[support matrix](SUPPORTED_CASES.md) for tested formats, fixtures and exclusions.
+No universal historical/future game support or throughput guarantee is implied.
 
-## Agreed identity and policy
+## Release notes: 0.1.0-preview.1 to 1.0.0
 
-On 3 December 2026 the maintainer approved package ID `Sc2Depot`, initial
-version `0.1.0-preview.1`, author/maintainer `ipax77`, local/CI package validation,
-and manual publication only after a separate release decision. The project is
-MIT-licensed and targets .NET 10. This does not claim endorsement or ownership
-by Talv, sc2arcade, Blizzard, or sc2reader's authors.
+- Retains offline S2GS summaries, S2ML localization, complete raw data, statistics,
+  score groups, graphs and build orders from the published preview.
+- Adds plain-BSN S2MH map-header, S2MI map-information and S2QH matchmaker-header
+  byte/stream parsers with typed metadata and complete raw/input preservation.
+- Adds bounded S2QL XML tables and explicit queue-name/description resolution
+  through caller-supplied tables, with ordered locale fallback.
+- Adds CLI extension selection and `--format s2gs|s2mh|s2mi|s2qh`, including
+  binary stdin; bare stdin remains S2GS. `--allow-legacy-trailing-byte` is S2MI-only.
+  `--s2ql-directory` and ordered `--locale` options enable local S2QH localization.
+- Retains S2GS JSON conventions. New envelopes use `formatVersion: 1` and preserve
+  arbitrary-precision numbers, raw bytes, slots, duplicates and unresolved values.
+- Establishes a reviewed public API inventory and complete JSON contract snapshots.
+  No parser algorithm or existing fixture/reference baseline changes are part of
+  the 1.0 preparation slice.
 
-This is a preview API. Later preview versions may change signatures and behavior;
-changes must be described in release notes. Do not silently replace an already
-published package version. Stable 1.0 compatibility is not promised by this
-candidate; decide the stable compatibility contract before a 1.0 release.
-Validation commands build and check local artifacts; they do not publish packages.
+Existing S2GS/S2ML consumers can update the package reference without a namespace
+or API migration. New formats follow their linked contracts: [S2MH](MAP_HEADERS.md),
+[S2MI](MAP_INFO.md), [S2QH/S2QL](MATCHMAKER_HEADERS.md), and [CLI](CLI.md).
 
-The project is named `Sc2Depot.NET`, with library package/namespace `Sc2Depot`,
-tool package `Sc2Depot.Cli`, and CLI command `sc2depot`. The canonical source
-repository is [ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET).
-Shared build settings supply the repository URL, Git repository type, and package
-project URL. Before publishing a package, confirm the registry owner, review the
-candidate and hosted CI results, choose the publication channel, then obtain the
-separate publication decision. CI does not publish packages automatically.
+## Package and performance review
 
-## Public API and documentation review
+The library package must identify `Sc2Depot` / `1.0.0` / `ipax77`, SPDX `MIT`,
+canonical repository metadata, and the packaged README, with no runtime package
+dependencies. The CLI must identify `Sc2Depot.Cli` / `1.0.0` and install as
+`sc2depot`. Both smoke scripts enforce the reviewed version.
 
-Reviewed the public surface and documented contracts for the initial preview:
+Allowlisted package contents include the net10.0 assembly, XML API documentation,
+licenses/notices, embedded schema and reviewed contracts. The library's API
+analyzer, tests, game fixtures, Python tools and build hooks are not shipped.
+Smoke checks compare notice/license bytes and embedded schema/license hashes,
+restore into fresh caches from local-only feeds, and run an ordinary library
+consumer and installed CLI over the preserved formats and localization cases.
 
-| Surface | Review result |
-| --- | --- |
-| `GameSummaryParser`, `GameSummaryParseOptions` | Both byte/stream overloads share limits; ownership, argument errors, malformed-data errors, synchronous I/O and lenient/strict policy documented |
-| `GameSummary`, map/player/toon/instance/reference models | Nullable absence and raw clocks/IDs preserved; no identity joins or slot compaction; model construction remains internal |
-| `SummaryValue`, FourCC, enum/variant/field records | Complete raw access retained; collections are read-only; memory belongs to the result and must not be mutated through low-level APIs; repeated raw access allocates wrappers |
-| Statistic definitions/instances/series/samples and keys | Complete namespace/ID matching, duplicate definitions/instances, all sample positions and unknowns retained |
-| `SummaryLocalization`, locale/file/result models, `S2mlStringTable` | Caller-controlled resolution, no hidden I/O/cache, explicit provenance/fallback, bounded XML, single entity decoding and caller-owned streams documented |
-| Groups, graph selections, build orders | Optional view construction; no recursive group expansion; raw/source and ordered lists distinct; interpretation and evidence limits documented |
-| Assembly surface and dependencies | Public types are confined to `Sc2Depot`; schema/decoder/container implementation stays internal; no third-party runtime NuGet dependencies |
+Existing [benchmarks](BENCHMARKS.md) remain the performance evidence. Full-tree
+fidelity has substantial allocation costs (about 19.53–19.55 MiB per measured
+Direct Strike typed parse). These are cumulative allocations, not peak memory.
+ShortRun variation does not support stable timing thresholds or throughput
+promises. No parsing path changes in this slice require a new parser comparison;
+the benchmark runner is still validated with a Dry smoke job.
 
-No signature or runtime behavior changes were needed for this review. The
-expanded real observer fixture checks zero-payload Null choices and original
-slots through both public entry points. It also checks all 128 historical build
-events and their original sample positions: the pinned semantic reference drops
-32 events when it overwrites a repeated statistic instance, while the complete
-schema tree, independent wire decoder, and library preserve both instances.
-The packed consumer compiles as an
-ordinary assembly without access to internals and exercises the shipped APIs.
-The package includes XML API documentation and the detailed API/support contracts.
+## Validation and publication gate
 
-## Performance review
+Run the complete [build/package checks](../CONTRIBUTING.md#build-and-validate),
+the separate [Python reference checks](../CONTRIBUTING.md#reference-validation),
+and the benchmark runner smoke command. Tests never invoke Python, fetch data,
+or regenerate reference expectations. The 1.0 API/JSON baselines are application
+compatibility contracts, not new independent evidence about game formats.
 
-The retained full tree deliberately prioritizes fidelity. Existing measurements
-show about 19.53–19.55 MiB cumulative managed allocations per Direct Strike parse,
-19.88–19.90 MiB with richer views, and about 23,987.93 KiB for the real co-op parse
-plus views. Constructing only the co-op views measured 792.13 KiB / 512.5 µs.
-These are allocation totals per operation, not retained size or process peak RAM.
+Local Windows validation on 3 December 2026 with .NET SDK 10.0.403 and Python
+3.13.2 passed: Release build (zero warnings/errors), formatting, all 522 MSTest
+cases, both isolated package checks, all seven Python reference commands, and
+the BenchmarkDotNet runner Dry smoke job. The 32 new JSON cases cover 16 snapshots
+in compact/indented modes. Negative checks rejected a missing declared API
+(RS0017) and a changed JSON format version; original files were restored and
+normal verification passed. Reports are ignored under `artifacts/release-1.0/`;
+package artifacts are under `artifacts/package-smoke/` and `artifacts/cli-smoke/`.
+See S17 in the [roadmap](roadmap.md). No performance improvement is claimed.
 
-ShortRun timing variation, including large variation in unchanged controls,
-prevents useful regression thresholds or throughput guarantees. The current
-costs are documented for the preview; callers should bound input and concurrency,
-retain views they reuse, and measure their own workload. Input/node budgets do
-not promise a fixed process-memory ceiling. Before promising production throughput
-or stable performance thresholds, use longer controlled runs across representative
-workloads. No parser path changed in S09, so existing benchmarks remain the review
-baseline; the packed-consumer smoke check is correctness validation, not a timing
-measurement. See `BENCHMARKS.md` for exact runs and limitations.
+The prior source commit `b097cc8` passed
+[Windows/Linux CI run 47183830350](https://github.com/ipax77/Sc2Depot.NET/actions/runs/47183830350).
+That run predates the 1.0 preparation and does not validate this changed candidate.
+Before a later manual publication, the maintainer must:
 
-## Package and legal-content checks
+1. Review the final diff, API/JSON contract changes and release notes.
+2. Push/commit the reviewed candidate and confirm Windows/Linux hosted CI for
+   that exact commit, including package and benchmark smoke checks.
+3. Confirm registry ownership/access and that `1.0.0` is unused for both packages;
+   review the exact locally validated artifacts and select the release tag/channel.
+4. Make a separate publication decision. CI and all preparation commands only
+   build/check artifacts; they do not push packages or create releases.
 
-The generated `.nuspec` must identify `Sc2Depot` / `0.1.0-preview.1` /
-`ipax77`, declare SPDX `MIT`, point to the packaged README, and declare no runtime
-package dependencies. The archive allowlist includes the net10.0 DLL and XML
-documentation, README, project license, runtime notices, unchanged schema license,
-and reviewed documentation. Game-data fixtures, Python scripts, test/benchmark
-binaries, and executable build hooks are excluded.
-
-The package smoke check compares project/schema license and runtime notice bytes
-with their repository originals. Its consumer verifies both embedded schema and
-embedded license against SHA-256s of the pinned source files. The repository's
-broader third-party notice additionally records development-only sources and
-fixture provenance. The package does not relicense third-party game data.
-
-## Reproducible validation
-
-From the repository root, with the selected SDK and restored development packages:
-
-```powershell
-dotnet restore Sc2Depot.NET.slnx
-dotnet build Sc2Depot.NET.slnx -c Release --no-restore
-dotnet format Sc2Depot.NET.slnx --verify-no-changes --no-restore
-dotnet test Sc2Depot.NET.slnx -c Release --no-build
-pwsh -NoProfile -File tools/package-smoke/verify.ps1
-python -B tools/reference/run.py
-python -B tools/reference/verify_views.py
-python -B tools/reference/verify_release_fixture.py
-```
-
-The smoke script packs the validated Release build into a fresh ignored directory
-under `artifacts/package-smoke`, verifies the archive, and copies a standalone
-consumer project there. A fresh package cache and explicit local-only NuGet
-configuration ensure restore uses the package just built; the cached `.nupkg`
-hash is checked against it. The consumer has exactly one PackageReference and no
-ProjectReference, builds with the shared quality baseline, and runs all seven
-real summaries, localization/build views, real observers, stream ownership, and
-malformed-input behavior. Python reference validation is separate from the .NET
-and package-consumer checks. CI runs the .NET tests and package checks; Python
-reference verification is a manual development/release check. Package publishing
-is deliberately not a CI action.
-
-## Local validation result — 3 December 2026
-
-Windows, .NET SDK 10.0.403, Python 3.13.2:
-
-- Release solution build: zero warnings or errors; formatting verification passed.
-- MSTest: 226 passed, zero failed or skipped, including both public input paths
-  for the new historical observer/repeated-instance fixture.
-- Original Python reference: four self-tests and all 11 preserved outputs passed.
-  Localization, independent co-op verification, and the historical fixture's
-  full roundtrips and independent sample checks also passed without regeneration.
-- Package metadata/content/license checks passed. Fresh local-only restore and
-  consumer build passed with zero warnings/errors; the consumer ran all seven
-  summaries, including 128 co-op and 128 historical build events.
-
-S09's local readiness gates are complete. Windows/Linux hosted CI is configured
-but has not been observed in this checkout. No registry publication was performed.
+The original preview review and S09–S16 validation history remain in the roadmap
+and format/fixture evidence documents. The project claims no endorsement by
+Talv, sc2arcade, Blizzard or sc2reader's authors, and does not relicense game data.

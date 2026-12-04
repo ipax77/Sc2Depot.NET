@@ -1,0 +1,58 @@
+{
+  "$roots": [
+    {
+      "$type": "Battlenet::S2Map::Info",
+      "value": {
+        "InfoBase": {
+          "m_authorToonHandle": {
+            "m_id": 282190,
+            "m_programId": "\u0000\u0000S2",
+            "m_realm": 1,
+            "m_region": 2
+          },
+          "m_authorToonName": {
+            "m_name": "Tya#317",
+            "m_programId": "\u0000\u0000S2",
+            "m_realm": 1,
+            "m_region": 2
+          },
+          "m_clusterChildren": [],
+          "m_clusterParent": null,
+          "m_createdTime": 0,
+          "m_firstPublicPublishTime": 1610560434,
+          "m_handle": {
+            "m_id": 231019,
+            "m_version": 11
+          },
+          "m_headerCacheHandle": {
+            "$hex": "73326d6800004555ee84b958bd77fe32c53dcbaf3b22ae8cee4be08a3dc2881765d71a0b57309299"
+          },
+          "m_isApproved": false,
+          "m_isCluster": false,
+          "m_isExtensionMod": false,
+          "m_isHiddenLobby": false,
+          "m_isLatestVersion": true,
+          "m_isLinked": true,
+          "m_isLocked": true,
+          "m_isMelee": false,
+          "m_isMod": false,
+          "m_isPrivate": false,
+          "m_isSkipInitialDownload": false,
+          "m_isUnderModeration": false,
+          "m_labels": [],
+          "m_lastPublishTime": 1757611029,
+          "m_mainLocale": "enUS",
+          "m_mapSize": 6089215,
+          "m_name": "Direct Strike TE",
+          "m_profileRecordAddress": {
+            "m_id": 12951026603193794560,
+            "m_label": 3405691582
+          },
+          "m_transitionId": 0,
+          "m_uploadTime": 1757611029
+        },
+        "m_authorRealName": null
+      }
+    }
+  ]
+}

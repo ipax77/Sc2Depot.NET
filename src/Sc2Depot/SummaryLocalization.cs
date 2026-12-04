@@ -27,6 +27,30 @@ public sealed class SummaryLocalization
     public SummaryLocalizedString Resolve(SummaryStringReference reference, IEnumerable<FourCC> localeOrder,
         Func<SummaryStringFile, S2mlStringTable?> resolver)
     {
+        ArgumentNullException.ThrowIfNull(resolver);
+        return ResolveCore(reference, localeOrder, new FourCC(0x73326D6C), file => resolver(file)?.Entries);
+    }
+
+    /// <summary>Resolves an S2QL reference in explicit locale order, preserving unresolved references and source slots.</summary>
+    /// <param name="reference">The original reference.</param>
+    /// <param name="localeOrder">Exact FourCCs in fallback order; no implicit locale is added.</param>
+    /// <param name="resolver">Returns a caller-loaded table for a valid nonzero S2QL handle, or null if unavailable.</param>
+    /// <returns>Resolved text and provenance, or the unchanged unresolved reference.</returns>
+    /// <remarks>
+    /// Missing IDs fall through; duplicate locales retain wire order. Empty text is resolved.
+    /// No I/O, cache, hash verification or XML-locale validation occurs. Resolver exceptions propagate.
+    /// S2ML and other handle usages are skipped without invoking the resolver.
+    /// </remarks>
+    public SummaryLocalizedString ResolveS2ql(SummaryStringReference reference, IEnumerable<FourCC> localeOrder,
+        Func<SummaryStringFile, S2qlStringTable?> resolver)
+    {
+        ArgumentNullException.ThrowIfNull(resolver);
+        return ResolveCore(reference, localeOrder, new FourCC(0x7332716C), file => resolver(file)?.Entries);
+    }
+
+    private SummaryLocalizedString ResolveCore(SummaryStringReference reference, IEnumerable<FourCC> localeOrder,
+        FourCC usage, Func<SummaryStringFile, IReadOnlyDictionary<BigInteger, string>?> resolver)
+    {
         ArgumentNullException.ThrowIfNull(reference);
         ArgumentNullException.ThrowIfNull(localeOrder);
         ArgumentNullException.ThrowIfNull(resolver);
@@ -45,13 +69,13 @@ public sealed class SummaryLocalization
                 }
 
                 SummaryStringFile file = locale.Files[(int)index];
-                if (file.IsZero || file.Usage != new FourCC(0x73326D6C) || file.Sha256 is null)
+                if (file.IsZero || file.Usage != usage || file.Sha256 is null)
                 {
                     continue;
                 }
 
-                S2mlStringTable? table = resolver(file);
-                if (table is not null && table.Entries.TryGetValue(id, out string? text))
+                IReadOnlyDictionary<BigInteger, string>? table = resolver(file);
+                if (table is not null && table.TryGetValue(id, out string? text))
                 {
                     return new(reference, text, locale, file);
                 }

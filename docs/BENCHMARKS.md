@@ -314,3 +314,147 @@ regression thresholds; the existing BenchmarkDotNet measurements remain separate
 [Harness and reproduction commands](../tools/performance/README.md).
 Raw batches, runtime versions, fixture/source hashes and configuration are in
 `artifacts/benchmarks/python-comparison/results.json` (ignored local artifact).
+
+## S11 map-header decoding — 3 December 2026
+
+`MapHeaderBenchmarks` compares the new borrowed single-root structural reader
+with the public `MapHeaderParser.Parse` byte overload, which additionally copies
+the input and constructs metadata, ordered raw lists and locale views. This is
+an initial comparison of two new S2MH operations, not a before/after speedup claim.
+Existing S2GS decoding and shared BSN logic were not changed.
+
+```powershell
+dotnet run --project benchmarks/Sc2Depot.Benchmarks --configuration Release --no-build -- --filter '*MapHeaderBenchmarks*' --job Short --artifacts artifacts/benchmarks/s11
+```
+
+Local BenchmarkDotNet 0.15.8 ShortRun on Windows 11, Intel i9-12900K, SDK 10.0.403,
+.NET 10.0.15 x64 RyuJIT, workstation GC: one launch, three warmups and three
+measurement iterations per operation/fixture. Setup checks hashes and complete
+consumption and warms the schema; timing excludes file I/O, schema loading,
+localization resolution, and JSON export.
+
+| S10 fixture | Borrowed mean | Public owned mean | Borrowed allocated | Public allocated |
+| --- | ---: | ---: | ---: | ---: |
+| `eu-multiple-variants` | 225.934 µs | 233.433 µs | 929.77 KiB | 943.87 KiB |
+| `eu-small-mod` | 6.283 µs | 7.455 µs | 25.77 KiB | 29.19 KiB |
+| `eu-small-mod-optionals` | 6.784 µs | 7.484 µs | 25.88 KiB | 29.28 KiB |
+| `us-large-result-table` | 19.071 ms | 20.806 ms | 25,667.39 KiB | 26,110.52 KiB |
+
+All eight measurements completed. Allocations cover the retained full tree and
+temporary decoding work, not just file size or peak process memory. Public parsing
+includes ownership and views, so the two operations have different contracts.
+ShortRun's timing intervals are wide (the large public case has a 99.9% error
+estimate of ±9.348 ms); these preliminary results establish no regression threshold
+or throughput promise. No cold-start or stream-performance claim is made.
+Generated logs and CSV/Markdown/HTML reports remain ignored under
+`artifacts/benchmarks/s11/`.
+
+## S13 map-information decoding — 3 December 2026
+
+`MapInfoBenchmarks` compares borrowed structural decoding with public owned
+S2MI parsing for the four preserved fixtures. Both paths explicitly allow the
+single legacy suffix; setup checks file hashes/sizes and warms the schema.
+File I/O, schema loading, linked-header fetching and JSON export are excluded.
+No shared BSN, S2GS or S2MH decoding logic changed.
+
+```powershell
+dotnet run --project benchmarks/Sc2Depot.Benchmarks --configuration Release --no-build -- --filter '*MapInfoBenchmarks*' '*MapHeaderBenchmarks*' --job Short --artifacts artifacts/benchmarks/s13
+```
+
+All 16 ShortRun measurements completed on Windows 11 / Intel i9-12900K,
+SDK 10.0.403 / .NET 10.0.15 x64 RyuJIT with BenchmarkDotNet 0.15.8, one launch,
+three warmups and three measurement iterations. NuGet vulnerability lookup was
+disabled for this local run (`$env:NuGetAudit = 'false'`) because the sandbox
+could not reach the feed; test-host/build-host process communication also required
+running the tool outside the sandbox. No repository validation policy was changed.
+
+| S13 fixture | Borrowed mean | Public owned mean | Borrowed allocated | Public allocated |
+| --- | ---: | ---: | ---: | ---: |
+| `cn-legacy-suffix` | 4.320 µs | 5.906 µs | 12.72 KiB | 14.15 KiB |
+| `eu-direct-strike` | 4.548 µs | 4.875 µs | 13.09 KiB | 14.58 KiB |
+| `eu-long-name` | 6.247 µs | 4.816 µs | 13.16 KiB | 14.75 KiB |
+| `eu-official-mod` | 5.171 µs | 5.718 µs | 13.30 KiB | 14.88 KiB |
+
+The eight established S2MH comparison operations retained the S11 allocation
+figures at reported precision: borrowed/public allocations of 929.77/943.87,
+25.77/29.19, 25.88/29.28 and 25,667.39/26,110.52 KiB for the respective S11 cases.
+Borrowed/public means were 356.570/398.480 µs, 7.362/9.275 µs, 7.605/8.930 µs,
+and 21.859/24.412 ms. These timings are higher than S11; this run overlapped
+development validation work and is not a controlled before/after timing comparison.
+
+S2MI timing intervals are also wide (for example ±15.978 µs for the long-name
+borrowed case), even reversing the expected owned/borrowed ordering in that case.
+These are preliminary allocation/time observations, not a speedup, regression
+threshold, cold-start result, stream benchmark, or throughput promise.
+Generated reports remain ignored under `artifacts/benchmarks/s13/`.
+
+## S15 matchmaker-header decoding — 3 December 2026
+
+`MatchmakerHeaderBenchmarks` compares borrowed single-root BSN decoding with the
+public owned S2QH byte overload for all four preserved fixtures. Setup checks
+hashes, sizes and complete consumption and warms the schema. File I/O, schema
+loading, linked resources, localization resolution and JSON export are excluded.
+Shared BSN, S2GS, S2MH and S2MI parsing logic is unchanged.
+
+```powershell
+dotnet run --project benchmarks/Sc2Depot.Benchmarks --configuration Release --no-build -- --filter '*MatchmakerHeaderBenchmarks*' '*MapHeaderBenchmarks*' --job Short --artifacts artifacts/benchmarks/s15
+```
+
+All 16 ShortRun measurements completed on Windows 11 / Intel i9-12900K,
+SDK 10.0.403 / .NET 10.0.15 x64 RyuJIT with BenchmarkDotNet 0.15.8, one launch,
+three warmups and three measurement iterations. Local worker communication
+required running outside the sandbox; NuGet audit lookup was disabled for the
+benchmark's generated build (`$env:NuGetAudit = 'false'`).
+
+| S15 fixture | Borrowed mean | Public owned mean | Borrowed allocated | Public allocated |
+| --- | ---: | ---: | ---: | ---: |
+| `commander-settings` | 118.11 µs | 129.81 µs | 419.29 KiB | 433.57 KiB |
+| `eu-smallest` | 17.71 µs | 20.91 µs | 64.59 KiB | 74.63 KiB |
+| `eu-tournament` | 62.39 µs | 60.54 µs | 157.30 KiB | 168.45 KiB |
+| `us-large-map-pool` | 3.407 ms | 3.425 ms | 7,755.21 KiB | 7,839.86 KiB |
+
+The established S2MH comparison means (borrowed/public) were 271.251/298.164 µs,
+7.861/8.747 µs, 7.402/8.545 µs and 25.947/25.363 ms in S11 table order. Seven
+allocation measurements matched the recorded S11/S13 values at reported precision.
+The large borrowed case reported 26,881.42 KiB against the recorded 25,667.39 KiB;
+its public owned case remained 26,110.52 KiB. A separate repeat is recorded below.
+
+Repeating all four borrowed S2MH operations with `--filter
+'*MapHeaderBenchmarks.DecodeBorrowedPayload*' --job Short` restored the large
+case's 25,667.39 KiB measurement; all four matched the recorded allocations.
+Repeat means were 299.521 µs, 7.433 µs, 7.787 µs and 23.212 ms. The initial
+allocation difference was not reproduced; its cause has not been established.
+These short runs do not establish an allocation or timing regression.
+
+These are preliminary warm-schema measurements, not a speedup or regression
+threshold. Wide timing intervals (including ±206.595 µs for the public tournament
+case) prevent ranking similar timings. Allocations cover the retained tree and
+temporary decoding work, not peak memory or input size. No cold-start, stream or
+CLI throughput claim is made. Reports remain ignored under
+`artifacts/benchmarks/s15/` and `artifacts/benchmarks/s15-repeat/`.
+
+## S16 localization decoding — 3 December 2026
+
+`LocalizationBenchmarks` measures XML table parsing from in-memory streams,
+excluding file I/O, hash checks, header decoding and CLI serialization. The S2ML
+case uses the unchanged 10,238-byte `5c64cd37…` localization fixture; S2QL uses
+the 417-byte English tournament table `9391ad55…` with three strings. The S2ML
+case was run before and after extracting the shared XML reader, under the same
+BenchmarkDotNet 0.15.8 ShortRun settings (one launch, three warmups, three measured
+iterations), .NET SDK 10.0.403/runtime 10.0.15, Windows 11 and i9-12900K.
+
+| Workload | Before mean | After mean | Before allocation | After allocation |
+| --- | ---: | ---: | ---: | ---: |
+| Parse S2ML | 46.918 µs | 47.324 µs | 102.79 KiB | 102.79 KiB |
+| Parse S2QL | Not implemented | 1.725 µs | Not implemented | 5.58 KiB |
+
+S2ML 99.9% intervals overlap (42.296–51.541 µs before, 43.694–50.953 µs after);
+S2QL's interval is wide (0.883–2.566 µs). These preliminary measurements make no
+throughput or speed-improvement claim. S2ML allocations are unchanged at reported
+precision. Other validation work occurred during the after run. BSN/header parse
+paths are unchanged; resolution is opt-in. Reports are ignored under
+`artifacts/benchmarks/s16-before` and `artifacts/benchmarks/s16-after`.
+
+```powershell
+dotnet run --project benchmarks/Sc2Depot.Benchmarks -c Release --no-build -- --filter '*LocalizationBenchmarks*' --job Short --artifacts artifacts/benchmarks/s16-after
+```

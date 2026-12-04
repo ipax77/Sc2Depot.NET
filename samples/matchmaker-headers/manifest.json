@@ -1,0 +1,87 @@
+{
+  "formatVersion": 1,
+  "reference": {
+    "catalog": "Battlenet_Client",
+    "decoderGitBlobSha": "f9bb77b4e09ba66d67dcd4e914123b9563455d41",
+    "repository": "https://github.com/sc2-arcade-watcher/sc2-file-format-docs",
+    "revision": "47a4ad3951e36a66ecd78c12b98e0fd24a61e49f",
+    "rootType": "Battlenet::MatchMaker::Header",
+    "schemaBuild": 96921,
+    "schemaGitBlobSha": "bd1c8507581141c26dc95b447dd7376c9eab5512"
+  },
+  "samples": [
+    {
+      "acquiredAtUtc": "2026-12-03T18:24:18.375164+00:00",
+      "bytes": 1263,
+      "encoding": "plain-bsn",
+      "file": "114b22a83e8e536d559de2bd386db4958c41cea8a8a4ea5088aa920dce43d79b.s2qh",
+      "label": "eu-smallest",
+      "observed": {
+        "handle": {
+          "m_id": 283,
+          "m_programId": "\u0000\u0000S2",
+          "m_region": 2,
+          "m_version": 147
+        },
+        "mapCount": 1
+      },
+      "sha256": "114b22a83e8e536d559de2bd386db4958c41cea8a8a4ea5088aa920dce43d79b",
+      "sourceRelativePath": "11/4b/114b22a83e8e536d559de2bd386db4958c41cea8a8a4ea5088aa920dce43d79b.s2qh"
+    },
+    {
+      "acquiredAtUtc": "2026-12-03T18:24:18.376492+00:00",
+      "bytes": 71308,
+      "encoding": "plain-bsn",
+      "file": "05ac2dad452a38b26301c0d4a638c23fbce8bed90ea3b9980d65d8de01a84514.s2qh",
+      "label": "us-large-map-pool",
+      "observed": {
+        "handle": {
+          "m_id": 291,
+          "m_programId": "\u0000\u0000S2",
+          "m_region": 1,
+          "m_version": 142
+        },
+        "mapCount": 180
+      },
+      "sha256": "05ac2dad452a38b26301c0d4a638c23fbce8bed90ea3b9980d65d8de01a84514",
+      "sourceRelativePath": "05/ac/05ac2dad452a38b26301c0d4a638c23fbce8bed90ea3b9980d65d8de01a84514.s2qh"
+    },
+    {
+      "acquiredAtUtc": "2026-12-03T18:24:18.377147+00:00",
+      "bytes": 4530,
+      "encoding": "plain-bsn",
+      "file": "1714be4dde3d2b42a143c3569a342a39f07440d4b8f86e74e5843ddf347277f2.s2qh",
+      "label": "commander-settings",
+      "observed": {
+        "handle": {
+          "m_id": 292,
+          "m_programId": "\u0000\u0000S2",
+          "m_region": 1,
+          "m_version": 130
+        },
+        "mapCount": 15
+      },
+      "sha256": "1714be4dde3d2b42a143c3569a342a39f07440d4b8f86e74e5843ddf347277f2",
+      "sourceRelativePath": "17/14/1714be4dde3d2b42a143c3569a342a39f07440d4b8f86e74e5843ddf347277f2.s2qh"
+    },
+    {
+      "acquiredAtUtc": "2026-12-03T18:24:18.377850+00:00",
+      "bytes": 2107,
+      "encoding": "plain-bsn",
+      "file": "b29305f19e76182aeb81ad360950f86ba77dd161b848f830d084683da6eb4067.s2qh",
+      "label": "eu-tournament",
+      "observed": {
+        "handle": {
+          "m_id": 311,
+          "m_programId": "\u0000\u0000S2",
+          "m_region": 2,
+          "m_version": 165
+        },
+        "mapCount": 9
+      },
+      "sha256": "b29305f19e76182aeb81ad360950f86ba77dd161b848f830d084683da6eb4067",
+      "sourceRelativePath": "b2/93/b29305f19e76182aeb81ad360950f86ba77dd161b848f830d084683da6eb4067.s2qh"
+    }
+  ],
+  "sourceRoot": "%ProgramData%/Blizzard Entertainment/Battle.net/Cache"
+}

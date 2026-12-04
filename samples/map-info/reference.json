@@ -1,0 +1,102 @@
+{
+  "formatVersion": 1,
+  "reference": {
+    "catalog": "Battlenet_Client",
+    "decoderGitBlobSha": "f9bb77b4e09ba66d67dcd4e914123b9563455d41",
+    "repository": "https://github.com/sc2-arcade-watcher/sc2-file-format-docs",
+    "revision": "47a4ad3951e36a66ecd78c12b98e0fd24a61e49f",
+    "rootType": "Battlenet::S2Map::Info",
+    "schemaBuild": 96921,
+    "schemaGitBlobSha": "bd1c8507581141c26dc95b447dd7376c9eab5512"
+  },
+  "samples": [
+    {
+      "bytes": 245,
+      "consumedBytes": 245,
+      "file": "0004e8a9117988bd8691a6e990ddf68effab5fbd87f3b13124d5bb7c0971af2e.s2mi",
+      "label": "eu-official-mod",
+      "namedJsonRoundtripWithSuffix": true,
+      "rawRoundtripWithSuffix": true,
+      "roots": [
+        {
+          "end": 245,
+          "offset": 0,
+          "type": "Battlenet::S2Map::Info"
+        }
+      ],
+      "sha256": "0004e8a9117988bd8691a6e990ddf68effab5fbd87f3b13124d5bb7c0971af2e",
+      "structure": {
+        "bytes": 1729,
+        "file": "0004e8a9117988bd8691a6e990ddf68effab5fbd87f3b13124d5bb7c0971af2e.structure.json",
+        "sha256": "1943daf50f07096fc7899f2744b0084a443bd6ba6eae563a367c9ec998a42689"
+      },
+      "trailingHex": ""
+    },
+    {
+      "bytes": 213,
+      "consumedBytes": 212,
+      "file": "5c16721ecb9d432ac54e91356edb1cfa805d98f33a39115a1563e12a1cc2ebd6.s2mi",
+      "label": "cn-legacy-suffix",
+      "namedJsonRoundtripWithSuffix": true,
+      "rawRoundtripWithSuffix": true,
+      "roots": [
+        {
+          "end": 212,
+          "offset": 0,
+          "type": "Battlenet::S2Map::Info"
+        }
+      ],
+      "sha256": "5c16721ecb9d432ac54e91356edb1cfa805d98f33a39115a1563e12a1cc2ebd6",
+      "structure": {
+        "bytes": 1498,
+        "file": "5c16721ecb9d432ac54e91356edb1cfa805d98f33a39115a1563e12a1cc2ebd6.structure.json",
+        "sha256": "7c347b0105986af70eeb022a723a37d92f1df7eeb96b630d2207cdb196307991"
+      },
+      "trailingHex": "74"
+    },
+    {
+      "bytes": 278,
+      "consumedBytes": 278,
+      "file": "6787c18ff0db8c56ded24f1120538af56441f7fdf0ae93fd84f27996181dad2f.s2mi",
+      "label": "eu-long-name",
+      "namedJsonRoundtripWithSuffix": true,
+      "rawRoundtripWithSuffix": true,
+      "roots": [
+        {
+          "end": 278,
+          "offset": 0,
+          "type": "Battlenet::S2Map::Info"
+        }
+      ],
+      "sha256": "6787c18ff0db8c56ded24f1120538af56441f7fdf0ae93fd84f27996181dad2f",
+      "structure": {
+        "bytes": 1726,
+        "file": "6787c18ff0db8c56ded24f1120538af56441f7fdf0ae93fd84f27996181dad2f.structure.json",
+        "sha256": "dc6f275fc5089e445789676ff3ed31903e136e9030843cfbca983cec9f3ff5ce"
+      },
+      "trailingHex": ""
+    },
+    {
+      "bytes": 236,
+      "consumedBytes": 236,
+      "file": "a536fcba9c45bca64121f0db7793d070a02e94ce7045373165c10e8e3a6120ca.s2mi",
+      "label": "eu-direct-strike",
+      "namedJsonRoundtripWithSuffix": true,
+      "rawRoundtripWithSuffix": true,
+      "roots": [
+        {
+          "end": 236,
+          "offset": 0,
+          "type": "Battlenet::S2Map::Info"
+        }
+      ],
+      "sha256": "a536fcba9c45bca64121f0db7793d070a02e94ce7045373165c10e8e3a6120ca",
+      "structure": {
+        "bytes": 1686,
+        "file": "a536fcba9c45bca64121f0db7793d070a02e94ce7045373165c10e8e3a6120ca.structure.json",
+        "sha256": "bc10eeab0ce6ee649f6939ee66707711994c183a5239fb0eaf48d2c1ea6474ee"
+      },
+      "trailingHex": ""
+    }
+  ]
+}

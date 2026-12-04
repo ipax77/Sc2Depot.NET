@@ -10,11 +10,26 @@
     <ProjectReference Include="../../src/Sc2Depot/Sc2Depot.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="../../samples/localization/*.s2ml"
+          Link="Fixtures/localization/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/matchmaker-localization/*.s2ql"
+          Link="Fixtures/matchmaker-localization/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../samples/manifest.json;../../samples/*.s2gs"
           Link="Fixtures/%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../samples/build-order/*.s2gs"
           Link="Fixtures/build-order/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/matchmaker-headers/*.s2qh;../../samples/matchmaker-headers/*.json"
+          Link="Fixtures/matchmaker-headers/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/map-info/*.s2mi;../../samples/map-info/*.json"
+          Link="Fixtures/map-info/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/map-headers/*.s2mh;../../samples/map-headers/manifest.json"
+          Link="Fixtures/map-headers/%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

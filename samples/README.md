@@ -7,6 +7,9 @@ with 128 independently checked events and four more S2ML files. The original fiv
 summaries and their S00 reference outputs remain unchanged.
 S09 adds a [historical melee/observer fixture](release-readiness/README.md) with
 six real Watcher roles and 128 events, including repeated statistic instances.
+S10 separately preserves [four map headers](map-headers/README.md) with complete
+Python structural baselines. S11 source builds add the
+[public map-header reader](../docs/MAP_HEADERS.md), checked against those unchanged baselines.
 
 Five real Direct Strike summaries were downloaded anonymously on 3 December
 2026. Each `.s2gs` is stored under its complete lowercase SHA-256, unchanged from
@@ -161,3 +164,16 @@ for sample in manifest["samples"]:
 
 Run without Python's `-O` flag so assertions remain enabled. This check is a
 fixture integrity aid, not the .NET parser's input-validation design.
+
+## Map information (S13)
+
+Four additional [S2MI fixtures](map-info/README.md) preserve map information,
+including a historical single-byte suffix. Their independent corpus manifest and
+pinned structural baselines support the public [S2MI API](../docs/MAP_INFO.md).
+
+## Matchmaker headers (S15)
+
+Four additional [S2QH fixtures](matchmaker-headers/README.md) preserve queue headers
+with small and large map pools, commander settings and enabled tournaments.
+Their acquisition manifest and full structural baselines support the public
+[S2QH API and CLI export](../docs/MATCHMAKER_HEADERS.md).

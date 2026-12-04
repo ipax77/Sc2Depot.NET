@@ -1,0 +1,2235 @@
+{
+  "formatVersion": 1,
+  "matchmakerHeader": {
+    "consumedBytes": 1263,
+    "region": "2",
+    "programId": "\u0000\u0000S2",
+    "id": "283",
+    "version": "147",
+    "teamSize": "1",
+    "teamCount": "2",
+    "computerTeamCount": "1",
+    "uiSortOrder": "3",
+    "premadeTeamsAttribute": "\u00001v1",
+    "isActive": true,
+    "countsTowardPopularity": false,
+    "allowsArrangedTeams": true,
+    "nameReference": {
+      "fileIndex": "0",
+      "id": "0"
+    },
+    "shortNameReference": {
+      "fileIndex": "0",
+      "id": "1"
+    },
+    "descriptionReference": {
+      "fileIndex": "0",
+      "id": "2"
+    },
+    "localization": {
+      "locales": [
+        {
+          "index": 0,
+          "code": "deDE",
+          "files": [
+            {
+              "index": 0,
+              "handleBytes": "czJxbAAARVUzAV1ZpKvgCqPUu1SLS09XrnOefPKtDqfK+XESlOVGsg==",
+              "usage": "s2ql",
+              "region": "\u0000\u0000EU",
+              "sha256": "33015d59a4abe00aa3d4bb548b4b4f57ae739e7cf2ad0ea7caf9711294e546b2",
+              "isZero": false
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "code": "enGB",
+          "files": [
+            {
+              "index": 0,
+              "handleBytes": "czJxbAAARVWTpTfHvrhC4Ct/0cd4IVFMlEZByUwEnEFWzZMMhn2zRg==",
+              "usage": "s2ql",
+              "region": "\u0000\u0000EU",
+              "sha256": "93a537c7beb842e02b7fd1c77821514c944641c94c049c4156cd930c867db346",
+              "isZero": false
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "code": "enUS",
+          "files": [
+            {
+              "index": 0,
+              "handleBytes": "czJxbAAARVWeIu63Ykf95PqhKpYb1fYhnKpDGorcOMbY/7OxHv5c4w==",
+              "usage": "s2ql",
+              "region": "\u0000\u0000EU",
+              "sha256": "9e22eeb76247fde4faa12a961bd5f6219caa431a8adc38c6d8ffb3b11efe5ce3",
+              "isZero": false
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "code": "esES",
+          "files": [
+            {
+              "index": 0,
+              "handleBytes": "czJxbAAARVW1xDcid2I6qpRZrKcx/AQD6OzsHqSrTaq4MVPYic5Nqg==",
+              "usage": "s2ql",
+              "region": "\u0000\u0000EU",
+              "sha256": "b5c4372277623aaa9459aca731fc0403e8ecec1ea4ab4daab83153d889ce4daa",
+              "isZero": false
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "code": "esMX",
+          "files": [
+            {
+              "index": 0,
+              "handleBytes": "czJxbAAARVXh3RrREZnaaXqGeA0ArJ3ORxiSvWXPToSyiyxZHPT8Dw==",
+              "usage": "s2ql",
+              "region": "\u0000\u0000EU",
+              "sha256": "e1dd1ad11199da697a86780d00ac9dce471892bd65cf4e84b28b2c591cf4fc0f",
+              "isZero": false
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "code": "frFR",
+          "files": [
+            {
+              "index": 0,
+              "handleBytes": "czJxbAAARVWkAa3ZJXzUod1ZF9qgE4tOrYf8fiAnwHPSubG+KuG3VA==",
+              "usage": "s2ql",
+              "region": "\u0000\u0000EU",
+              "sha256": "a401add9257cd4a1dd5917daa0138b4ead87fc7e2027c073d2b9b1be2ae1b754",
+              "isZero": false
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "code": "itIT",
+          "files": [
+            {
+              "index": 0,
+              "handleBytes": "czJxbAAARVUyiz3qwkZca/m9MqSkLm1Uyi5Y8Iwuq+G5rK5G+g1zTA==",
+              "usage": "s2ql",
+              "region": "\u0000\u0000EU",
+              "sha256": "328b3deac2465c6bf9bd32a4a42e6d54ca2e58f08c2eabe1b9acae46fa0d734c",
+              "isZero": false
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "code": "koKR",
+          "files": [
+            {
+              "index": 0,
+              "handleBytes": "czJxbAAARVXycA8IKVOsA+hCqLsx8GRLVkJ7AQebFDREO4AJoE/ghw==",
+              "usage": "s2ql",
+              "region": "\u0000\u0000EU",
+              "sha256": "f2700f082953ac03e842a8bb31f0644b56427b01079b1434443b8009a04fe087",
+              "isZero": false
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "code": "plPL",
+          "files": [
+            {
+              "index": 0,
+              "handleBytes": "czJxbAAARVXHdV17IIK3SdYT/pd28mN9rsYEr/t7KsTdG7+qSadsvg==",
+              "usage": "s2ql",
+              "region": "\u0000\u0000EU",
+              "sha256": "c7755d7b2082b749d613fe9776f2637daec604affb7b2ac4dd1bbfaa49a76cbe",
+              "isZero": false
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "code": "ptBR",
+          "files": [
+            {
+              "index": 0,
+              "handleBytes": "czJxbAAARVVJNHLIKXI41QGmjVtE4plEmXtHYm5qPdFtRGLGXpTc7Q==",
+              "usage": "s2ql",
+              "region": "\u0000\u0000EU",
+              "sha256": "493472c8297238d501a68d5b44e29944997b47626e6a3dd16d4462c65e94dced",
+              "isZero": false
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "code": "ruRU",
+          "files": [
+            {
+              "index": 0,
+              "handleBytes": "czJxbAAARVU3K7lPgdB/gl5Mm2Ce7sYk/Epw5LV4k5ZAIvUitB0UPA==",
+              "usage": "s2ql",
+              "region": "\u0000\u0000EU",
+              "sha256": "372bb94f81d07f825e4c9b609eeec624fc4a70e4b57893964022f522b41d143c",
+              "isZero": false
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "code": "zhCN",
+          "files": [
+            {
+              "index": 0,
+              "handleBytes": "czJxbAAARVVw1+8e2+6OuivQ8hRMEM5+Zb/r5LySjONTfavb0gKtTw==",
+              "usage": "s2ql",
+              "region": "\u0000\u0000EU",
+              "sha256": "70d7ef1edbee8eba2bd0f2144c10ce7e65bfebe4bc928ce3537dabdbd202ad4f",
+              "isZero": false
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "code": "zhTW",
+          "files": [
+            {
+              "index": 0,
+              "handleBytes": "czJxbAAARVX9ImJUc338GWjydqL1T1hRq1y3lZlJ+CINNRwRBYrhDA==",
+              "usage": "s2ql",
+              "region": "\u0000\u0000EU",
+              "sha256": "fd226254737dfc1968f276a2f54f5851ab5cb7959949f8220d351c11058ae10c",
+              "isZero": false
+            }
+          ]
+        }
+      ]
+    },
+    "maps": [
+      {
+        "typeName": "Battlenet::MatchMaker::MapSpec",
+        "typeKind": "Struct",
+        "wireTag": 5,
+        "offset": 1130,
+        "end": 1263,
+        "wireBytes": "BQQABQYACQACB05vcm0GAAQFBAAFBAAJjNoWAgkAAgkABQQABQQACfTZFgIJAAIJAgIABgMEBQQABQQACQACBQQACc4PAgnoBwIHSHVtbgMEBQQABQQACQICBQQACc4PAgnoBwIHQ29tcAMEBQQABQQACQICBQQACc4PAgnyLgIHUkFORA==",
+        "number": null,
+        "enum": null,
+        "boolean": null,
+        "byte": null,
+        "bytes": "",
+        "fourCC": null,
+        "bitCount": null,
+        "floatingPoint": null,
+        "variant": null,
+        "child": null,
+        "items": null,
+        "fields": [
+          {
+            "tag": "0",
+            "name": "m_link",
+            "value": {
+              "typeName": "Battlenet::S2Map::Link",
+              "typeKind": "Struct",
+              "wireTag": 5,
+              "offset": 1133,
+              "end": 1179,
+              "wireBytes": "BQYACQACB05vcm0GAAQFBAAFBAAJjNoWAgkAAgkABQQABQQACfTZFgIJAAIJAg==",
+              "number": null,
+              "enum": null,
+              "boolean": null,
+              "byte": null,
+              "bytes": "",
+              "fourCC": null,
+              "bitCount": null,
+              "floatingPoint": null,
+              "variant": null,
+              "child": null,
+              "items": null,
+              "fields": [
+                {
+                  "tag": "0",
+                  "name": "m_variantIndex",
+                  "value": {
+                    "typeName": "Battlenet::S2Map::VariantIndex",
+                    "typeKind": "Int",
+                    "wireTag": 9,
+                    "offset": 1136,
+                    "end": 1138,
+                    "wireBytes": "CQA=",
+                    "number": "0",
+                    "enum": null,
+                    "boolean": null,
+                    "byte": null,
+                    "bytes": "",
+                    "fourCC": null,
+                    "bitCount": null,
+                    "floatingPoint": null,
+                    "variant": null,
+                    "child": null,
+                    "items": null,
+                    "fields": null,
+                    "missingFields": []
+                  }
+                },
+                {
+                  "tag": "1",
+                  "name": "m_speed",
+                  "value": {
+                    "typeName": "Battlenet::Attribute::EntryCode",
+                    "typeKind": "FourCC",
+                    "wireTag": 7,
+                    "offset": 1139,
+                    "end": 1144,
+                    "wireBytes": "B05vcm0=",
+                    "number": null,
+                    "enum": null,
+                    "boolean": null,
+                    "byte": null,
+                    "bytes": "Tm9ybQ==",
+                    "fourCC": "Norm",
+                    "bitCount": null,
+                    "floatingPoint": null,
+                    "variant": null,
+                    "child": null,
+                    "items": null,
+                    "fields": null,
+                    "missingFields": []
+                  }
+                },
+                {
+                  "tag": "3",
+                  "name": "m_extraEntries",
+                  "value": {
+                    "typeName": null,
+                    "typeKind": "Array",
+                    "wireTag": 0,
+                    "offset": 1145,
+                    "end": 1179,
+                    "wireBytes": "AAQFBAAFBAAJjNoWAgkAAgkABQQABQQACfTZFgIJAAIJAg==",
+                    "number": null,
+                    "enum": null,
+                    "boolean": null,
+                    "byte": null,
+                    "bytes": "",
+                    "fourCC": null,
+                    "bitCount": null,
+                    "floatingPoint": null,
+                    "variant": null,
+                    "child": null,
+                    "items": [
+                      {
+                        "typeName": "Battlenet::S2Map::LinkEntry",
+                        "typeKind": "Struct",
+                        "wireTag": 5,
+                        "offset": 1147,
+                        "end": 1163,
+                        "wireBytes": "BQQABQQACYzaFgIJAAIJAA==",
+                        "number": null,
+                        "enum": null,
+                        "boolean": null,
+                        "byte": null,
+                        "bytes": "",
+                        "fourCC": null,
+                        "bitCount": null,
+                        "floatingPoint": null,
+                        "variant": null,
+                        "child": null,
+                        "items": null,
+                        "fields": [
+                          {
+                            "tag": "0",
+                            "name": "m_handle",
+                            "value": {
+                              "typeName": "Battlenet::S2Map::Handle",
+                              "typeKind": "Struct",
+                              "wireTag": 5,
+                              "offset": 1150,
+                              "end": 1160,
+                              "wireBytes": "BQQACYzaFgIJAA==",
+                              "number": null,
+                              "enum": null,
+                              "boolean": null,
+                              "byte": null,
+                              "bytes": "",
+                              "fourCC": null,
+                              "bitCount": null,
+                              "floatingPoint": null,
+                              "variant": null,
+                              "child": null,
+                              "items": null,
+                              "fields": [
+                                {
+                                  "tag": "0",
+                                  "name": "m_id",
+                                  "value": {
+                                    "typeName": "Battlenet::u32",
+                                    "typeKind": "Int",
+                                    "wireTag": 9,
+                                    "offset": 1153,
+                                    "end": 1157,
+                                    "wireBytes": "CYzaFg==",
+                                    "number": "185990",
+                                    "enum": null,
+                                    "boolean": null,
+                                    "byte": null,
+                                    "bytes": "",
+                                    "fourCC": null,
+                                    "bitCount": null,
+                                    "floatingPoint": null,
+                                    "variant": null,
+                                    "child": null,
+                                    "items": null,
+                                    "fields": null,
+                                    "missingFields": []
+                                  }
+                                },
+                                {
+                                  "tag": "1",
+                                  "name": "m_version",
+                                  "value": {
+                                    "typeName": "Battlenet::u32",
+                                    "typeKind": "Int",
+                                    "wireTag": 9,
+                                    "offset": 1158,
+                                    "end": 1160,
+                                    "wireBytes": "CQA=",
+                                    "number": "0",
+                                    "enum": null,
+                                    "boolean": null,
+                                    "byte": null,
+                                    "bytes": "",
+                                    "fourCC": null,
+                                    "bitCount": null,
+                                    "floatingPoint": null,
+                                    "variant": null,
+                                    "child": null,
+                                    "items": null,
+                                    "fields": null,
+                                    "missingFields": []
+                                  }
+                                }
+                              ],
+                              "missingFields": []
+                            }
+                          },
+                          {
+                            "tag": "1",
+                            "name": "m_type",
+                            "value": {
+                              "typeName": "Battlenet::S2Map::LinkEntryType::Enum",
+                              "typeKind": "Enum",
+                              "wireTag": 9,
+                              "offset": 1161,
+                              "end": 1163,
+                              "wireBytes": "CQA=",
+                              "number": "0",
+                              "enum": {
+                                "value": "0",
+                                "name": "PRIMARY"
+                              },
+                              "boolean": null,
+                              "byte": null,
+                              "bytes": "",
+                              "fourCC": null,
+                              "bitCount": null,
+                              "floatingPoint": null,
+                              "variant": null,
+                              "child": null,
+                              "items": null,
+                              "fields": null,
+                              "missingFields": []
+                            }
+                          }
+                        ],
+                        "missingFields": []
+                      },
+                      {
+                        "typeName": "Battlenet::S2Map::LinkEntry",
+                        "typeKind": "Struct",
+                        "wireTag": 5,
+                        "offset": 1163,
+                        "end": 1179,
+                        "wireBytes": "BQQABQQACfTZFgIJAAIJAg==",
+                        "number": null,
+                        "enum": null,
+                        "boolean": null,
+                        "byte": null,
+                        "bytes": "",
+                        "fourCC": null,
+                        "bitCount": null,
+                        "floatingPoint": null,
+                        "variant": null,
+                        "child": null,
+                        "items": null,
+                        "fields": [
+                          {
+                            "tag": "0",
+                            "name": "m_handle",
+                            "value": {
+                              "typeName": "Battlenet::S2Map::Handle",
+                              "typeKind": "Struct",
+                              "wireTag": 5,
+                              "offset": 1166,
+                              "end": 1176,
+                              "wireBytes": "BQQACfTZFgIJAA==",
+                              "number": null,
+                              "enum": null,
+                              "boolean": null,
+                              "byte": null,
+                              "bytes": "",
+                              "fourCC": null,
+                              "bitCount": null,
+                              "floatingPoint": null,
+                              "variant": null,
+                              "child": null,
+                              "items": null,
+                              "fields": [
+                                {
+                                  "tag": "0",
+                                  "name": "m_id",
+                                  "value": {
+                                    "typeName": "Battlenet::u32",
+                                    "typeKind": "Int",
+                                    "wireTag": 9,
+                                    "offset": 1169,
+                                    "end": 1173,
+                                    "wireBytes": "CfTZFg==",
+                                    "number": "185978",
+                                    "enum": null,
+                                    "boolean": null,
+                                    "byte": null,
+                                    "bytes": "",
+                                    "fourCC": null,
+                                    "bitCount": null,
+                                    "floatingPoint": null,
+                                    "variant": null,
+                                    "child": null,
+                                    "items": null,
+                                    "fields": null,
+                                    "missingFields": []
+                                  }
+                                },
+                                {
+                                  "tag": "1",
+                                  "name": "m_version",
+                                  "value": {
+                                    "typeName": "Battlenet::u32",
+                                    "typeKind": "Int",
+                                    "wireTag": 9,
+                                    "offset": 1174,
+                                    "end": 1176,
+                                    "wireBytes": "CQA=",
+                                    "number": "0",
+                                    "enum": null,
+                                    "boolean": null,
+                                    "byte": null,
+                                    "bytes": "",
+                                    "fourCC": null,
+                                    "bitCount": null,
+                                    "floatingPoint": null,
+                                    "variant": null,
+                                    "child": null,
+                                    "items": null,
+                                    "fields": null,
+                                    "missingFields": []
+                                  }
+                                }
+                              ],
+                              "missingFields": []
+                            }
+                          },
+                          {
+                            "tag": "1",
+                            "name": "m_type",
+                            "value": {
+                              "typeName": "Battlenet::S2Map::LinkEntryType::Enum",
+                              "typeKind": "Enum",
+                              "wireTag": 9,
+                              "offset": 1177,
+                              "end": 1179,
+                              "wireBytes": "CQI=",
+                              "number": "1",
+                              "enum": {
+                                "value": "1",
+                                "name": "OPTIONAL"
+                              },
+                              "boolean": null,
+                              "byte": null,
+                              "bytes": "",
+                              "fourCC": null,
+                              "bitCount": null,
+                              "floatingPoint": null,
+                              "variant": null,
+                              "child": null,
+                              "items": null,
+                              "fields": null,
+                              "missingFields": []
+                            }
+                          }
+                        ],
+                        "missingFields": []
+                      }
+                    ],
+                    "fields": null,
+                    "missingFields": []
+                  }
+                }
+              ],
+              "missingFields": []
+            }
+          },
+          {
+            "tag": "1",
+            "name": "m_deltas",
+            "value": {
+              "typeName": "Battlenet::Attribute::DeltaRequestList",
+              "typeKind": "Array",
+              "wireTag": 0,
+              "offset": 1180,
+              "end": 1263,
+              "wireBytes": "AAYDBAUEAAUEAAkAAgUEAAnODwIJ6AcCB0h1bW4DBAUEAAUEAAkCAgUEAAnODwIJ6AcCB0NvbXADBAUEAAUEAAkCAgUEAAnODwIJ8i4CB1JBTkQ=",
+              "number": null,
+              "enum": null,
+              "boolean": null,
+              "byte": null,
+              "bytes": "",
+              "fourCC": null,
+              "bitCount": null,
+              "floatingPoint": null,
+              "variant": null,
+              "child": null,
+              "items": [
+                {
+                  "typeName": "Battlenet::Attribute::DeltaRequest",
+                  "typeKind": "Choice",
+                  "wireTag": 3,
+                  "offset": 1182,
+                  "end": 1209,
+                  "wireBytes": "AwQFBAAFBAAJAAIFBAAJzg8CCegHAgdIdW1u",
+                  "number": null,
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": {
+                    "tag": "2",
+                    "name": "NewInstance"
+                  },
+                  "child": {
+                    "typeName": "Battlenet::Attribute::DeltaRequest::NewInstance",
+                    "typeKind": "Struct",
+                    "wireTag": 5,
+                    "offset": 1184,
+                    "end": 1209,
+                    "wireBytes": "BQQABQQACQACBQQACc4PAgnoBwIHSHVtbg==",
+                    "number": null,
+                    "enum": null,
+                    "boolean": null,
+                    "byte": null,
+                    "bytes": "",
+                    "fourCC": null,
+                    "bitCount": null,
+                    "floatingPoint": null,
+                    "variant": null,
+                    "child": null,
+                    "items": null,
+                    "fields": [
+                      {
+                        "tag": "0",
+                        "name": "m_address",
+                        "value": {
+                          "typeName": "Battlenet::Attribute::Address",
+                          "typeKind": "Struct",
+                          "wireTag": 5,
+                          "offset": 1187,
+                          "end": 1203,
+                          "wireBytes": "BQQACQACBQQACc4PAgnoBw==",
+                          "number": null,
+                          "enum": null,
+                          "boolean": null,
+                          "byte": null,
+                          "bytes": "",
+                          "fourCC": null,
+                          "bitCount": null,
+                          "floatingPoint": null,
+                          "variant": null,
+                          "child": null,
+                          "items": null,
+                          "fields": [
+                            {
+                              "tag": "0",
+                              "name": "m_scope",
+                              "value": {
+                                "typeName": "Battlenet::Attribute::Scope::Enum",
+                                "typeKind": "Enum",
+                                "wireTag": 9,
+                                "offset": 1190,
+                                "end": 1192,
+                                "wireBytes": "CQA=",
+                                "number": "0",
+                                "enum": {
+                                  "value": "0",
+                                  "name": "SLOT1"
+                                },
+                                "boolean": null,
+                                "byte": null,
+                                "bytes": "",
+                                "fourCC": null,
+                                "bitCount": null,
+                                "floatingPoint": null,
+                                "variant": null,
+                                "child": null,
+                                "items": null,
+                                "fields": null,
+                                "missingFields": []
+                              }
+                            },
+                            {
+                              "tag": "1",
+                              "name": "m_definitionHandle",
+                              "value": {
+                                "typeName": "Battlenet::Attribute::DefinitionHandle",
+                                "typeKind": "Struct",
+                                "wireTag": 5,
+                                "offset": 1193,
+                                "end": 1203,
+                                "wireBytes": "BQQACc4PAgnoBw==",
+                                "number": null,
+                                "enum": null,
+                                "boolean": null,
+                                "byte": null,
+                                "bytes": "",
+                                "fourCC": null,
+                                "bitCount": null,
+                                "floatingPoint": null,
+                                "variant": null,
+                                "child": null,
+                                "items": null,
+                                "fields": [
+                                  {
+                                    "tag": "0",
+                                    "name": "m_nameSpace",
+                                    "value": {
+                                      "typeName": "Battlenet::u32",
+                                      "typeKind": "Int",
+                                      "wireTag": 9,
+                                      "offset": 1196,
+                                      "end": 1199,
+                                      "wireBytes": "Cc4P",
+                                      "number": "999",
+                                      "enum": null,
+                                      "boolean": null,
+                                      "byte": null,
+                                      "bytes": "",
+                                      "fourCC": null,
+                                      "bitCount": null,
+                                      "floatingPoint": null,
+                                      "variant": null,
+                                      "child": null,
+                                      "items": null,
+                                      "fields": null,
+                                      "missingFields": []
+                                    }
+                                  },
+                                  {
+                                    "tag": "1",
+                                    "name": "m_id",
+                                    "value": {
+                                      "typeName": "Battlenet::u32",
+                                      "typeKind": "Int",
+                                      "wireTag": 9,
+                                      "offset": 1200,
+                                      "end": 1203,
+                                      "wireBytes": "CegH",
+                                      "number": "500",
+                                      "enum": null,
+                                      "boolean": null,
+                                      "byte": null,
+                                      "bytes": "",
+                                      "fourCC": null,
+                                      "bitCount": null,
+                                      "floatingPoint": null,
+                                      "variant": null,
+                                      "child": null,
+                                      "items": null,
+                                      "fields": null,
+                                      "missingFields": []
+                                    }
+                                  }
+                                ],
+                                "missingFields": []
+                              }
+                            }
+                          ],
+                          "missingFields": []
+                        }
+                      },
+                      {
+                        "tag": "1",
+                        "name": "m_code",
+                        "value": {
+                          "typeName": "Battlenet::Attribute::EntryCode",
+                          "typeKind": "FourCC",
+                          "wireTag": 7,
+                          "offset": 1204,
+                          "end": 1209,
+                          "wireBytes": "B0h1bW4=",
+                          "number": null,
+                          "enum": null,
+                          "boolean": null,
+                          "byte": null,
+                          "bytes": "SHVtbg==",
+                          "fourCC": "Humn",
+                          "bitCount": null,
+                          "floatingPoint": null,
+                          "variant": null,
+                          "child": null,
+                          "items": null,
+                          "fields": null,
+                          "missingFields": []
+                        }
+                      }
+                    ],
+                    "missingFields": []
+                  },
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                },
+                {
+                  "typeName": "Battlenet::Attribute::DeltaRequest",
+                  "typeKind": "Choice",
+                  "wireTag": 3,
+                  "offset": 1209,
+                  "end": 1236,
+                  "wireBytes": "AwQFBAAFBAAJAgIFBAAJzg8CCegHAgdDb21w",
+                  "number": null,
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": {
+                    "tag": "2",
+                    "name": "NewInstance"
+                  },
+                  "child": {
+                    "typeName": "Battlenet::Attribute::DeltaRequest::NewInstance",
+                    "typeKind": "Struct",
+                    "wireTag": 5,
+                    "offset": 1211,
+                    "end": 1236,
+                    "wireBytes": "BQQABQQACQICBQQACc4PAgnoBwIHQ29tcA==",
+                    "number": null,
+                    "enum": null,
+                    "boolean": null,
+                    "byte": null,
+                    "bytes": "",
+                    "fourCC": null,
+                    "bitCount": null,
+                    "floatingPoint": null,
+                    "variant": null,
+                    "child": null,
+                    "items": null,
+                    "fields": [
+                      {
+                        "tag": "0",
+                        "name": "m_address",
+                        "value": {
+                          "typeName": "Battlenet::Attribute::Address",
+                          "typeKind": "Struct",
+                          "wireTag": 5,
+                          "offset": 1214,
+                          "end": 1230,
+                          "wireBytes": "BQQACQICBQQACc4PAgnoBw==",
+                          "number": null,
+                          "enum": null,
+                          "boolean": null,
+                          "byte": null,
+                          "bytes": "",
+                          "fourCC": null,
+                          "bitCount": null,
+                          "floatingPoint": null,
+                          "variant": null,
+                          "child": null,
+                          "items": null,
+                          "fields": [
+                            {
+                              "tag": "0",
+                              "name": "m_scope",
+                              "value": {
+                                "typeName": "Battlenet::Attribute::Scope::Enum",
+                                "typeKind": "Enum",
+                                "wireTag": 9,
+                                "offset": 1217,
+                                "end": 1219,
+                                "wireBytes": "CQI=",
+                                "number": "1",
+                                "enum": {
+                                  "value": "1",
+                                  "name": "SLOT2"
+                                },
+                                "boolean": null,
+                                "byte": null,
+                                "bytes": "",
+                                "fourCC": null,
+                                "bitCount": null,
+                                "floatingPoint": null,
+                                "variant": null,
+                                "child": null,
+                                "items": null,
+                                "fields": null,
+                                "missingFields": []
+                              }
+                            },
+                            {
+                              "tag": "1",
+                              "name": "m_definitionHandle",
+                              "value": {
+                                "typeName": "Battlenet::Attribute::DefinitionHandle",
+                                "typeKind": "Struct",
+                                "wireTag": 5,
+                                "offset": 1220,
+                                "end": 1230,
+                                "wireBytes": "BQQACc4PAgnoBw==",
+                                "number": null,
+                                "enum": null,
+                                "boolean": null,
+                                "byte": null,
+                                "bytes": "",
+                                "fourCC": null,
+                                "bitCount": null,
+                                "floatingPoint": null,
+                                "variant": null,
+                                "child": null,
+                                "items": null,
+                                "fields": [
+                                  {
+                                    "tag": "0",
+                                    "name": "m_nameSpace",
+                                    "value": {
+                                      "typeName": "Battlenet::u32",
+                                      "typeKind": "Int",
+                                      "wireTag": 9,
+                                      "offset": 1223,
+                                      "end": 1226,
+                                      "wireBytes": "Cc4P",
+                                      "number": "999",
+                                      "enum": null,
+                                      "boolean": null,
+                                      "byte": null,
+                                      "bytes": "",
+                                      "fourCC": null,
+                                      "bitCount": null,
+                                      "floatingPoint": null,
+                                      "variant": null,
+                                      "child": null,
+                                      "items": null,
+                                      "fields": null,
+                                      "missingFields": []
+                                    }
+                                  },
+                                  {
+                                    "tag": "1",
+                                    "name": "m_id",
+                                    "value": {
+                                      "typeName": "Battlenet::u32",
+                                      "typeKind": "Int",
+                                      "wireTag": 9,
+                                      "offset": 1227,
+                                      "end": 1230,
+                                      "wireBytes": "CegH",
+                                      "number": "500",
+                                      "enum": null,
+                                      "boolean": null,
+                                      "byte": null,
+                                      "bytes": "",
+                                      "fourCC": null,
+                                      "bitCount": null,
+                                      "floatingPoint": null,
+                                      "variant": null,
+                                      "child": null,
+                                      "items": null,
+                                      "fields": null,
+                                      "missingFields": []
+                                    }
+                                  }
+                                ],
+                                "missingFields": []
+                              }
+                            }
+                          ],
+                          "missingFields": []
+                        }
+                      },
+                      {
+                        "tag": "1",
+                        "name": "m_code",
+                        "value": {
+                          "typeName": "Battlenet::Attribute::EntryCode",
+                          "typeKind": "FourCC",
+                          "wireTag": 7,
+                          "offset": 1231,
+                          "end": 1236,
+                          "wireBytes": "B0NvbXA=",
+                          "number": null,
+                          "enum": null,
+                          "boolean": null,
+                          "byte": null,
+                          "bytes": "Q29tcA==",
+                          "fourCC": "Comp",
+                          "bitCount": null,
+                          "floatingPoint": null,
+                          "variant": null,
+                          "child": null,
+                          "items": null,
+                          "fields": null,
+                          "missingFields": []
+                        }
+                      }
+                    ],
+                    "missingFields": []
+                  },
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                },
+                {
+                  "typeName": "Battlenet::Attribute::DeltaRequest",
+                  "typeKind": "Choice",
+                  "wireTag": 3,
+                  "offset": 1236,
+                  "end": 1263,
+                  "wireBytes": "AwQFBAAFBAAJAgIFBAAJzg8CCfIuAgdSQU5E",
+                  "number": null,
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": {
+                    "tag": "2",
+                    "name": "NewInstance"
+                  },
+                  "child": {
+                    "typeName": "Battlenet::Attribute::DeltaRequest::NewInstance",
+                    "typeKind": "Struct",
+                    "wireTag": 5,
+                    "offset": 1238,
+                    "end": 1263,
+                    "wireBytes": "BQQABQQACQICBQQACc4PAgnyLgIHUkFORA==",
+                    "number": null,
+                    "enum": null,
+                    "boolean": null,
+                    "byte": null,
+                    "bytes": "",
+                    "fourCC": null,
+                    "bitCount": null,
+                    "floatingPoint": null,
+                    "variant": null,
+                    "child": null,
+                    "items": null,
+                    "fields": [
+                      {
+                        "tag": "0",
+                        "name": "m_address",
+                        "value": {
+                          "typeName": "Battlenet::Attribute::Address",
+                          "typeKind": "Struct",
+                          "wireTag": 5,
+                          "offset": 1241,
+                          "end": 1257,
+                          "wireBytes": "BQQACQICBQQACc4PAgnyLg==",
+                          "number": null,
+                          "enum": null,
+                          "boolean": null,
+                          "byte": null,
+                          "bytes": "",
+                          "fourCC": null,
+                          "bitCount": null,
+                          "floatingPoint": null,
+                          "variant": null,
+                          "child": null,
+                          "items": null,
+                          "fields": [
+                            {
+                              "tag": "0",
+                              "name": "m_scope",
+                              "value": {
+                                "typeName": "Battlenet::Attribute::Scope::Enum",
+                                "typeKind": "Enum",
+                                "wireTag": 9,
+                                "offset": 1244,
+                                "end": 1246,
+                                "wireBytes": "CQI=",
+                                "number": "1",
+                                "enum": {
+                                  "value": "1",
+                                  "name": "SLOT2"
+                                },
+                                "boolean": null,
+                                "byte": null,
+                                "bytes": "",
+                                "fourCC": null,
+                                "bitCount": null,
+                                "floatingPoint": null,
+                                "variant": null,
+                                "child": null,
+                                "items": null,
+                                "fields": null,
+                                "missingFields": []
+                              }
+                            },
+                            {
+                              "tag": "1",
+                              "name": "m_definitionHandle",
+                              "value": {
+                                "typeName": "Battlenet::Attribute::DefinitionHandle",
+                                "typeKind": "Struct",
+                                "wireTag": 5,
+                                "offset": 1247,
+                                "end": 1257,
+                                "wireBytes": "BQQACc4PAgnyLg==",
+                                "number": null,
+                                "enum": null,
+                                "boolean": null,
+                                "byte": null,
+                                "bytes": "",
+                                "fourCC": null,
+                                "bitCount": null,
+                                "floatingPoint": null,
+                                "variant": null,
+                                "child": null,
+                                "items": null,
+                                "fields": [
+                                  {
+                                    "tag": "0",
+                                    "name": "m_nameSpace",
+                                    "value": {
+                                      "typeName": "Battlenet::u32",
+                                      "typeKind": "Int",
+                                      "wireTag": 9,
+                                      "offset": 1250,
+                                      "end": 1253,
+                                      "wireBytes": "Cc4P",
+                                      "number": "999",
+                                      "enum": null,
+                                      "boolean": null,
+                                      "byte": null,
+                                      "bytes": "",
+                                      "fourCC": null,
+                                      "bitCount": null,
+                                      "floatingPoint": null,
+                                      "variant": null,
+                                      "child": null,
+                                      "items": null,
+                                      "fields": null,
+                                      "missingFields": []
+                                    }
+                                  },
+                                  {
+                                    "tag": "1",
+                                    "name": "m_id",
+                                    "value": {
+                                      "typeName": "Battlenet::u32",
+                                      "typeKind": "Int",
+                                      "wireTag": 9,
+                                      "offset": 1254,
+                                      "end": 1257,
+                                      "wireBytes": "CfIu",
+                                      "number": "3001",
+                                      "enum": null,
+                                      "boolean": null,
+                                      "byte": null,
+                                      "bytes": "",
+                                      "fourCC": null,
+                                      "bitCount": null,
+                                      "floatingPoint": null,
+                                      "variant": null,
+                                      "child": null,
+                                      "items": null,
+                                      "fields": null,
+                                      "missingFields": []
+                                    }
+                                  }
+                                ],
+                                "missingFields": []
+                              }
+                            }
+                          ],
+                          "missingFields": []
+                        }
+                      },
+                      {
+                        "tag": "1",
+                        "name": "m_code",
+                        "value": {
+                          "typeName": "Battlenet::Attribute::EntryCode",
+                          "typeKind": "FourCC",
+                          "wireTag": 7,
+                          "offset": 1258,
+                          "end": 1263,
+                          "wireBytes": "B1JBTkQ=",
+                          "number": null,
+                          "enum": null,
+                          "boolean": null,
+                          "byte": null,
+                          "bytes": "UkFORA==",
+                          "fourCC": "RAND",
+                          "bitCount": null,
+                          "floatingPoint": null,
+                          "variant": null,
+                          "child": null,
+                          "items": null,
+                          "fields": null,
+                          "missingFields": []
+                        }
+                      }
+                    ],
+                    "missingFields": []
+                  },
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              ],
+              "fields": null,
+              "missingFields": []
+            }
+          }
+        ],
+        "missingFields": []
+      }
+    ],
+    "tags": [
+      {
+        "typeName": null,
+        "typeKind": "FourCC",
+        "wireTag": 7,
+        "offset": 788,
+        "end": 793,
+        "wireBytes": "B1RhZHA=",
+        "number": null,
+        "enum": null,
+        "boolean": null,
+        "byte": null,
+        "bytes": "VGFkcA==",
+        "fourCC": "Tadp",
+        "bitCount": null,
+        "floatingPoint": null,
+        "variant": null,
+        "child": null,
+        "items": null,
+        "fields": null,
+        "missingFields": []
+      },
+      {
+        "typeName": null,
+        "typeKind": "FourCC",
+        "wireTag": 7,
+        "offset": 793,
+        "end": 798,
+        "wireBytes": "B0xvdFY=",
+        "number": null,
+        "enum": null,
+        "boolean": null,
+        "byte": null,
+        "bytes": "TG90Vg==",
+        "fourCC": "LotV",
+        "bitCount": null,
+        "floatingPoint": null,
+        "variant": null,
+        "child": null,
+        "items": null,
+        "fields": null,
+        "missingFields": []
+      },
+      {
+        "typeName": null,
+        "typeKind": "FourCC",
+        "wireTag": 7,
+        "offset": 798,
+        "end": 803,
+        "wireBytes": "B1RybjM=",
+        "number": null,
+        "enum": null,
+        "boolean": null,
+        "byte": null,
+        "bytes": "VHJuMw==",
+        "fourCC": "Trn3",
+        "bitCount": null,
+        "floatingPoint": null,
+        "variant": null,
+        "child": null,
+        "items": null,
+        "fields": null,
+        "missingFields": []
+      }
+    ],
+    "definitionHandles": [
+      {
+        "typeName": "Battlenet::Attribute::DefinitionHandle",
+        "typeKind": "Struct",
+        "wireTag": 5,
+        "offset": 775,
+        "end": 785,
+        "wireBytes": "BQQACc4PAgnyLg==",
+        "number": null,
+        "enum": null,
+        "boolean": null,
+        "byte": null,
+        "bytes": "",
+        "fourCC": null,
+        "bitCount": null,
+        "floatingPoint": null,
+        "variant": null,
+        "child": null,
+        "items": null,
+        "fields": [
+          {
+            "tag": "0",
+            "name": "m_nameSpace",
+            "value": {
+              "typeName": "Battlenet::u32",
+              "typeKind": "Int",
+              "wireTag": 9,
+              "offset": 778,
+              "end": 781,
+              "wireBytes": "Cc4P",
+              "number": "999",
+              "enum": null,
+              "boolean": null,
+              "byte": null,
+              "bytes": "",
+              "fourCC": null,
+              "bitCount": null,
+              "floatingPoint": null,
+              "variant": null,
+              "child": null,
+              "items": null,
+              "fields": null,
+              "missingFields": []
+            }
+          },
+          {
+            "tag": "1",
+            "name": "m_id",
+            "value": {
+              "typeName": "Battlenet::u32",
+              "typeKind": "Int",
+              "wireTag": 9,
+              "offset": 782,
+              "end": 785,
+              "wireBytes": "CfIu",
+              "number": "3001",
+              "enum": null,
+              "boolean": null,
+              "byte": null,
+              "bytes": "",
+              "fourCC": null,
+              "bitCount": null,
+              "floatingPoint": null,
+              "variant": null,
+              "child": null,
+              "items": null,
+              "fields": null,
+              "missingFields": []
+            }
+          }
+        ],
+        "missingFields": []
+      }
+    ],
+    "visualFiles": [],
+    "tournamentConfiguration": {
+      "typeName": "Battlenet::MatchMaker::TournamentConfig",
+      "typeKind": "Struct",
+      "wireTag": 5,
+      "offset": 861,
+      "end": 969,
+      "wireBytes": "BQoABgACBTQACQACCQAECQAGCQAICQAKCQAMCQAOCQAQCQASCQAUCQAWCQAYCQAaCQAcCQAeCQAgCQAiCQAkCQAmCQAoCQAqCQAsCQA0CQA2CQA4CQAECQAGBQYACcYBAgcAAAAABgkACAkA",
+      "number": null,
+      "enum": null,
+      "boolean": null,
+      "byte": null,
+      "bytes": "",
+      "fourCC": null,
+      "bitCount": null,
+      "floatingPoint": null,
+      "variant": null,
+      "child": null,
+      "items": null,
+      "fields": [
+        {
+          "tag": "0",
+          "name": "m_isEnabled",
+          "value": {
+            "typeName": null,
+            "typeKind": "Bool",
+            "wireTag": 6,
+            "offset": 864,
+            "end": 866,
+            "wireBytes": "BgA=",
+            "number": null,
+            "enum": null,
+            "boolean": false,
+            "byte": 0,
+            "bytes": "",
+            "fourCC": null,
+            "bitCount": null,
+            "floatingPoint": null,
+            "variant": null,
+            "child": null,
+            "items": null,
+            "fields": null,
+            "missingFields": []
+          }
+        },
+        {
+          "tag": "1",
+          "name": "m_settings",
+          "value": {
+            "typeName": "Battlenet::MatchMaker::TournamentSettings",
+            "typeKind": "Struct",
+            "wireTag": 5,
+            "offset": 867,
+            "end": 947,
+            "wireBytes": "BTQACQACCQAECQAGCQAICQAKCQAMCQAOCQAQCQASCQAUCQAWCQAYCQAaCQAcCQAeCQAgCQAiCQAkCQAmCQAoCQAqCQAsCQA0CQA2CQA4CQA=",
+            "number": null,
+            "enum": null,
+            "boolean": null,
+            "byte": null,
+            "bytes": "",
+            "fourCC": null,
+            "bitCount": null,
+            "floatingPoint": null,
+            "variant": null,
+            "child": null,
+            "items": null,
+            "fields": [
+              {
+                "tag": "0",
+                "name": "m_maxEntrants",
+                "value": {
+                  "typeName": "Battlenet::u16",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 870,
+                  "end": 872,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "1",
+                "name": "m_maxEntrantsPerGroup",
+                "value": {
+                  "typeName": "Battlenet::u16",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 873,
+                  "end": 875,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "2",
+                "name": "m_maxGroupSelection",
+                "value": {
+                  "typeName": "Battlenet::u16",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 876,
+                  "end": 878,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "3",
+                "name": "m_groupMatchNumberGames",
+                "value": {
+                  "typeName": "Battlenet::u8",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 879,
+                  "end": 881,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "4",
+                "name": "m_bracketMatchNumberGames",
+                "value": {
+                  "typeName": "Battlenet::u8",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 882,
+                  "end": 884,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "5",
+                "name": "m_bracketMatchFinalNumberGames",
+                "value": {
+                  "typeName": "Battlenet::u8",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 885,
+                  "end": 887,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "6",
+                "name": "m_pointsWin",
+                "value": {
+                  "typeName": "Battlenet::u8",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 888,
+                  "end": 890,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "7",
+                "name": "m_pointsDraw",
+                "value": {
+                  "typeName": "Battlenet::u8",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 891,
+                  "end": 893,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "8",
+                "name": "m_entrantRegistrationSeconds",
+                "value": {
+                  "typeName": "Battlenet::s32",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 894,
+                  "end": 896,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "9",
+                "name": "m_entrantLockSeconds",
+                "value": {
+                  "typeName": "Battlenet::s32",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 897,
+                  "end": 899,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "10",
+                "name": "m_groupPlaySeconds",
+                "value": {
+                  "typeName": "Battlenet::s32",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 900,
+                  "end": 902,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "11",
+                "name": "m_groupLockSeconds",
+                "value": {
+                  "typeName": "Battlenet::s32",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 903,
+                  "end": 905,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "12",
+                "name": "m_bracketPlaySeconds",
+                "value": {
+                  "typeName": "Battlenet::s32",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 906,
+                  "end": 908,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "13",
+                "name": "m_bracketLockSeconds",
+                "value": {
+                  "typeName": "Battlenet::s32",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 909,
+                  "end": 911,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "14",
+                "name": "m_waitGroupEntrantSeconds",
+                "value": {
+                  "typeName": "Battlenet::s32",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 912,
+                  "end": 914,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "15",
+                "name": "m_waitGroupResultSeconds",
+                "value": {
+                  "typeName": "Battlenet::s32",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 915,
+                  "end": 917,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "16",
+                "name": "m_waitBracketEntrantSeconds",
+                "value": {
+                  "typeName": "Battlenet::s32",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 918,
+                  "end": 920,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "17",
+                "name": "m_waitBracketResultSeconds",
+                "value": {
+                  "typeName": "Battlenet::s32",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 921,
+                  "end": 923,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "18",
+                "name": "m_minEntrants",
+                "value": {
+                  "typeName": "Battlenet::u16",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 924,
+                  "end": 926,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "19",
+                "name": "m_waitForRegistrationSeconds",
+                "value": {
+                  "typeName": "Battlenet::s32",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 927,
+                  "end": 929,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "20",
+                "name": "m_groupStageEliminationCount",
+                "value": {
+                  "typeName": "Battlenet::u8",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 930,
+                  "end": 932,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "21",
+                "name": "m_firstPlaceTrophyDefinitionId",
+                "value": {
+                  "typeName": "Battlenet::u32",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 933,
+                  "end": 935,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "22",
+                "name": "m_secondPlaceTrophyDefinitionId",
+                "value": {
+                  "typeName": "Battlenet::u32",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 936,
+                  "end": 938,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "26",
+                "name": "m_portalTotalRegistrationSeconds",
+                "value": {
+                  "typeName": "Battlenet::s32",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 939,
+                  "end": 941,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "27",
+                "name": "m_portalConfirmRegistrationSeconds",
+                "value": {
+                  "typeName": "Battlenet::s32",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 942,
+                  "end": 944,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "28",
+                "name": "m_waitFinalRoundResultSeconds",
+                "value": {
+                  "typeName": "Battlenet::s32",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 945,
+                  "end": 947,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              }
+            ],
+            "missingFields": []
+          }
+        },
+        {
+          "tag": "2",
+          "name": "m_gameDurationIndex",
+          "value": {
+            "typeName": "Battlenet::u16",
+            "typeKind": "Int",
+            "wireTag": 9,
+            "offset": 948,
+            "end": 950,
+            "wireBytes": "CQA=",
+            "number": "0",
+            "enum": null,
+            "boolean": null,
+            "byte": null,
+            "bytes": "",
+            "fourCC": null,
+            "bitCount": null,
+            "floatingPoint": null,
+            "variant": null,
+            "child": null,
+            "items": null,
+            "fields": null,
+            "missingFields": []
+          }
+        },
+        {
+          "tag": "3",
+          "name": "m_ladderQueue",
+          "value": {
+            "typeName": "Battlenet::MatchMaker::Key",
+            "typeKind": "Struct",
+            "wireTag": 5,
+            "offset": 951,
+            "end": 966,
+            "wireBytes": "BQYACcYBAgcAAAAABgkA",
+            "number": null,
+            "enum": null,
+            "boolean": null,
+            "byte": null,
+            "bytes": "",
+            "fourCC": null,
+            "bitCount": null,
+            "floatingPoint": null,
+            "variant": null,
+            "child": null,
+            "items": null,
+            "fields": [
+              {
+                "tag": "0",
+                "name": "m_region",
+                "value": {
+                  "typeName": "Battlenet::u8",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 954,
+                  "end": 957,
+                  "wireBytes": "CcYB",
+                  "number": "99",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "1",
+                "name": "m_programId",
+                "value": {
+                  "typeName": "Battlenet::Program::Id",
+                  "typeKind": "FourCC",
+                  "wireTag": 7,
+                  "offset": 958,
+                  "end": 963,
+                  "wireBytes": "BwAAAAA=",
+                  "number": null,
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "AAAAAA==",
+                  "fourCC": "\u0000\u0000\u0000\u0000",
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              },
+              {
+                "tag": "3",
+                "name": "m_id",
+                "value": {
+                  "typeName": "Battlenet::u32",
+                  "typeKind": "Int",
+                  "wireTag": 9,
+                  "offset": 964,
+                  "end": 966,
+                  "wireBytes": "CQA=",
+                  "number": "0",
+                  "enum": null,
+                  "boolean": null,
+                  "byte": null,
+                  "bytes": "",
+                  "fourCC": null,
+                  "bitCount": null,
+                  "floatingPoint": null,
+                  "variant": null,
+                  "child": null,
+                  "items": null,
+                  "fields": null,
+                  "missingFields": []
+                }
+              }
+            ],
+            "missingFields": []
+          }
+        },
+        {
+          "tag": "4",
+          "name": "m_finalRoundGameDurationIndex",
+          "value": {
+            "typeName": "Battlenet::u16",
+            "typeKind": "Int",
+            "wireTag": 9,
+            "offset": 967,
+            "end": 969,
+            "wireBytes": "CQA=",
+            "number": "0",
+            "enum": null,
+            "boolean": null,
+            "byte": null,
+            "bytes": "",
+            "fourCC": null,
+            "bitCount": null,
+            "floatingPoint": null,
+            "variant": null,
+            "child": null,
+            "items": null,
+            "fields": null,
+            "missingFields": []
+          }
+        }
+      ],
+      "missingFields": []
+    },
+    "alliedCommanderSettings": null
+  }
+}

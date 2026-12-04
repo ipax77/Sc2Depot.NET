@@ -14,6 +14,10 @@
     <ProjectReference Include="../../src/Sc2Depot.Cli/Sc2Depot.Cli.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Contracts/*.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/matchmaker-localization/*.s2ql;../../samples/matchmaker-localization/*.json"
+          Link="Fixtures/matchmaker-localization/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../samples/manifest.json;../../samples/*.s2gs;../../samples/*.match.json;../../samples/*.SC2Replay"
           Link="Fixtures/%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />
@@ -31,6 +35,15 @@
           CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../samples/release-readiness/*.s2gs;../../samples/release-readiness/*.json"
           Link="Fixtures/release-readiness/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/matchmaker-headers/*.s2qh;../../samples/matchmaker-headers/*.json"
+          Link="Fixtures/matchmaker-headers/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/map-info/*.s2mi;../../samples/map-info/*.json"
+          Link="Fixtures/map-info/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/map-headers/*.s2mh;../../samples/map-headers/*.json"
+          Link="Fixtures/map-headers/%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

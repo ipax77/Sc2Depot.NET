@@ -1,0 +1,559 @@
+{
+  "formatVersion": 1,
+  "summary": {
+    "map": null,
+    "mapNameReference": null,
+    "instance": null,
+    "simulationTime": null,
+    "endTime": null,
+    "players": [
+      {
+        "slot": 0,
+        "playerObject": {
+          "scope": {
+            "value": "1",
+            "name": "SLOT2"
+          },
+          "objectType": {
+            "tag": "0",
+            "name": "Player"
+          },
+          "toon": null,
+          "flag": null
+        },
+        "role": {
+          "tag": "1",
+          "name": "Watcher"
+        },
+        "result": null,
+        "actualRace": null
+      },
+      {
+        "slot": 1,
+        "playerObject": {
+          "scope": {
+            "value": "12",
+            "name": "SLOT13"
+          },
+          "objectType": {
+            "tag": "2",
+            "name": "Empty"
+          },
+          "toon": null,
+          "flag": false
+        },
+        "role": null,
+        "result": null,
+        "actualRace": null
+      },
+      {
+        "slot": 2,
+        "playerObject": {
+          "scope": {
+            "value": "2",
+            "name": "SLOT3"
+          },
+          "objectType": {
+            "tag": "1",
+            "name": "Computer"
+          },
+          "toon": null,
+          "flag": true
+        },
+        "role": null,
+        "result": null,
+        "actualRace": null
+      }
+    ],
+    "resultPlayers": [
+      {
+        "scope": {
+          "value": "12",
+          "name": "SLOT13"
+        },
+        "objectType": {
+          "tag": "2",
+          "name": "Empty"
+        },
+        "toon": null,
+        "flag": false
+      },
+      {
+        "scope": {
+          "value": "2",
+          "name": "SLOT3"
+        },
+        "objectType": {
+          "tag": "1",
+          "name": "Computer"
+        },
+        "toon": null,
+        "flag": true
+      },
+      {
+        "scope": {
+          "value": "1",
+          "name": "SLOT2"
+        },
+        "objectType": {
+          "tag": "0",
+          "name": "Player"
+        },
+        "toon": null,
+        "flag": null
+      }
+    ],
+    "statistics": {
+      "definitions": [
+        {
+          "index": 0,
+          "key": {
+            "namespace": "999",
+            "id": "7"
+          },
+          "nameBytes": "/w==",
+          "form": {
+            "value": "3",
+            "name": "VALUE"
+          },
+          "flags": "0",
+          "uniqueTag": "\u0000\u00FFAB",
+          "textReference": {
+            "fileIndex": "5",
+            "id": "99"
+          },
+          "containers": []
+        },
+        {
+          "index": 1,
+          "key": {
+            "namespace": "42",
+            "id": "7"
+          },
+          "nameBytes": null,
+          "form": {
+            "value": "4",
+            "name": "EVENT"
+          },
+          "flags": null,
+          "uniqueTag": null,
+          "textReference": null,
+          "containers": []
+        },
+        {
+          "index": 2,
+          "key": {
+            "namespace": "999",
+            "id": "7"
+          },
+          "nameBytes": null,
+          "form": {
+            "value": "31",
+            "name": null
+          },
+          "flags": null,
+          "uniqueTag": null,
+          "textReference": null,
+          "containers": []
+        },
+        {
+          "index": 3,
+          "key": {
+            "namespace": "999",
+            "id": "8"
+          },
+          "nameBytes": null,
+          "form": {
+            "value": "3",
+            "name": "VALUE"
+          },
+          "flags": null,
+          "uniqueTag": null,
+          "textReference": null,
+          "containers": []
+        },
+        {
+          "index": 4,
+          "key": null,
+          "nameBytes": null,
+          "form": null,
+          "flags": null,
+          "uniqueTag": null,
+          "textReference": null,
+          "containers": []
+        },
+        {
+          "index": 5,
+          "key": null,
+          "nameBytes": null,
+          "form": null,
+          "flags": null,
+          "uniqueTag": null,
+          "textReference": null,
+          "containers": []
+        },
+        {
+          "index": 6,
+          "key": {
+            "namespace": "0",
+            "id": "0"
+          },
+          "nameBytes": null,
+          "form": {
+            "value": "3",
+            "name": "VALUE"
+          },
+          "flags": null,
+          "uniqueTag": null,
+          "textReference": null,
+          "containers": []
+        },
+        {
+          "index": 7,
+          "key": {
+            "namespace": "18446744073709551615",
+            "id": "-1"
+          },
+          "nameBytes": null,
+          "form": {
+            "value": "3",
+            "name": "VALUE"
+          },
+          "flags": null,
+          "uniqueTag": null,
+          "textReference": null,
+          "containers": []
+        }
+      ],
+      "instances": [
+        {
+          "rootIndex": 3,
+          "index": 0,
+          "key": {
+            "namespace": "999",
+            "id": "7"
+          },
+          "playerValues": [
+            {
+              "slot": 0,
+              "resultPlayer": {
+                "scope": {
+                  "value": "12",
+                  "name": "SLOT13"
+                },
+                "objectType": {
+                  "tag": "2",
+                  "name": "Empty"
+                },
+                "toon": null,
+                "flag": false
+              },
+              "samples": []
+            },
+            {
+              "slot": 1,
+              "resultPlayer": {
+                "scope": {
+                  "value": "2",
+                  "name": "SLOT3"
+                },
+                "objectType": {
+                  "tag": "1",
+                  "name": "Computer"
+                },
+                "toon": null,
+                "flag": true
+              },
+              "samples": [
+                {
+                  "index": 0,
+                  "value": "0",
+                  "maximumValue": null,
+                  "time": "10"
+                },
+                {
+                  "index": 1,
+                  "value": "-5",
+                  "maximumValue": "18446744073709551615",
+                  "time": "10"
+                },
+                {
+                  "index": 2,
+                  "value": "18446744073709551615",
+                  "maximumValue": "0",
+                  "time": "-7"
+                },
+                {
+                  "index": 3,
+                  "value": null,
+                  "maximumValue": null,
+                  "time": null
+                },
+                {
+                  "index": 4,
+                  "value": "6",
+                  "maximumValue": null,
+                  "time": null
+                }
+              ]
+            },
+            {
+              "slot": 2,
+              "resultPlayer": {
+                "scope": {
+                  "value": "1",
+                  "name": "SLOT2"
+                },
+                "objectType": {
+                  "tag": "0",
+                  "name": "Player"
+                },
+                "toon": null,
+                "flag": null
+              },
+              "samples": [
+                {
+                  "index": 0,
+                  "value": "8",
+                  "maximumValue": null,
+                  "time": "1"
+                }
+              ]
+            },
+            {
+              "slot": 3,
+              "resultPlayer": null,
+              "samples": []
+            },
+            {
+              "slot": 4,
+              "resultPlayer": null,
+              "samples": [
+                {
+                  "index": 0,
+                  "value": "9",
+                  "maximumValue": null,
+                  "time": "2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rootIndex": 3,
+          "index": 1,
+          "key": {
+            "namespace": "42",
+            "id": "7"
+          },
+          "playerValues": []
+        },
+        {
+          "rootIndex": 3,
+          "index": 2,
+          "key": {
+            "namespace": "42",
+            "id": "99"
+          },
+          "playerValues": [
+            {
+              "slot": 0,
+              "resultPlayer": {
+                "scope": {
+                  "value": "12",
+                  "name": "SLOT13"
+                },
+                "objectType": {
+                  "tag": "2",
+                  "name": "Empty"
+                },
+                "toon": null,
+                "flag": false
+              },
+              "samples": [
+                {
+                  "index": 0,
+                  "value": "0",
+                  "maximumValue": null,
+                  "time": "0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rootIndex": 3,
+          "index": 3,
+          "key": null,
+          "playerValues": [
+            {
+              "slot": 0,
+              "resultPlayer": {
+                "scope": {
+                  "value": "12",
+                  "name": "SLOT13"
+                },
+                "objectType": {
+                  "tag": "2",
+                  "name": "Empty"
+                },
+                "toon": null,
+                "flag": false
+              },
+              "samples": [
+                {
+                  "index": 0,
+                  "value": "77",
+                  "maximumValue": null,
+                  "time": "1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rootIndex": 5,
+          "index": 0,
+          "key": {
+            "namespace": "999",
+            "id": "7"
+          },
+          "playerValues": [
+            {
+              "slot": 0,
+              "resultPlayer": {
+                "scope": {
+                  "value": "12",
+                  "name": "SLOT13"
+                },
+                "objectType": {
+                  "tag": "2",
+                  "name": "Empty"
+                },
+                "toon": null,
+                "flag": false
+              },
+              "samples": [
+                {
+                  "index": 0,
+                  "value": "100",
+                  "maximumValue": null,
+                  "time": "1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rootIndex": 5,
+          "index": 1,
+          "key": null,
+          "playerValues": [
+            {
+              "slot": 0,
+              "resultPlayer": {
+                "scope": {
+                  "value": "12",
+                  "name": "SLOT13"
+                },
+                "objectType": {
+                  "tag": "2",
+                  "name": "Empty"
+                },
+                "toon": null,
+                "flag": false
+              },
+              "samples": [
+                {
+                  "index": 0,
+                  "value": "88",
+                  "maximumValue": null,
+                  "time": "2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rootIndex": 5,
+          "index": 2,
+          "key": {
+            "namespace": "0",
+            "id": "0"
+          },
+          "playerValues": [
+            {
+              "slot": 0,
+              "resultPlayer": {
+                "scope": {
+                  "value": "12",
+                  "name": "SLOT13"
+                },
+                "objectType": {
+                  "tag": "2",
+                  "name": "Empty"
+                },
+                "toon": null,
+                "flag": false
+              },
+              "samples": [
+                {
+                  "index": 0,
+                  "value": "0",
+                  "maximumValue": null,
+                  "time": "0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rootIndex": 5,
+          "index": 3,
+          "key": {
+            "namespace": "18446744073709551615",
+            "id": "-1"
+          },
+          "playerValues": [
+            {
+              "slot": 0,
+              "resultPlayer": {
+                "scope": {
+                  "value": "12",
+                  "name": "SLOT13"
+                },
+                "objectType": {
+                  "tag": "2",
+                  "name": "Empty"
+                },
+                "toon": null,
+                "flag": false
+              },
+              "samples": [
+                {
+                  "index": 0,
+                  "value": "99",
+                  "maximumValue": null,
+                  "time": "3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rootIndex": 5,
+          "index": 4,
+          "key": {
+            "namespace": "42",
+            "id": "100"
+          },
+          "playerValues": []
+        }
+      ]
+    },
+    "localization": {
+      "locales": []
+    },
+    "consumedBytes": 542
+  }
+}
