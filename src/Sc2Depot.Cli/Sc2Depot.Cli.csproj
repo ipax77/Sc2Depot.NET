@@ -4,10 +4,11 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>sc2depot</ToolCommandName>
     <PackageId>Sc2Depot.Cli</PackageId>
-    <Version>0.1.0-preview.1</Version>
+    <Version>1.0.0</Version>
     <Authors>ipax77</Authors>
-    <Description>Offline command-line JSON export for StarCraft II S2GS game summaries.</Description>
-    <PackageTags>StarCraft2;BattleNet;depot;S2GS;cli;dotnet-tool</PackageTags>
+    <Description>Offline command-line JSON export for StarCraft II S2GS game summaries and plain-BSN S2MH map headers, S2MI map information and S2QH matchmaker headers, with optional caller-supplied S2QL localization.</Description>
+    <PackageTags>StarCraft2;BattleNet;depot;S2GS;S2MH;S2MI;S2QH;S2QL;cli;dotnet-tool</PackageTags>
+    <PackageReleaseNotes>1.0.0 establishes stable CLI and JSON formatVersion 1 contracts. Adds S2MH/S2MI/S2QH export, extension selection, explicit formats and binary stdin, opt-in S2MI legacy suffixes, and S2QL resolution with --s2ql-directory and ordered --locale options. S2GS JSON conventions remain unchanged.</PackageReleaseNotes>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>

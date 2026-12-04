@@ -1,0 +1,2133 @@
+{
+  "$roots": [
+    {
+      "$type": "Battlenet::MatchMaker::Header",
+      "value": {
+        "HeaderBase": {
+          "m_active": true,
+          "m_aiDifficultyRuleConfig": null,
+          "m_alliedCommanderSettings": {
+            "m_minCommanderLevel": 5
+          },
+          "m_allowLeavers": true,
+          "m_allowedGroupTypeList": [],
+          "m_allowsArrangedTeams": false,
+          "m_computerTeamCount": 1,
+          "m_countLeavers": false,
+          "m_cutoffs": null,
+          "m_decrementLeaveCount": false,
+          "m_definitionHandleList": [
+            {
+              "m_id": 3001,
+              "m_nameSpace": 999
+            },
+            {
+              "m_id": 3002,
+              "m_nameSpace": 999
+            },
+            {
+              "m_id": 3004,
+              "m_nameSpace": 999
+            },
+            {
+              "m_id": 3013,
+              "m_nameSpace": 999
+            },
+            {
+              "m_id": 3014,
+              "m_nameSpace": 999
+            },
+            {
+              "m_id": 3016,
+              "m_nameSpace": 999
+            },
+            {
+              "m_id": 3017,
+              "m_nameSpace": 999
+            },
+            {
+              "m_id": 3019,
+              "m_nameSpace": 999
+            },
+            {
+              "m_id": 3020,
+              "m_nameSpace": 999
+            },
+            {
+              "m_id": 5000,
+              "m_nameSpace": 999
+            },
+            {
+              "m_id": 5001,
+              "m_nameSpace": 999
+            },
+            {
+              "m_id": 5002,
+              "m_nameSpace": 999
+            },
+            {
+              "m_id": 5003,
+              "m_nameSpace": 999
+            },
+            {
+              "m_id": 5004,
+              "m_nameSpace": 999
+            },
+            {
+              "m_id": 5005,
+              "m_nameSpace": 999
+            },
+            {
+              "m_id": 4005,
+              "m_nameSpace": 999
+            },
+            {
+              "m_id": 5100,
+              "m_nameSpace": 999
+            },
+            {
+              "m_id": 5200,
+              "m_nameSpace": 999
+            },
+            {
+              "m_id": 5300,
+              "m_nameSpace": 999
+            }
+          ],
+          "m_description": {
+            "m_colorHint": null,
+            "m_fileIndex": 0,
+            "m_id": 2
+          },
+          "m_draftDefinitionHandleList": [],
+          "m_forbiddenLicenses": [],
+          "m_gameCountRuleConfig": null,
+          "m_icon": {
+            "m_height": 4,
+            "m_left": 0,
+            "m_top": 1,
+            "m_visualFileIndex": 0,
+            "m_width": 4
+          },
+          "m_initialVariance": 3.0,
+          "m_isCountsTowardPopularity": false,
+          "m_jitterOptions": {
+            "m_cutoff": 0.0,
+            "m_distance": 0.0,
+            "m_proportion": 0
+          },
+          "m_locales": [
+            {
+              "m_locale": "deDE",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c00005553139ea2f200aad2d917b644332032c808e571f10870b2d3122d115db09acf35d0"
+                }
+              ]
+            },
+            {
+              "m_locale": "enGB",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c00005553ccc04d7b8a3fca939d4435e3d10735f6c4ca2bfd096efdd06a7d5aa152b5bb3b"
+                }
+              ]
+            },
+            {
+              "m_locale": "enUS",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c00005553f3eb886b3aecaab724c7a32e544758666d8536d5236ea1b1557de8fbc376da6a"
+                }
+              ]
+            },
+            {
+              "m_locale": "esES",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c00005553530f643a2c4af78df4346b81b83a9561e95d5eaea9fc4b6241bcbe28231ae93c"
+                }
+              ]
+            },
+            {
+              "m_locale": "esMX",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c000055535975f504df7d8ced235f8c1348cd87406ebd3b55776d2a8419b1c5211c473d6d"
+                }
+              ]
+            },
+            {
+              "m_locale": "frFR",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c000055534541650e74cd5a24e0ded0570bb151638f25898515f448215b5fe5dbe897a28e"
+                }
+              ]
+            },
+            {
+              "m_locale": "itIT",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c00005553dc99b76bd25ac4e9c82256d9c796cb658acfaab5ff5dc5be34506682af70d3ae"
+                }
+              ]
+            },
+            {
+              "m_locale": "koKR",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c00005553554740bc01a55d1011c89fb2237295d42ee77ef6edd60cb0b14836365be7cdeb"
+                }
+              ]
+            },
+            {
+              "m_locale": "plPL",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c00005553c2ed295a6d57466d711a3d597a8c50402f60d41360058ef92a5a16e1cfbdff5a"
+                }
+              ]
+            },
+            {
+              "m_locale": "ptBR",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c000055536f05d38b40f2e6b6c7906dd01a61ad2f3030ff7a9655c99d86cde30ac6d02371"
+                }
+              ]
+            },
+            {
+              "m_locale": "ruRU",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c00005553861c08f2b9289367a79acce8041a5cb5f63fb1d6c3c040be611865b19313a8d9"
+                }
+              ]
+            },
+            {
+              "m_locale": "zhCN",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c00005553c62759f44cfdea497a7bea06676841e87d00eacbf5033f28e96009d36bbd005c"
+                }
+              ]
+            },
+            {
+              "m_locale": "zhTW",
+              "m_stringFileTable": [
+                {
+                  "$hex": "7332716c0000555330f9d17159a47b329fd656d432ce147e8914d41369030638b755d514b9c4d576"
+                }
+              ]
+            }
+          ],
+          "m_mapRotationSettings": {
+            "m_enabled": false,
+            "m_rotations": []
+          },
+          "m_minVariance": 0.75,
+          "m_name": {
+            "m_colorHint": null,
+            "m_fileIndex": 0,
+            "m_id": 0
+          },
+          "m_optimizerConfig": {
+            "m_coeffHiddenRatingScalar": 0,
+            "m_coeffHiddenUncertaintyScalar": 0,
+            "m_coeffIllegalGame": 0,
+            "m_coeffInGameBase": 0,
+            "m_coeffInGameStackingBonusMax": 0,
+            "m_coeffInGameStackingBonusPerSecond": 0,
+            "m_coeffRatingSpreadMax": 0,
+            "m_coeffRatingSpreadQuadraticDivisor": 0,
+            "m_coeffRatingVarianceSpreadMax": 0,
+            "m_coeffRatingVarianceSpreadQuadraticDivisor": 0,
+            "m_coeffUncertaintySpreadMax": 0,
+            "m_disablePreferredGameSiteAboveMMRValue": 8388608.0,
+            "m_maxLatencyWithoutPenalty": 0,
+            "m_maxLegalLatency": 0,
+            "m_maxTimeForLatencyPenalty": 0,
+            "m_maxTimeInLeaverQueue": 0,
+            "m_maxTimeInQueue": 0,
+            "m_requiredPercentOfReservation": -8388608.0,
+            "m_reservationPadMultiplier": -8388608.0,
+            "m_selfEvaluationMapExperienced": -8388608.0,
+            "m_selfEvaluationMapExpert": -8388608.0,
+            "m_selfEvaluationMapNew": -8388608.0,
+            "m_selfEvaluationMapTrainee": -8388608.0,
+            "m_selfEvaluationMapUnanswered": -8388608.0,
+            "m_weightLinearUtility": 0,
+            "m_weightNormalizedUtility": 0
+          },
+          "m_partyLeagueDifferenceMax": null,
+          "m_premadeTeamsAttribute": "\u00002v2",
+          "m_rankDifferenceRuleConfig": null,
+          "m_requiredPermissions": [],
+          "m_requiredUnlocks": [],
+          "m_shortName": {
+            "m_colorHint": null,
+            "m_fileIndex": 0,
+            "m_id": 1
+          },
+          "m_tags": [
+            "CoCa",
+            "CuMu",
+            "LotV",
+            "SlDf"
+          ],
+          "m_teamCount": 2,
+          "m_teamSize": 2,
+          "m_tournamentConfig": {
+            "m_finalRoundGameDurationIndex": 0,
+            "m_gameDurationIndex": 0,
+            "m_isEnabled": false,
+            "m_ladderQueue": {
+              "m_id": 0,
+              "m_programId": "\u0000\u0000\u0000\u0000",
+              "m_region": 99
+            },
+            "m_settings": {
+              "m_bracketLockSeconds": 0,
+              "m_bracketMatchFinalNumberGames": 0,
+              "m_bracketMatchNumberGames": 0,
+              "m_bracketPlaySeconds": 0,
+              "m_entrantLockSeconds": 0,
+              "m_entrantRegistrationSeconds": 0,
+              "m_firstPlaceTrophyDefinitionId": 0,
+              "m_groupLockSeconds": 0,
+              "m_groupMatchNumberGames": 0,
+              "m_groupPlaySeconds": 0,
+              "m_groupStageEliminationCount": 0,
+              "m_maxEntrants": 0,
+              "m_maxEntrantsPerGroup": 0,
+              "m_maxGroupSelection": 0,
+              "m_minEntrants": 0,
+              "m_pointsDraw": 0,
+              "m_pointsWin": 0,
+              "m_portalConfirmRegistrationSeconds": 0,
+              "m_portalTotalRegistrationSeconds": 0,
+              "m_secondPlaceTrophyDefinitionId": 0,
+              "m_waitBracketEntrantSeconds": 0,
+              "m_waitBracketResultSeconds": 0,
+              "m_waitFinalRoundResultSeconds": 0,
+              "m_waitForRegistrationSeconds": 0,
+              "m_waitGroupEntrantSeconds": 0,
+              "m_waitGroupResultSeconds": 0
+            }
+          },
+          "m_uiSortOrder": 1,
+          "m_visualFiles": []
+        },
+        "m_handle": {
+          "m_id": 292,
+          "m_programId": "\u0000\u0000S2",
+          "m_region": 1,
+          "m_version": 130
+        },
+        "m_maps": [
+          {
+            "m_deltas": [
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT1",
+                      "value": 0
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT2",
+                      "value": 1
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              }
+            ],
+            "m_link": {
+              "m_extraEntries": [
+                {
+                  "m_handle": {
+                    "m_id": 267494,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "PRIMARY",
+                    "value": 0
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 278648,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "OPTIONAL",
+                    "value": 1
+                  }
+                }
+              ],
+              "m_speed": "Fasr",
+              "m_variantIndex": 0
+            }
+          },
+          {
+            "m_deltas": [
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT1",
+                      "value": 0
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT2",
+                      "value": 1
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              }
+            ],
+            "m_link": {
+              "m_extraEntries": [
+                {
+                  "m_handle": {
+                    "m_id": 264923,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "PRIMARY",
+                    "value": 0
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 278648,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "OPTIONAL",
+                    "value": 1
+                  }
+                }
+              ],
+              "m_speed": "Fasr",
+              "m_variantIndex": 0
+            }
+          },
+          {
+            "m_deltas": [
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT1",
+                      "value": 0
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT2",
+                      "value": 1
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              }
+            ],
+            "m_link": {
+              "m_extraEntries": [
+                {
+                  "m_handle": {
+                    "m_id": 286423,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "PRIMARY",
+                    "value": 0
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 278648,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "OPTIONAL",
+                    "value": 1
+                  }
+                }
+              ],
+              "m_speed": "Fasr",
+              "m_variantIndex": 0
+            }
+          },
+          {
+            "m_deltas": [
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT1",
+                      "value": 0
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT2",
+                      "value": 1
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              }
+            ],
+            "m_link": {
+              "m_extraEntries": [
+                {
+                  "m_handle": {
+                    "m_id": 290621,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "PRIMARY",
+                    "value": 0
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 278648,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "OPTIONAL",
+                    "value": 1
+                  }
+                }
+              ],
+              "m_speed": "Fasr",
+              "m_variantIndex": 0
+            }
+          },
+          {
+            "m_deltas": [
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT1",
+                      "value": 0
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT2",
+                      "value": 1
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              }
+            ],
+            "m_link": {
+              "m_extraEntries": [
+                {
+                  "m_handle": {
+                    "m_id": 272101,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "PRIMARY",
+                    "value": 0
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 278648,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "OPTIONAL",
+                    "value": 1
+                  }
+                }
+              ],
+              "m_speed": "Fasr",
+              "m_variantIndex": 0
+            }
+          },
+          {
+            "m_deltas": [
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT1",
+                      "value": 0
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT2",
+                      "value": 1
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              }
+            ],
+            "m_link": {
+              "m_extraEntries": [
+                {
+                  "m_handle": {
+                    "m_id": 293226,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "PRIMARY",
+                    "value": 0
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 278648,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "OPTIONAL",
+                    "value": 1
+                  }
+                }
+              ],
+              "m_speed": "Fasr",
+              "m_variantIndex": 0
+            }
+          },
+          {
+            "m_deltas": [
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT1",
+                      "value": 0
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT2",
+                      "value": 1
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              }
+            ],
+            "m_link": {
+              "m_extraEntries": [
+                {
+                  "m_handle": {
+                    "m_id": 280684,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "PRIMARY",
+                    "value": 0
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 278648,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "OPTIONAL",
+                    "value": 1
+                  }
+                }
+              ],
+              "m_speed": "Fasr",
+              "m_variantIndex": 0
+            }
+          },
+          {
+            "m_deltas": [
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT1",
+                      "value": 0
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT2",
+                      "value": 1
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              }
+            ],
+            "m_link": {
+              "m_extraEntries": [
+                {
+                  "m_handle": {
+                    "m_id": 264924,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "PRIMARY",
+                    "value": 0
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 278648,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "OPTIONAL",
+                    "value": 1
+                  }
+                }
+              ],
+              "m_speed": "Fasr",
+              "m_variantIndex": 0
+            }
+          },
+          {
+            "m_deltas": [
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT1",
+                      "value": 0
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT2",
+                      "value": 1
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              }
+            ],
+            "m_link": {
+              "m_extraEntries": [
+                {
+                  "m_handle": {
+                    "m_id": 264925,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "PRIMARY",
+                    "value": 0
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 278648,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "OPTIONAL",
+                    "value": 1
+                  }
+                }
+              ],
+              "m_speed": "Fasr",
+              "m_variantIndex": 0
+            }
+          },
+          {
+            "m_deltas": [
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT1",
+                      "value": 0
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT2",
+                      "value": 1
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              }
+            ],
+            "m_link": {
+              "m_extraEntries": [
+                {
+                  "m_handle": {
+                    "m_id": 278641,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "PRIMARY",
+                    "value": 0
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 278648,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "OPTIONAL",
+                    "value": 1
+                  }
+                }
+              ],
+              "m_speed": "Fasr",
+              "m_variantIndex": 0
+            }
+          },
+          {
+            "m_deltas": [
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT1",
+                      "value": 0
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT2",
+                      "value": 1
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              }
+            ],
+            "m_link": {
+              "m_extraEntries": [
+                {
+                  "m_handle": {
+                    "m_id": 299936,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "PRIMARY",
+                    "value": 0
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 278648,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "OPTIONAL",
+                    "value": 1
+                  }
+                }
+              ],
+              "m_speed": "Fasr",
+              "m_variantIndex": 0
+            }
+          },
+          {
+            "m_deltas": [
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT1",
+                      "value": 0
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT2",
+                      "value": 1
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              }
+            ],
+            "m_link": {
+              "m_extraEntries": [
+                {
+                  "m_handle": {
+                    "m_id": 275192,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "PRIMARY",
+                    "value": 0
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 278648,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "OPTIONAL",
+                    "value": 1
+                  }
+                }
+              ],
+              "m_speed": "Fasr",
+              "m_variantIndex": 0
+            }
+          },
+          {
+            "m_deltas": [
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT1",
+                      "value": 0
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT2",
+                      "value": 1
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              }
+            ],
+            "m_link": {
+              "m_extraEntries": [
+                {
+                  "m_handle": {
+                    "m_id": 264922,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "PRIMARY",
+                    "value": 0
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 278648,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "OPTIONAL",
+                    "value": 1
+                  }
+                }
+              ],
+              "m_speed": "Fasr",
+              "m_variantIndex": 0
+            }
+          },
+          {
+            "m_deltas": [
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT1",
+                      "value": 0
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT2",
+                      "value": 1
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              }
+            ],
+            "m_link": {
+              "m_extraEntries": [
+                {
+                  "m_handle": {
+                    "m_id": 264921,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "PRIMARY",
+                    "value": 0
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 278648,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "OPTIONAL",
+                    "value": 1
+                  }
+                }
+              ],
+              "m_speed": "Fasr",
+              "m_variantIndex": 0
+            }
+          },
+          {
+            "m_deltas": [
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT1",
+                      "value": 0
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT2",
+                      "value": 1
+                    }
+                  },
+                  "m_code": "Humn"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT3",
+                      "value": 2
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 500,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "Comp"
+                }
+              },
+              {
+                "NewInstance": {
+                  "m_address": {
+                    "m_definitionHandle": {
+                      "m_id": 3001,
+                      "m_nameSpace": 999
+                    },
+                    "m_scope": {
+                      "$enum": "SLOT4",
+                      "value": 3
+                    }
+                  },
+                  "m_code": "RAND"
+                }
+              }
+            ],
+            "m_link": {
+              "m_extraEntries": [
+                {
+                  "m_handle": {
+                    "m_id": 284558,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "PRIMARY",
+                    "value": 0
+                  }
+                },
+                {
+                  "m_handle": {
+                    "m_id": 278648,
+                    "m_version": 0
+                  },
+                  "m_type": {
+                    "$enum": "OPTIONAL",
+                    "value": 1
+                  }
+                }
+              ],
+              "m_speed": "Fasr",
+              "m_variantIndex": 0
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

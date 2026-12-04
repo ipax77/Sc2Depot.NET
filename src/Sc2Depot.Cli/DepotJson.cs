@@ -6,7 +6,7 @@ using System.Text.Json.Serialization.Metadata;
 
 namespace Sc2Depot.Cli;
 
-internal static class SummaryJson
+internal static class DepotJson
 {
     private static readonly JsonSerializerOptions[] Formats =
     [
@@ -16,6 +16,19 @@ internal static class SummaryJson
 
     internal static string Serialize(GameSummary summary, bool includeRaw, bool compact) =>
         JsonSerializer.Serialize(new { FormatVersion = 1, Summary = summary }, Formats[(includeRaw ? 2 : 0) + (compact ? 1 : 0)]);
+
+    internal static string Serialize(MapHeader header, bool includeRaw, bool compact) =>
+        JsonSerializer.Serialize(new { FormatVersion = 1, MapHeader = header }, Formats[(includeRaw ? 2 : 0) + (compact ? 1 : 0)]);
+
+    internal static string Serialize(MapInfo info, bool includeRaw, bool compact) =>
+        JsonSerializer.Serialize(new { FormatVersion = 1, MapInfo = info }, Formats[(includeRaw ? 2 : 0) + (compact ? 1 : 0)]);
+
+    internal static string Serialize(MatchmakerHeader header, bool includeRaw, bool compact) =>
+        JsonSerializer.Serialize(new { FormatVersion = 1, MatchmakerHeader = header }, Formats[(includeRaw ? 2 : 0) + (compact ? 1 : 0)]);
+
+    internal static string Serialize(MatchmakerHeader header, MatchmakerHeaderStrings strings, bool includeRaw, bool compact) =>
+        JsonSerializer.Serialize(new { FormatVersion = 1, MatchmakerHeader = header, LocalizedStrings = strings },
+            Formats[(includeRaw ? 2 : 0) + (compact ? 1 : 0)]);
 
     private static JsonSerializerOptions CreateOptions(bool includeRaw, bool compact)
     {
@@ -27,7 +40,9 @@ internal static class SummaryJson
             for (int index = typeInfo.Properties.Count - 1; index >= 0; index--)
             {
                 string name = typeInfo.Properties[index].Name;
-                if (name == "raw" || (typeInfo.Type == typeof(SummaryStatistics) && name == "byKey")
+                if ((name == "raw" && !((typeInfo.Type == typeof(MapHeader) || typeInfo.Type == typeof(MapInfo) || typeInfo.Type == typeof(MatchmakerHeader)) && includeRaw))
+                    || (typeInfo.Type == typeof(MapInfo) && name == "inputBytes" && !includeRaw)
+                    || (typeInfo.Type == typeof(SummaryStatistics) && name == "byKey")
                     || (typeInfo.Type == typeof(GameSummary) && name == "roots" && !includeRaw))
                 {
                     typeInfo.Properties.RemoveAt(index);

@@ -100,6 +100,35 @@ Statistic tests compare all 1,380 samples per original Direct Strike fixture and
 namespaces, missing/duplicate definitions, repeated instances, incomplete keys,
 empty slots, and missing/unknown/raw values with synthetic wire fixtures.
 
+## Compatibility review
+
+Follow the [1.x policy](docs/COMPATIBILITY.md). The private development dependency
+`Microsoft.CodeAnalysis.PublicApiAnalyzers` checks the library's reviewed
+`PublicAPI.Shipped.txt` inventory, including nullable signatures. This file freezes
+the 1.0 candidate; its name does not assert publication. Future additions belong
+in `PublicAPI.Unshipped.txt` until release review. Inspect overload resolution,
+record constructors/deconstruction, defaults and behavior as well as analyzer
+results. Do not remove shipped entries or suppress diagnostics to hide a break.
+
+`JsonContractTests` compares complete CLI outputs with checked-in JSON under
+`tests/Sc2Depot.Tests/Contracts/`, independent of the current model structure.
+It ignores whitespace/object property order but checks properties, scalar kinds
+and values, nulls and array order. The same snapshots cover compact and indented
+output. Tests never regenerate expected JSON. On failure, they write diagnostic
+candidates under the test assembly's ignored `ContractActual/` directory.
+Review those diffs explicitly: compatible additive fields require a documented
+minor-release decision; breaks require versioning under the policy. Only after
+that review should the relevant expected JSON be edited/copied. Never refresh
+Python reference evidence as part of this application-contract workflow.
+
+Run the Release build for API checks and the following focused test command:
+
+```powershell
+dotnet test tests/Sc2Depot.Tests/Sc2Depot.Tests.csproj -c Release --no-build --filter FullyQualifiedName~JsonContractTests
+```
+
+The full validation workflow includes these safeguards on Windows and Linux.
+
 ## Benchmarks
 
 List available benchmarks, then exercise the runner with a short smoke job:
@@ -142,6 +171,10 @@ Verify the separate Python reference baseline with Python 3.13.2 (no pip depende
 python tools/reference/run.py
 python -B tools/reference/verify_views.py
 python -B tools/reference/verify_release_fixture.py
+python -B tools/reference/verify_map_headers.py
+python -B tools/reference/verify_map_info.py
+python -B tools/reference/verify_matchmaker_headers.py
+python -B tools/reference/verify_matchmaker_localization.py
 ```
 
 These commands are manual development checks, outside automatic CI. Run them
@@ -151,6 +184,23 @@ eight real S2ML files and the additional semantic fixtures without network acces
 including all 128 real build events against independent sc2reader sources.
 The S09 check verifies the historical fixture's complete tree, observers, and
 all 128 events, preserving repeated instances lost by the semantic reference.
+The S10 check verifies four plain-BSN map headers against the pinned `Battlenet`
+catalog, with complete single-root consumption and both byte-exact roundtrips.
+Its .NET tests check preserved fixture integrity only; see the
+[map-header evidence](samples/map-headers/README.md).
+S11 adds separate public decoder tests comparing every S2MH tree node through
+both byte/stream overloads with those unchanged baselines, plus boundary cases.
+The isolated package consumer also parses all four map headers.
+S13 adds four S2MI fixtures and complete public byte/stream comparisons, including
+a preserved legacy suffix. The separate S2MI reference check verifies both root
+roundtrips with the original suffix appended; see [the evidence](samples/map-info/README.md).
+The isolated package consumer exercises all four S2MI files as well.
+S15 adds four S2QH fixtures with full byte/stream tree comparisons, both reference
+roundtrips, library package consumption and installed CLI export checks. See
+[matchmaker-header evidence](samples/matchmaker-headers/README.md).
+S16 adds eight hash-linked S2QL tables, checks every string with both ElementTree
+and the pinned text decoder, and exercises library resolution and installed CLI
+localization export. See [localization evidence](samples/matchmaker-localization/README.md).
 The .NET build and test
 jobs do not require Python. Normal verification writes only ignored artifacts;
 baseline regeneration is an explicit, reviewed reference-tooling operation.
@@ -172,6 +222,7 @@ Research context and source attribution live in [Sources](docs/SOURCES.md);
 implementation milestones and their validation evidence live in the
 [roadmap](docs/roadmap.md).
 
-The published preview version is `0.1.0-preview.1`. Packaging and smoke checks do
-not publish packages. Follow the [release policy](docs/RELEASE_READINESS.md) for a
-release; publication is a separate manual decision.
+The prepared package version is `1.0.0`; the previously published preview is
+`0.1.0-preview.1`. Packaging and smoke checks do not publish packages. Follow
+the [release policy](docs/RELEASE_READINESS.md) for a release; publication is a
+separate manual decision.

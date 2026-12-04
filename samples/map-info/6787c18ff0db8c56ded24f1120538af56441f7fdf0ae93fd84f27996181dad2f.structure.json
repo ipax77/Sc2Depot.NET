@@ -1,0 +1,58 @@
+{
+  "$roots": [
+    {
+      "$type": "Battlenet::S2Map::Info",
+      "value": {
+        "InfoBase": {
+          "m_authorToonHandle": {
+            "m_id": 9308448,
+            "m_programId": "\u0000\u0000S2",
+            "m_realm": 1,
+            "m_region": 2
+          },
+          "m_authorToonName": {
+            "m_name": "DarkMaster#903",
+            "m_programId": "\u0000\u0000S2",
+            "m_realm": 1,
+            "m_region": 2
+          },
+          "m_clusterChildren": [],
+          "m_clusterParent": null,
+          "m_createdTime": 0,
+          "m_firstPublicPublishTime": 1742233176,
+          "m_handle": {
+            "m_id": 257708,
+            "m_version": 142
+          },
+          "m_headerCacheHandle": {
+            "$hex": "73326d6800004555539719d3422de73e759209a36d3cc846936ed979f748363681da2965c3fc9ceb"
+          },
+          "m_isApproved": false,
+          "m_isCluster": false,
+          "m_isExtensionMod": false,
+          "m_isHiddenLobby": false,
+          "m_isLatestVersion": true,
+          "m_isLinked": true,
+          "m_isLocked": true,
+          "m_isMelee": true,
+          "m_isMod": false,
+          "m_isPrivate": false,
+          "m_isSkipInitialDownload": false,
+          "m_isUnderModeration": false,
+          "m_labels": [],
+          "m_lastPublishTime": 1775916742,
+          "m_mainLocale": "ptBR",
+          "m_mapSize": 701742,
+          "m_name": "Nexus Wars 2025 - Especial Edition - Center Bridge",
+          "m_profileRecordAddress": {
+            "m_id": 8369075781522948096,
+            "m_label": 3405691582
+          },
+          "m_transitionId": 0,
+          "m_uploadTime": 1775916742
+        },
+        "m_authorRealName": null
+      }
+    }
+  ]
+}

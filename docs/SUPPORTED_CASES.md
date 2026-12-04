@@ -1,6 +1,7 @@
-# Preview support and evidence
+# 1.0 support and evidence
 
-This matrix defines the scope of `Sc2Depot` `0.1.0-preview.1` for .NET 10.
+This matrix defines the scope of the prepared `Sc2Depot` `1.0.0` release for .NET 10.
+See [publication status](RELEASE_READINESS.md) and [1.x compatibility](COMPATIBILITY.md).
 It is a tested compatibility statement, not universal support for every SC2
 summary, build, game mode, locale, or operating system.
 
@@ -22,9 +23,27 @@ and 14, and participant events at slots 10 and 11. It is the upstream sc2reader
 historical unknown map-link field is preserved. Its localization files were not
 collected, so no localized map/unit label claim is made for that file.
 
+## S2MH map headers (S11, added in 1.0)
+
+`MapHeaderParser` decodes plain-BSN map headers using the pinned `Battlenet`
+catalog. All four unchanged S10 fixtures match their complete preserved Python
+trees through byte and stream entry points, including exact spans and consumption.
+They cover two small mods, multiple variants/locales, and a 2,728-entry result
+definition list. Synthetic cases check missing/unknown values, duplicate entries,
+separate locale tables, malformed/zero handles, text validity, resource budgets,
+trailing/truncated input and stream ownership. Package-consumer checks exercise
+all four headers. See [the API contract](MAP_HEADERS.md).
+
+This is structural reference agreement, not independent semantic validation or
+universal map-header compatibility. ZpmC-wrapped S2MH is unsupported. S12
+adds CLI export with extension selection and an explicit format option;
+all four headers have ordinary/raw JSON tests and installed-tool checks. The
+published `0.1.0-preview.1` packages do not contain these S2MH features.
+
 ## BSN schema compatibility
 
-The decoder always uses embedded `Battlenet_Client` build-96921 schema data.
+The S2GS decoder always uses embedded `Battlenet_Client` build-96921 schema data.
+The S2MH reader explicitly uses `Battlenet` from the same bundle.
 This remains the current policy; automatic build detection and multiple-schema
 selection are not implemented.
 
@@ -77,3 +96,48 @@ SDK and, for development projects, their restored NuGet dependencies.
 Detailed evidence lives in the repository's `samples/README.md`,
 `samples/build-order/README.md`, and `samples/release-readiness/README.md`.
 Fixtures are intentionally excluded from the NuGet package.
+
+## S2MI map information (S13, added in 1.0)
+
+Version 1.0 adds `MapInfoParser` for plain-BSN `Battlenet::S2Map::Info` in the
+pinned `Battlenet_Client` catalog. Four hash-preserved cache fixtures cover an
+official mod, a legacy suffix/unknown field, a long name and Direct Strike TE.
+Both public overloads match all pinned reference tree nodes. Raw clocks, missing
+fields, unknown data, labels and author structures are retained. The one-byte
+legacy suffix requires explicit `AllowLegacyTrailingByte` opt-in and remains
+available separately from the root. Default parsing rejects all trailing data.
+
+This is structural reference agreement, not independent semantic validation or
+universal historical support. ZpmC-wrapped map information is unsupported, the
+CLI exports S2MI since S14, and published `0.1.0-preview.1` lacks
+these additions.
+See [the API contract](MAP_INFO.md) and repository `samples/map-info/README.md`.
+
+## S2QH matchmaker headers (S15, added in 1.0)
+
+Version 1.0 adds `MatchmakerHeaderParser` and CLI export using the pinned
+`Battlenet_Client` catalog. Four hash-preserved cache fixtures cover small and
+large map pools, commander settings and enabled tournaments (1–180 map entries).
+Both public overloads match all pinned reference nodes, including floats. Queue
+metadata, raw configuration, duplicate lists, unknown fields and unresolved S2QL
+references remain intact. All trailing data and ZpmC wrappers are rejected.
+
+This is structural reference agreement, not independent semantic evidence,
+live matchmaking verification or universal build compatibility. Published
+`0.1.0-preview.1` does not include these additions. See
+[the API contract](MATCHMAKER_HEADERS.md) and repository
+`samples/matchmaker-headers/README.md`.
+
+## S2QL matchmaker localization (S16, added in 1.0)
+
+Eight hash-preserved cache files cover `deDE` and `enUS` for all four S15 headers.
+Version 1.0 decodes their lowercase `<locale locale="…">` XML through
+`S2qlStringTable` and resolve names, short names and descriptions with explicit
+locale order. The CLI can load a caller-selected flat directory of hash-named
+files. Every string and original header link has offline fixture coverage,
+including escaped markup, Unicode and multiline descriptions.
+
+S2ML's uppercase dialect and resolver remain separate. No broader S2QL dialect,
+rendered UI or live service compatibility is claimed. See the
+[contract](MATCHMAKER_HEADERS.md#s2ql-string-tables-and-resolution-s16) and
+repository `samples/matchmaker-localization/README.md`.

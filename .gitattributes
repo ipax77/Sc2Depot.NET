@@ -8,9 +8,19 @@
 /samples/reference/**/*.json text eol=lf
 *.s2ml binary
 *.s2gs binary
+*.s2mh binary
+*.s2mi binary
+*.s2qh binary
+*.s2ql binary
 *.SC2Replay binary
 /samples/views/*.json text eol=lf
 /samples/localization/*.json text eol=lf
 /samples/build-order/*.json text eol=lf
 /tools/reference/sc2reader/** text eol=lf
 /samples/release-readiness/*.json text eol=lf
+/samples/map-headers/*.json text eol=lf
+/samples/map-info/*.json text eol=lf
+/samples/matchmaker-headers/*.json text eol=lf
+/samples/matchmaker-localization/*.json text eol=lf
+/src/Sc2Depot/PublicAPI.*.txt text eol=lf
+/tests/Sc2Depot.Tests/Contracts/*.json text eol=lf

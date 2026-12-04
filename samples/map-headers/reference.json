@@ -1,0 +1,106 @@
+{
+  "formatVersion": 1,
+  "reference": {
+    "catalog": "Battlenet",
+    "decoderGitBlobSha": "f9bb77b4e09ba66d67dcd4e914123b9563455d41",
+    "repository": "https://github.com/sc2-arcade-watcher/sc2-file-format-docs",
+    "revision": "47a4ad3951e36a66ecd78c12b98e0fd24a61e49f",
+    "rootType": "Battlenet::S2Map::Header",
+    "schemaBuild": 96921,
+    "schemaGitBlobSha": "bd1c8507581141c26dc95b447dd7376c9eab5512"
+  },
+  "samples": [
+    {
+      "bytes": 9139,
+      "consumedBytes": 9139,
+      "file": "000a11e3b4c24c16e5657b96f7bc599046cc41043eb5530891be92ca796865cf.s2mh",
+      "label": "eu-multiple-variants",
+      "namedJsonRoundtrip": true,
+      "payloadBytes": 9139,
+      "payloadSha256": "000a11e3b4c24c16e5657b96f7bc599046cc41043eb5530891be92ca796865cf",
+      "rawRoundtrip": true,
+      "roots": [
+        {
+          "end": 9139,
+          "offset": 0,
+          "type": "Battlenet::S2Map::Header"
+        }
+      ],
+      "sha256": "000a11e3b4c24c16e5657b96f7bc599046cc41043eb5530891be92ca796865cf",
+      "structure": {
+        "bytes": 117632,
+        "file": "000a11e3b4c24c16e5657b96f7bc599046cc41043eb5530891be92ca796865cf.structure.json",
+        "sha256": "89a51254e46a604326caa57c7b79a39f69d5722c6dc7bf5a204ff2836dd66bb7"
+      }
+    },
+    {
+      "bytes": 445,
+      "consumedBytes": 445,
+      "file": "b6e6d8419fe0fadc0591d120c07da73610ad766993342c2f6c7ebed670e2ccad.s2mh",
+      "label": "eu-small-mod",
+      "namedJsonRoundtrip": true,
+      "payloadBytes": 445,
+      "payloadSha256": "b6e6d8419fe0fadc0591d120c07da73610ad766993342c2f6c7ebed670e2ccad",
+      "rawRoundtrip": true,
+      "roots": [
+        {
+          "end": 445,
+          "offset": 0,
+          "type": "Battlenet::S2Map::Header"
+        }
+      ],
+      "sha256": "b6e6d8419fe0fadc0591d120c07da73610ad766993342c2f6c7ebed670e2ccad",
+      "structure": {
+        "bytes": 3679,
+        "file": "b6e6d8419fe0fadc0591d120c07da73610ad766993342c2f6c7ebed670e2ccad.structure.json",
+        "sha256": "7ee741ca420739648d0b4ff6dda1e13808899ce63d3c0efd2c1b542ca73be240"
+      }
+    },
+    {
+      "bytes": 363106,
+      "consumedBytes": 363106,
+      "file": "be22545c29348076356032779e2aab51706ead62ee4d73e92611a08fd4e63b49.s2mh",
+      "label": "us-large-result-table",
+      "namedJsonRoundtrip": true,
+      "payloadBytes": 363106,
+      "payloadSha256": "be22545c29348076356032779e2aab51706ead62ee4d73e92611a08fd4e63b49",
+      "rawRoundtrip": true,
+      "roots": [
+        {
+          "end": 363106,
+          "offset": 0,
+          "type": "Battlenet::S2Map::Header"
+        }
+      ],
+      "sha256": "be22545c29348076356032779e2aab51706ead62ee4d73e92611a08fd4e63b49",
+      "structure": {
+        "bytes": 3283097,
+        "file": "be22545c29348076356032779e2aab51706ead62ee4d73e92611a08fd4e63b49.structure.json",
+        "sha256": "1c2552e6edf9f25719431237432b993beddbaa2cfdae644282c21ea22cb03e4b"
+      }
+    },
+    {
+      "bytes": 447,
+      "consumedBytes": 447,
+      "file": "78446e2984b88cf44eda84c20bd5866d6e10349a6bf13ae203d085ec3478ddd2.s2mh",
+      "label": "eu-small-mod-optionals",
+      "namedJsonRoundtrip": true,
+      "payloadBytes": 447,
+      "payloadSha256": "78446e2984b88cf44eda84c20bd5866d6e10349a6bf13ae203d085ec3478ddd2",
+      "rawRoundtrip": true,
+      "roots": [
+        {
+          "end": 447,
+          "offset": 0,
+          "type": "Battlenet::S2Map::Header"
+        }
+      ],
+      "sha256": "78446e2984b88cf44eda84c20bd5866d6e10349a6bf13ae203d085ec3478ddd2",
+      "structure": {
+        "bytes": 3745,
+        "file": "78446e2984b88cf44eda84c20bd5866d6e10349a6bf13ae203d085ec3478ddd2.structure.json",
+        "sha256": "5851ecd7862923acc2b33016d508af0f043e6c6586d167fb8e544cb64814da8a"
+      }
+    }
+  ]
+}

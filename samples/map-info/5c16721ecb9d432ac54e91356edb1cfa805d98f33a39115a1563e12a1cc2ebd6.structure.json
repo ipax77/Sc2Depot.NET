@@ -1,0 +1,55 @@
+{
+  "$roots": [
+    {
+      "$type": "Battlenet::S2Map::Info",
+      "value": {
+        "InfoBase": {
+          "#10": null,
+          "m_authorToonHandle": {
+            "m_id": 1,
+            "m_programId": "\u0000\u0000S2",
+            "m_realm": 1,
+            "m_region": 5
+          },
+          "m_authorToonName": {
+            "m_name": "blizzmaps#1",
+            "m_programId": "\u0000\u0000S2",
+            "m_realm": 1,
+            "m_region": 5
+          },
+          "m_clusterChildren": [],
+          "m_clusterParent": null,
+          "m_createdTime": 1298979232,
+          "m_handle": {
+            "m_id": 79,
+            "m_version": 0
+          },
+          "m_headerCacheHandle": {
+            "$hex": "73326d680000434e818c2d9b9c44cf1cc182f3d5d155487dafa9b3be929d80af56cba8d82609950f"
+          },
+          "m_isCluster": false,
+          "m_isHiddenLobby": false,
+          "m_isLatestVersion": true,
+          "m_isLinked": true,
+          "m_isLocked": false,
+          "m_isMelee": true,
+          "m_isMod": false,
+          "m_isPrivate": false,
+          "m_isSkipInitialDownload": false,
+          "m_labels": [
+            "BLIZ"
+          ],
+          "m_mainLocale": "enUS",
+          "m_mapSize": 1895476,
+          "m_name": "Megaton",
+          "m_profileRecordAddress": {
+            "m_id": 8397190203650867200,
+            "m_label": 3405691582
+          },
+          "m_uploadTime": 1344339551
+        },
+        "m_authorRealName": null
+      }
+    }
+  ]
+}

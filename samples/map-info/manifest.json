@@ -1,0 +1,74 @@
+{
+  "formatVersion": 1,
+  "reference": {
+    "catalog": "Battlenet_Client",
+    "decoderGitBlobSha": "f9bb77b4e09ba66d67dcd4e914123b9563455d41",
+    "repository": "https://github.com/sc2-arcade-watcher/sc2-file-format-docs",
+    "revision": "47a4ad3951e36a66ecd78c12b98e0fd24a61e49f",
+    "rootType": "Battlenet::S2Map::Info",
+    "schemaBuild": 96921,
+    "schemaGitBlobSha": "bd1c8507581141c26dc95b447dd7376c9eab5512"
+  },
+  "samples": [
+    {
+      "acquiredAtUtc": "2026-12-03T17:50:00.037173+00:00",
+      "bytes": 245,
+      "encoding": "plain-bsn",
+      "file": "0004e8a9117988bd8691a6e990ddf68effab5fbd87f3b13124d5bb7c0971af2e.s2mi",
+      "label": "eu-official-mod",
+      "observed": {
+        "mapId": 10,
+        "name": "Teams 08 (Mod)",
+        "rawVersion": 65563
+      },
+      "sha256": "0004e8a9117988bd8691a6e990ddf68effab5fbd87f3b13124d5bb7c0971af2e",
+      "sourceRelativePath": "00/04/0004e8a9117988bd8691a6e990ddf68effab5fbd87f3b13124d5bb7c0971af2e.s2mi",
+      "trailingHex": ""
+    },
+    {
+      "acquiredAtUtc": "2026-12-03T17:50:00.037788+00:00",
+      "bytes": 213,
+      "encoding": "plain-bsn",
+      "file": "5c16721ecb9d432ac54e91356edb1cfa805d98f33a39115a1563e12a1cc2ebd6.s2mi",
+      "label": "cn-legacy-suffix",
+      "observed": {
+        "mapId": 79,
+        "name": "Megaton",
+        "rawVersion": 0
+      },
+      "sha256": "5c16721ecb9d432ac54e91356edb1cfa805d98f33a39115a1563e12a1cc2ebd6",
+      "sourceRelativePath": "5c/16/5c16721ecb9d432ac54e91356edb1cfa805d98f33a39115a1563e12a1cc2ebd6.s2mi",
+      "trailingHex": "74"
+    },
+    {
+      "acquiredAtUtc": "2026-12-03T17:50:00.038784+00:00",
+      "bytes": 278,
+      "encoding": "plain-bsn",
+      "file": "6787c18ff0db8c56ded24f1120538af56441f7fdf0ae93fd84f27996181dad2f.s2mi",
+      "label": "eu-long-name",
+      "observed": {
+        "mapId": 257708,
+        "name": "Nexus Wars 2025 - Especial Edition - Center Bridge",
+        "rawVersion": 142
+      },
+      "sha256": "6787c18ff0db8c56ded24f1120538af56441f7fdf0ae93fd84f27996181dad2f",
+      "sourceRelativePath": "67/87/6787c18ff0db8c56ded24f1120538af56441f7fdf0ae93fd84f27996181dad2f.s2mi",
+      "trailingHex": ""
+    },
+    {
+      "acquiredAtUtc": "2026-12-03T17:50:00.039386+00:00",
+      "bytes": 236,
+      "encoding": "plain-bsn",
+      "file": "a536fcba9c45bca64121f0db7793d070a02e94ce7045373165c10e8e3a6120ca.s2mi",
+      "label": "eu-direct-strike",
+      "observed": {
+        "mapId": 231019,
+        "name": "Direct Strike TE",
+        "rawVersion": 11
+      },
+      "sha256": "a536fcba9c45bca64121f0db7793d070a02e94ce7045373165c10e8e3a6120ca",
+      "sourceRelativePath": "a5/36/a536fcba9c45bca64121f0db7793d070a02e94ce7045373165c10e8e3a6120ca.s2mi",
+      "trailingHex": ""
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "formatVersion": 1,
+  "summary": {
+    "map": {
+      "variantIndex": "999",
+      "speed": "Fasr",
+      "entries": [
+        {
+          "id": "18446744073709551615",
+          "version": "-7",
+          "type": {
+            "value": "14",
+            "name": null
+          }
+        }
+      ]
+    },
+    "mapNameReference": null,
+    "instance": {
+      "instanceId": "123",
+      "serverLabel": "456",
+      "serverEpoch": "-9876543210"
+    },
+    "simulationTime": "18446744073709551615",
+    "endTime": "-123456789012345",
+    "players": [
+      {
+        "slot": 0,
+        "playerObject": {
+          "scope": {
+            "value": "9",
+            "name": "SLOT10"
+          },
+          "objectType": {
+            "tag": "2",
+            "name": "Empty"
+          },
+          "toon": null,
+          "flag": false
+        },
+        "role": {
+          "tag": "0",
+          "name": "Participant"
+        },
+        "result": {
+          "value": "3",
+          "name": "UNDECIDED"
+        },
+        "actualRace": null
+      },
+      {
+        "slot": 1,
+        "playerObject": {
+          "scope": {
+            "value": "4",
+            "name": "SLOT5"
+          },
+          "objectType": {
+            "tag": "1",
+            "name": "Computer"
+          },
+          "toon": null,
+          "flag": true
+        },
+        "role": {
+          "tag": "0",
+          "name": "Participant"
+        },
+        "result": {
+          "value": "1",
+          "name": "LOSS"
+        },
+        "actualRace": "Terr"
+      },
+      {
+        "slot": 2,
+        "playerObject": {
+          "scope": {
+            "value": "2",
+            "name": "SLOT3"
+          },
+          "objectType": {
+            "tag": "0",
+            "name": "Player"
+          },
+          "toon": {
+            "region": "2",
+            "programId": "\u0000\u0000S2",
+            "realm": "1",
+            "id": "18446744073709551615"
+          },
+          "flag": null
+        },
+        "role": {
+          "tag": "1",
+          "name": "Watcher"
+        },
+        "result": null,
+        "actualRace": "Prot"
+      },
+      {
+        "slot": 3,
+        "playerObject": {
+          "scope": {
+            "value": "77",
+            "name": null
+          },
+          "objectType": {
+            "tag": "17",
+            "name": null
+          },
+          "toon": null,
+          "flag": null
+        },
+        "role": {
+          "tag": "12",
+          "name": null
+        },
+        "result": null,
+        "actualRace": null
+      },
+      {
+        "slot": 4,
+        "playerObject": {
+          "scope": {
+            "value": "2",
+            "name": "SLOT3"
+          },
+          "objectType": {
+            "tag": "0",
+            "name": "Player"
+          },
+          "toon": {
+            "region": "2",
+            "programId": "\u0000\u0000S2",
+            "realm": "1",
+            "id": "18446744073709551615"
+          },
+          "flag": null
+        },
+        "role": {
+          "tag": "0",
+          "name": "Participant"
+        },
+        "result": {
+          "value": "29",
+          "name": null
+        },
+        "actualRace": "AB\u0000\u00FF"
+      },
+      {
+        "slot": 5,
+        "playerObject": null,
+        "role": null,
+        "result": null,
+        "actualRace": null
+      }
+    ],
+    "resultPlayers": [
+      {
+        "scope": {
+          "value": "2",
+          "name": "SLOT3"
+        },
+        "objectType": {
+          "tag": "0",
+          "name": "Player"
+        },
+        "toon": {
+          "region": "2",
+          "programId": "\u0000\u0000S2",
+          "realm": "1",
+          "id": "18446744073709551615"
+        },
+        "flag": null
+      },
+      {
+        "scope": {
+          "value": "9",
+          "name": "SLOT10"
+        },
+        "objectType": {
+          "tag": "2",
+          "name": "Empty"
+        },
+        "toon": null,
+        "flag": false
+      },
+      {
+        "scope": {
+          "value": "4",
+          "name": "SLOT5"
+        },
+        "objectType": {
+          "tag": "1",
+          "name": "Computer"
+        },
+        "toon": null,
+        "flag": true
+      }
+    ],
+    "statistics": {
+      "definitions": [],
+      "instances": []
+    },
+    "localization": {
+      "locales": []
+    },
+    "consumedBytes": 378
+  }
+}

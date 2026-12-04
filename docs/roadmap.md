@@ -248,6 +248,188 @@ slice rather than expanding this document into a specification.
     publication prerequisites. The repository metadata is now set as described below;
     no package has been published.
 
+- [x] **S10 — Map-header fixture corpus and reference evidence**
+  - Outcome: preserve four real S2MH files before designing a public reader.
+  - Done when: unchanged inputs have complete provenance, hashes, full structural
+    baselines, exact single-root consumption and both reference roundtrips;
+    offline MSTest integrity checks, Release build and formatting verification pass.
+  - Evidence: [corpus and limits](../samples/map-headers/README.md),
+    [offline reference verifier](../tools/reference/verify_map_headers.py), and
+    [fixture-integrity tests](../tests/Sc2Depot.Tests/MapHeaderFixtureVerificationTests.cs).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
+    passed with zero warnings/errors; formatting verification and all 247 MSTest
+    cases passed, including nine new fixture-integrity cases. Python 3.13.2
+    verified all four single-root payloads and both byte-exact roundtrips; all
+    existing reference checks passed without baseline changes. Isolated artifact
+    copies with altered binary bytes, altered structural JSON, and a missing
+    input were each rejected by the new verifier; restored copies passed.
+    Local documentation links resolve. This slice adds no public S2MH reader or
+    CLI support, changes no runtime parsing path, and makes no performance claim.
+
+- [x] **S11 — Public plain-BSN map-header decoder**
+  - Outcome: offline byte/stream S2MH parsing with typed metadata and complete raw access.
+  - Done when: all four unchanged S10 reference trees match through both public
+    overloads; resource limits, malformed/trailing data, raw fidelity, localization
+    tables and stream ownership pass tests; Release/format/package checks and
+    benchmark comparisons pass with evidence recorded.
+  - Evidence: [API contract](MAP_HEADERS.md),
+    [tests](../tests/Sc2Depot.Tests/MapHeaderParserTests.cs), and
+    [measurements](BENCHMARKS.md#s11-map-header-decoding--3-december-2026).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: restore and
+    Release build passed with zero warnings/errors; formatting verification and
+    all 279 MSTest cases passed, including 32 new decoder cases. Every node and
+    span in all four real headers matches the unchanged Python reference through
+    both public overloads. The separate Python fixture/roundtrip check passed.
+    Isolated library-package consumption passed for all seven summaries and four
+    headers; installed-CLI package checks passed. Eight BenchmarkDotNet ShortRun
+    comparisons completed with owned/borrowed time and allocation results recorded.
+    Local documentation links resolve. Shared BSN and S2GS parsing behavior and
+    preserved baselines are unchanged. This is unreleased source support; the CLI
+    remains S2GS-only, package versions are unchanged, and nothing was published.
+
+- [x] **S12 — CLI map-header export and format selection**
+  - Outcome: export S2GS and plain-BSN S2MH using case-insensitive filename
+    extensions, with an explicit format option for stdin and renamed files.
+  - Done when: all four headers export through the CLI with typed metadata and
+    optional complete raw roots; format/error/stream behavior and existing S2GS
+    output pass tests; Release, formatting and both package checks pass.
+  - Evidence: [CLI contract](CLI.md),
+    [tests](../tests/Sc2Depot.Tests/MapHeaderCliTests.cs), and
+    [installed-tool checks](../tools/cli-smoke/verify.ps1).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: restore and
+    Release build passed with zero warnings/errors; formatting verification and
+    all 307 MSTest cases passed, including 28 new CLI cases. Both local package
+    checks passed. The installed CLI exported all seven summaries and four map
+    headers, verified binary stdin/raw-header hash identity, case-insensitive
+    extension selection, explicit overrides and error exit codes. Documentation
+    links resolve. S2GS JSON conventions, runtime parsers, and fixture baselines
+    are unchanged; no parsing benchmark or performance claim was added. Package
+    versions remain unchanged and no packages were published.
+
+- [x] **S13 — Public plain-BSN map-information decoder**
+  - Outcome: offline byte/stream S2MI parsing with typed metadata, complete raw
+    access and explicit preservation of legacy single-byte suffixes.
+  - Done when: preserved real fixtures match pinned structural references through
+    both public overloads; resource limits, raw fidelity, malformed/trailing data
+    and stream ownership pass tests; Release/format/package checks and benchmark
+    comparisons pass with evidence recorded.
+  - Evidence: [API contract](MAP_INFO.md), [fixtures](../samples/map-info/README.md),
+    [tests](../tests/Sc2Depot.Tests/MapInfoParserTests.cs),
+    [reference verification](../tools/reference/verify_map_info.py), and
+    [measurements](BENCHMARKS.md#s13-map-information-decoding--3-december-2026).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: Release build
+    passed with zero warnings/errors; formatting verification and all 339 MSTest
+    cases passed, including 32 new S2MI cases. Four unchanged cache files have
+    acquisition provenance and new pinned baselines; every decoded node matches
+    through both input overloads. Python 3.13.2 verified all existing reference
+    checks and both new roundtrips with the original suffix retained. Isolated
+    package consumption passed for seven summaries, four headers and four map
+    information files; installed-CLI checks passed. All 16 ShortRun measurements
+    completed; existing S2MH allocation figures are unchanged at reported precision,
+    while concurrent validation and wide timing intervals preclude speed claims.
+    Shared decoder behavior and existing baselines are unchanged. S2MI is library-only,
+    unreleased source support; versions are unchanged and nothing was published.
+
+- [x] **S14 — CLI map-information export**
+  - Outcome: export S2MI through extension selection or `--format s2mi`, with
+    typed metadata, optional complete raw data and explicit legacy-suffix handling.
+  - Done when: all four preserved S2MI files export through file/stdin paths;
+    raw bytes, suffixes, numeric precision, strict mode and error behavior pass
+    tests; existing S2GS/S2MH exports, Release/format and both package checks pass.
+  - Evidence: [CLI contract](CLI.md),
+    [tests](../tests/Sc2Depot.Tests/MapInfoCliTests.cs), and
+    [installed-tool checks](../tools/cli-smoke/verify.ps1).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: restore and
+    Release build passed with zero warnings/errors; formatting verification and
+    all 367 MSTest cases passed, including 28 new CLI cases. Both package checks
+    passed. The installed CLI exported seven summaries, four map headers and four
+    map-information files, checking binary stdin, original input hashes, raw-root
+    plus suffix reconstruction, case-insensitive extensions, explicit overrides
+    and failure exit/stream behavior. `--allow-legacy-trailing-byte` is S2MI-only
+    and independent of `--strict`; default parsing still rejects suffixes.
+    Runtime parsers and preserved baselines are unchanged; this adds no parsing
+    benchmark or performance claim. Package versions are unchanged; nothing was published.
+
+- [x] **S15 — Matchmaker-header decoding and CLI export**
+  - Outcome: offline byte/stream plain-BSN S2QH decoding with typed queue metadata,
+    complete raw access and extension/explicit-format CLI JSON export.
+  - Done when: preserved real fixtures match pinned full-tree references through
+    both overloads; resource limits, raw fidelity, malformed/trailing data, stream
+    ownership and CLI contracts pass; Release/format/package checks and benchmark
+    comparisons pass with evidence recorded.
+  - Evidence: [API contract](MATCHMAKER_HEADERS.md),
+    [fixtures](../samples/matchmaker-headers/README.md),
+    [parser tests](../tests/Sc2Depot.Tests/MatchmakerHeaderParserTests.cs),
+    [CLI tests](../tests/Sc2Depot.Tests/MatchmakerHeaderCliTests.cs), and
+    [reference verifier](../tools/reference/verify_matchmaker_headers.py).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: restore and
+    Release build passed with zero warnings/errors; formatting verification and
+    all 428 MSTest cases passed, including 61 new S2QH cases. Four unchanged cache
+    fixtures match every pinned reference node through both public overloads;
+    the separate Python check verifies exact consumption and both byte-exact
+    roundtrips. All existing Python reference checks pass without baseline changes.
+    Both package checks passed, including isolated library consumption and installed
+    CLI file/stdin exports for all four headers. All 16 ShortRun benchmark cases
+    and four focused repeat cases completed; [measurements and limitations](BENCHMARKS.md#s15-matchmaker-header-decoding--3-december-2026)
+    record an unreproduced S2MH allocation difference without a performance claim.
+    Documentation links resolve, fixture binaries are Git-marked binary and new
+    structural JSON uses LF. Shared parsing behavior and existing baselines are
+    unchanged. S2QL handles remain unresolved; this is structural evidence, not
+    independent semantic validation. Package versions are unchanged; nothing was published.
+
+- [x] **S16 — S2QL localization and matchmaker string resolution**
+  - Outcome: bounded offline S2QL XML decoding, explicit library resolution of
+    queue names/short names/descriptions, and opt-in CLI export from local files.
+  - Done when: preserved real files match original header handles and independent
+    XML expectations; missing references, locale fallback, malformed XML, resource
+    limits and stream ownership pass tests; CLI integrity/error contracts,
+    Release/format/package checks and parsing benchmark comparison pass.
+  - Evidence: [API contract](MATCHMAKER_HEADERS.md#s2ql-string-tables-and-resolution-s16),
+    [eight real tables](../samples/matchmaker-localization/README.md),
+    [library tests](../tests/Sc2Depot.Tests/MatchmakerLocalizationTests.cs),
+    [XML boundary tests](../tests/Sc2Depot.Tests/S2qlStringTableTests.cs),
+    [CLI tests](../tests/Sc2Depot.Tests/MatchmakerLocalizationCliTests.cs), and
+    [reference verification](../tools/reference/verify_matchmaker_localization.py).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403: restore and
+    Release build passed with zero warnings/errors; formatting verification and
+    all 490 MSTest cases passed, including 62 new cases. Eight unchanged cache
+    files cover deDE/enUS for all four S15 headers; hashes, original slots and all
+    strings match preserved expectations, ElementTree and pinned text decoding.
+    All existing Python reference checks pass without baseline changes.
+    Both package checks passed, including isolated library consumption and installed
+    CLI resolution, raw/stdin preservation, missing files and hash mismatch errors.
+    S2ML and S2QL ShortRun benchmarks completed; S2ML allocations are unchanged
+    at reported precision and timing intervals overlap. See [measurements](BENCHMARKS.md#s16-localization-decoding--3-december-2026).
+    S2ML's XML dialect and resolver restriction are preserved; S2QL supports the
+    evidenced lowercase dialect. No rendered-UI or general-dialect claim is made.
+    Existing fixtures/baselines and BSN parsing behavior are unchanged. Package
+    versions remain unchanged and no packages were published.
+
+- [x] **S17 — Stable 1.0 preparation**
+  - Outcome: prepare both 1.0.0 packages with an explicit compatibility promise,
+    API/JSON safeguards and reviewed user/release documentation; do not publish.
+  - Done when: nullable public API inventory and complete JSON contract checks
+    pass; versions, package checks and documentation agree; Release build,
+    formatting, full MSTest suite, both package checks, separate Python reference
+    verification and benchmark runner smoke pass, with evidence recorded.
+  - Evidence: [1.x policy](COMPATIBILITY.md), [release notes/status](RELEASE_READINESS.md),
+    [API inventory](../src/Sc2Depot/PublicAPI.Shipped.txt),
+    [JSON tests](../tests/Sc2Depot.Tests/JsonContractTests.cs), and
+    [snapshot provenance](../tests/Sc2Depot.Tests/Contracts/README.md).
+    Local Windows validation on 3 December 2026 with SDK 10.0.403 and Python
+    3.13.2: Release build passed with zero warnings/errors; formatting and all
+    522 MSTest cases passed, including 32 new JSON cases over 16 reviewed snapshots.
+    Both isolated package checks passed at version 1.0.0, including all seven
+    summaries, four each of S2MH/S2MI/S2QH and eight S2QL tables. All seven Python
+    reference commands passed without fixture or baseline changes. The benchmark
+    runner Dry smoke passed; parsing paths are unchanged and no new performance
+    claim is made. Negative probes confirmed API removal (RS0017) and JSON format
+    drift are rejected; original files were restored. Documentation links resolve.
+    The private API analyzer is excluded from runtime packages. This completes
+    local preparation only: final-candidate Windows/Linux hosted CI, registry
+    access/version availability and the separate publication decision remain
+    publication gates. No package or release was published.
+
 ## Project rename — 3 December 2026
 
 Renamed the solution to `Sc2Depot.NET.slnx`, the library/package namespace to
@@ -270,10 +452,12 @@ on Windows and Linux. Python reference verification is now manual; see
 entries record the CI configuration used at those milestones.
 
 The library/package namespace is now `Sc2Depot`, with canonical repository
-[ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET). Potential extensions
-include `.s2mh` map headers, `.s2mi` map information, and `.s2qh` matchmaker headers.
-These require separate implementation and fixture validation; current support
-remains S2GS and S2ML as described in the [scope](SCOPE.md#format-scope).
+[ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET). S15 source builds add plain-BSN `.s2qh` matchmaker-header parsing and CLI export;
+S16 adds caller-supplied S2QL localization decoding and opt-in queue-string
+resolution in the library and CLI. S11 and S13 source builds add
+plain-BSN `.s2mh` and `.s2mi` parsing;
+published preview support remains S2GS and S2ML
+as described in the [scope](SCOPE.md#format-scope).
 
 Structural reference agreement is required; matching the Python semantic views
 alone does not establish correct units, labels, or Direct Strike commander data.

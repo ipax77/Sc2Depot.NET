@@ -31,7 +31,7 @@ public sealed class CliTests
     [TestMethod]
     [DataRow("--help", "Usage: sc2depot")]
     [DataRow("-h", "Usage: sc2depot")]
-    [DataRow("--version", "0.1.0-preview.1")]
+    [DataRow("--version", "1.0.0")]
     public void InformationalOptionsSucceed(string argument, string expected)
     {
         using StringWriter output = new(CultureInfo.InvariantCulture);
@@ -100,7 +100,7 @@ public sealed class CliTests
     public void RawExportPreservesLargeIntegers()
     {
         GameSummary summary = GameSummaryParser.Parse(SummaryWireFixture.Container(SummaryWireFixture.Payload()));
-        using JsonDocument document = JsonDocument.Parse(SummaryJson.Serialize(summary, true, true));
+        using JsonDocument document = JsonDocument.Parse(DepotJson.Serialize(summary, true, true));
         Assert.AreEqual("18446744073709551615", document.RootElement.GetProperty("summary").GetProperty("simulationTime").GetString());
         JsonElement roots = document.RootElement.GetProperty("summary").GetProperty("roots");
         for (int index = 0; index < summary.Roots.Count; index++)

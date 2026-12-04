@@ -66,7 +66,104 @@ catch (InvalidDataException)
     // The documented package error contract is observable by an ordinary consumer.
 }
 
-Console.WriteLine($"Packed consumer passed: {summaries} real summaries, six observer roles, 128 co-op and 128 historical build events, embedded schema/licenses, and stream ownership.");
+string mapDirectory = Path.Combine(fixtures, "map-headers");
+using JsonDocument mapManifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(mapDirectory, "manifest.json")));
+int headers = 0;
+foreach (JsonElement entry in mapManifest.RootElement.GetProperty("samples").EnumerateArray())
+{
+    byte[] bytes = File.ReadAllBytes(Path.Combine(mapDirectory, entry.GetProperty("file").GetString()!));
+    MapHeader result = MapHeaderParser.Parse(bytes, new() { MaxInputBytes = bytes.Length });
+    JsonElement observed = entry.GetProperty("observed");
+    Require(result.ConsumedBytes == bytes.Length && result.Raw.WireBytes.Span.SequenceEqual(bytes), "Packaged map-header consumption failed.");
+    Require(result.Id == observed.GetProperty("mapId").GetInt64()
+        && result.Version == observed.GetProperty("rawVersion").GetInt64()
+        && result.FileName == observed.GetProperty("filename").GetString()
+        && result.ResultDefinitions.Count == observed.GetProperty("resultDefinitionCount").GetInt32(), "Packaged map metadata failed.");
+    Require(result.ArchiveHandle?.Usage == new FourCC(0x73326D61), "Packaged archive handle failed.");
+    using MemoryStream stream = new(bytes);
+    Require(MapHeaderParser.Parse(stream).ConsumedBytes == result.ConsumedBytes && stream.CanRead, "Map-header stream API/ownership failed.");
+    headers++;
+}
+
+Require(headers == 4, "Missing packaged-consumer map-header cases.");
+string infoDirectory = Path.Combine(fixtures, "map-info");
+using JsonDocument infoManifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(infoDirectory, "manifest.json")));
+int informationFiles = 0;
+foreach (JsonElement entry in infoManifest.RootElement.GetProperty("samples").EnumerateArray())
+{
+    byte[] bytes = File.ReadAllBytes(Path.Combine(infoDirectory, entry.GetProperty("file").GetString()!));
+    MapInfoParseOptions options = new() { AllowLegacyTrailingByte = true, MaxInputBytes = bytes.Length };
+    MapInfo info = MapInfoParser.Parse(bytes, options);
+    JsonElement observed = entry.GetProperty("observed");
+    Require(info.InputBytes.Span.SequenceEqual(bytes)
+        && Convert.ToHexStringLower(info.TrailingBytes.Span) == entry.GetProperty("trailingHex").GetString(), "Packaged S2MI byte preservation failed.");
+    Require(info.Id == observed.GetProperty("mapId").GetInt64()
+        && info.Version == observed.GetProperty("rawVersion").GetInt64()
+        && info.Name == observed.GetProperty("name").GetString(), "Packaged S2MI metadata failed.");
+    Require(info.HeaderHandle?.Usage == new FourCC(0x73326D68), "Packaged S2MI header handle failed.");
+    using MemoryStream stream = new(bytes);
+    Require(MapInfoParser.Parse(stream, options).ConsumedBytes == info.ConsumedBytes && stream.CanRead, "S2MI stream API/ownership failed.");
+    if (!info.TrailingBytes.IsEmpty)
+    {
+        try
+        {
+            _ = MapInfoParser.Parse(bytes);
+            throw new InvalidOperationException("S2MI suffix was accepted without opt-in.");
+        }
+        catch (InvalidDataException)
+        {
+            // Legacy byte acceptance must remain an explicit caller choice.
+        }
+    }
+
+    informationFiles++;
+}
+
+Require(informationFiles == 4, "Missing packaged-consumer S2MI cases.");
+string queueDirectory = Path.Combine(fixtures, "matchmaker-headers");
+using JsonDocument queueManifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(queueDirectory, "manifest.json")));
+int queues = 0;
+foreach (JsonElement entry in queueManifest.RootElement.GetProperty("samples").EnumerateArray())
+{
+    byte[] bytes = File.ReadAllBytes(Path.Combine(queueDirectory, entry.GetProperty("file").GetString()!));
+    MatchmakerHeader header = MatchmakerHeaderParser.Parse(bytes, new() { MaxInputBytes = bytes.Length });
+    JsonElement observed = entry.GetProperty("observed");
+    Require(header.ConsumedBytes == bytes.Length && header.Raw.WireBytes.Span.SequenceEqual(bytes), "Packaged S2QH byte preservation failed.");
+    Require(header.Id == observed.GetProperty("handle").GetProperty("m_id").GetInt64()
+        && header.Version == observed.GetProperty("handle").GetProperty("m_version").GetInt64()
+        && header.Maps.Count == observed.GetProperty("mapCount").GetInt32(), "Packaged S2QH metadata failed.");
+    using MemoryStream stream = new(bytes);
+    Require(MatchmakerHeaderParser.Parse(stream).ConsumedBytes == header.ConsumedBytes && stream.CanRead, "S2QH stream API/ownership failed.");
+    queues++;
+}
+
+Require(queues == 4, "Missing packaged-consumer S2QH cases.");
+string localizationDirectory = Path.Combine(fixtures, "matchmaker-localization");
+using JsonDocument localizationManifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(localizationDirectory, "manifest.json")));
+using JsonDocument localizationExpected = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(localizationDirectory, "expected.json")));
+int localizedQueues = 0;
+foreach (JsonElement entry in localizationManifest.RootElement.GetProperty("files").EnumerateArray())
+{
+    string sha = entry.GetProperty("sha256").GetString()!;
+    byte[] data = File.ReadAllBytes(Path.Combine(localizationDirectory, sha + ".s2ql"));
+    Require(Convert.ToHexStringLower(SHA256.HashData(data)) == sha, "S2QL fixture hash mismatch.");
+    using MemoryStream stream = new(data);
+    S2qlStringTable table = S2qlStringTable.Parse(stream);
+    Require(stream.CanRead && table.Locale == entry.GetProperty("locale").GetString(), "S2QL locale/ownership failed.");
+    MatchmakerHeader header = MatchmakerHeaderParser.Parse(File.ReadAllBytes(Path.Combine(queueDirectory, entry.GetProperty("header").GetString()!)));
+    FourCC locale = header.Localization.Locales[entry.GetProperty("localeIndex").GetInt32()].Code!.Value;
+    MatchmakerHeaderStrings strings = header.ResolveStrings([locale], file => file.Sha256 == sha ? table : null);
+    JsonElement expected = localizationExpected.RootElement.GetProperty(sha);
+    Require(strings.Name?.Text == expected.GetProperty("0").GetString()
+        && strings.ShortName?.Text == expected.GetProperty("1").GetString()
+        && strings.Description?.Text == expected.GetProperty("2").GetString(), "Packaged S2QL resolution failed.");
+    Require(strings.Name?.File?.Sha256 == sha && strings.Name?.Locale?.Code == locale, "S2QL provenance failed.");
+    localizedQueues++;
+}
+
+Require(localizedQueues == 8, "Missing packaged-consumer S2QL cases.");
+Console.WriteLine($"Packed S2QL consumer passed: {localizedQueues} real localized headers.");
+Console.WriteLine($"Packed consumer passed: {summaries} real summaries, {headers} map headers, {informationFiles} map information files, {queues} matchmaker headers, six observer roles, 128 co-op and 128 historical build events, embedded schema/licenses, and stream ownership.");
 Console.WriteLine($"Loaded package assembly: {assembly.Location}");
 
 static void Require(bool condition, string message)

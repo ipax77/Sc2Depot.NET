@@ -20,16 +20,19 @@ do not imply Talv's approval.
 ## Format scope
 
 `Sc2Depot.NET` is the project name; `Sc2Depot` is the library package and namespace.
-The current preview supports S2GS summaries and S2ML localization. The broader
+The prepared 1.0 release supports S2GS, S2ML, S2MH, S2MI, S2QH and S2QL.
+The published preview supports only S2GS/S2ML; see [release status](RELEASE_READINESS.md).
+The broader
 name leaves room for additional depot records using the shared decoder:
 
 | Extension | Purpose | Status |
 | --- | --- | --- |
 | `.s2gs` | Game summaries | Implemented; see the support matrix |
 | `.s2ml` | Localization string tables | Implemented; caller supplies the files |
-| `.s2mh` | Map headers | Future extension |
-| `.s2mi` | Map information | Future extension |
-| `.s2qh` | Matchmaker headers | Future extension |
+| `.s2mh` | Map headers | Implemented for plain BSN in source builds; [S11 contract](MAP_HEADERS.md) |
+| `.s2mi` | Map information | Plain-BSN library reader and CLI export; see [API](MAP_INFO.md) |
+| `.s2qh` | Matchmaker headers | Plain-BSN library decoding and CLI export, with opt-in S2QL resolution |
+| `.s2ql` | Matchmaker localization | S16 source builds: bounded XML tables and caller-controlled resolution; [contract](MATCHMAKER_HEADERS.md#s2ql-string-tables-and-resolution-s16) |
 
 Future formats require their own reader/model contracts and representative
 fixtures. A shared BSN codec alone does not establish support. The current
@@ -42,7 +45,8 @@ fixtures. A shared BSN codec alone does not establish support. The current
 | Container reader | Recognize ZpmC, validate its header and inflate a bounded payload |
 | BSN decoder | Load an explicit protocol schema and decode typed values, defaults and unknown fields |
 | S2GS models | Interpret roots as map, players, results, definitions and statistic samples |
-| Localization | Resolve S2ML references through a caller-supplied resolver |
+| S2MH reader/models | Decode one plain-BSN header using the base catalog; retain metadata and the complete raw tree |
+| Localization | Resolve S2ML or S2QL references through explicit caller-supplied resolvers |
 | CLI | JSON export through the separate `Sc2Depot.Cli` project |
 | Caller integrations | Network/depot access, caching, authentication, and storage |
 

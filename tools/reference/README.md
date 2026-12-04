@@ -124,3 +124,49 @@ decoder. The preserved expectations record every source position and separately
 record the lossy 96-event semantic view, which overwrites a repeated instance.
 Only explicit `--update` replaces `samples/release-readiness/{structure,expected}.json`.
 See [provenance and limitations](../../samples/release-readiness/README.md).
+
+## S10 map-header evidence
+
+Run `python -B tools/reference/verify_map_headers.py` to verify four unchanged
+S2MH files acquired from the local Battle.net cache. Normal verification uses
+only preserved repository files and never reads the cache or downloads data.
+The unchanged pinned decoder uses `Battlenet::S2Map::Header` from the build-96921
+`Battlenet` catalog. All four inputs are plain BSN, consume exactly one root,
+and roundtrip byte-for-byte through both raw nodes and named JSON.
+
+The check verifies acquisition metadata and compares full structural outputs,
+hashes, and consumption evidence. Actual output goes under ignored
+`artifacts/reference/map-headers/`. Explicit `--update` replaces only this corpus's
+four `*.structure.json` files and `reference.json`, after validation succeeds.
+The acquisition manifest, binaries, existing baselines, and upstream snapshot
+are never regenerated. Review any baseline changes before committing.
+See [provenance and limits](../../samples/map-headers/README.md).
+This is structural reference evidence, not independent semantic validation or
+public .NET S2MH decoder support by itself. S11 adds separate
+[public decoder comparisons](../../docs/MAP_HEADERS.md) against these unchanged
+baselines. Python verification remains a manual check, separate from .NET tests.
+
+## S13 map information
+
+Run `python -B tools/reference/verify_map_info.py` for the separate offline S2MI
+check. It verifies the four preserved inputs, pinned catalog identity, full trees,
+root boundaries, exact legacy suffix and both roundtrips with the suffix retained.
+See [fixture provenance and baseline policy](../../samples/map-info/README.md).
+
+## S15 matchmaker headers
+
+Run `python -B tools/reference/verify_matchmaker_headers.py` for four preserved
+S2QH inputs, pinned catalog identity, full trees, exact consumption and both
+byte-exact roundtrips. Normal validation is offline and leaves expectations
+unchanged. Explicit `--update` only replaces this corpus's structural JSON and
+reference manifest. See [provenance and policy](../../samples/matchmaker-headers/README.md).
+
+## S16 matchmaker localization
+
+Run `python -B tools/reference/verify_matchmaker_localization.py` to verify eight
+S2QL tables against their original S15 header handles and preserved XML strings.
+It checks bytes, hashes, locale/file slots, baseline integrity and pinned source
+identity, then compares ElementTree with the pinned `load_s2ml` text extractor.
+The supported S2QL files use lowercase `<locale locale="…">`; the reference's
+S2ML resolver is not used. Verification is offline and never rewrites expectations.
+See [provenance and evidence limits](../../samples/matchmaker-localization/README.md).
