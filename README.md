@@ -6,20 +6,13 @@ matchmaker headers (`.s2qh`), and caller-supplied localization (`.s2ml`/`.s2ql`)
 Extract map, player, result, and score-screen data, explore statistics and build
 orders, or export a summary to JSON.
 
-The library package and namespace are
-[`Sc2Depot`](https://www.nuget.org/packages/Sc2Depot/0.1.0-preview.1); the tool package is
-[`Sc2Depot.Cli`](https://www.nuget.org/packages/Sc2Depot.Cli/0.1.0-preview.1),
-providing the `sc2depot` command.
-Source: [ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET).
+Version 1.0.0 is available on NuGet for .NET 10. Use
+[`Sc2Depot`](https://www.nuget.org/packages/Sc2Depot/1.0.0) in your application or install
+[`Sc2Depot.Cli`](https://www.nuget.org/packages/Sc2Depot.Cli/1.0.0) for the `sc2depot` command.
+Both packages follow the [1.x compatibility policy](docs/COMPATIBILITY.md).
 
 Parsing works offline, with no StarCraft II installation, Python, service access,
 or third-party runtime NuGet dependencies.
-
-**1.0.0 is prepared, not published.** It targets .NET 10 and follows the
-[1.x compatibility policy](docs/COMPATIBILITY.md). The published NuGet version
-remains `0.1.0-preview.1`, which supports S2GS/S2ML only. Use a source build or
-the validated local packages to try the 1.0 additions; see
-[release status and notes](docs/RELEASE_READINESS.md).
 
 ## Features
 
@@ -39,11 +32,10 @@ The examples below require the .NET 10 SDK. For building from source, see
 
 ### Export a summary to JSON
 
-Install the currently published preview from NuGet, then run it against your own
-`.s2gs` file (1.0.0 installation is documented in the [CLI guide](docs/CLI.md)):
+Install the CLI from NuGet, then run it against your own `.s2gs` file.
 
 ```powershell
-dotnet tool install --global Sc2Depot.Cli --version 0.1.0-preview.1
+dotnet tool install --global Sc2Depot.Cli --version 1.0.0
 sc2depot match.s2gs > match.json
 ```
 
@@ -58,35 +50,26 @@ Add `--raw` before the filename to include the full decoded tree. JSON goes to
 standard output and diagnostics to standard error. See the [CLI guide](docs/CLI.md)
 for options, output conventions, and source-build instructions.
 
-For map-header export with a source build, the CLI selects the decoder by file
-extension (case-insensitive):
+The CLI also exports map headers, map information, and matchmaker headers.
+It selects the decoder by file extension, ignoring case.
 
 ```powershell
-dotnet run --project src/Sc2Depot.Cli -- map.s2mh > map.json
-dotnet run --project src/Sc2Depot.Cli -- map.s2mi > info.json
-dotnet run --project src/Sc2Depot.Cli -- queue.s2qh > queue.json
+sc2depot map.s2mh > map.json
+sc2depot map.s2mi > info.json
+sc2depot queue.s2qh > queue.json
 ```
 
-Use `--format s2mh` or `--format s2mi` for renamed files or binary stdin; bare `-`
-still means S2GS. Legacy S2MI files with a single trailing byte require
-`--allow-legacy-trailing-byte`; the byte is retained in JSON.
+For renamed files or binary stdin, use `--format` with `s2gs`, `s2mh`, `s2mi`, or
+`s2qh`. Bare `-` defaults to S2GS. Legacy S2MI files with a single trailing byte
+require `--allow-legacy-trailing-byte`. The CLI retains that byte in JSON.
 
 ### Use the library
 
 From your .NET 10 application's project directory, add the library from NuGet:
 
 ```powershell
-dotnet add package Sc2Depot --version 0.1.0-preview.1
+dotnet add package Sc2Depot --version 1.0.0
 ```
-
-That installs the published S2GS/S2ML preview. To try the prepared 1.0 package,
-run `tools/package-smoke/verify.ps1` and use its printed feed directory:
-
-```powershell
-dotnet add package Sc2Depot --version 1.0.0 --source ./path/to/validated/feed
-```
-
-After 1.0.0 is published, omit `--source` to install it from NuGet.
 
 Parse a file and inspect its player slots:
 
@@ -111,11 +94,11 @@ See the [typed API](docs/TYPED_SUMMARIES.md), [statistics](docs/STATISTICS.md), 
 
 ## Supported data and limits
 
-Source builds can parse plain-BSN map headers (`.s2mh`) using
+Parse plain-BSN map headers (`.s2mh`) with
 `MapHeaderParser.Parse(File.ReadAllBytes("map.s2mh"))`. The result exposes map
 metadata, archive references, variant/dependency lists and the complete raw tree.
 Four preserved map headers validate this reader; see the [API contract](docs/MAP_HEADERS.md).
-Source builds also decode `.s2mi` map information with `MapInfoParser.Parse`,
+`MapInfoParser.Parse` decodes `.s2mi` map information,
 including typed metadata, header references and complete raw data. Four preserved
 fixtures validate this reader; see the [API and legacy-suffix policy](docs/MAP_INFO.md).
 `MatchmakerHeaderParser.Parse` decodes `.s2qh` queue metadata and raw configuration;
@@ -136,7 +119,7 @@ summary files separately.
 
 ## Documentation
 
-- [1.x compatibility policy](docs/COMPATIBILITY.md) and [1.0 release notes/status](docs/RELEASE_READINESS.md)
+- [1.x compatibility policy](docs/COMPATIBILITY.md) and [1.0 release notes](docs/RELEASE_READINESS.md)
 - [CLI usage and JSON export](docs/CLI.md)
 - [Typed summary API](docs/TYPED_SUMMARIES.md)
 - [Statistics API](docs/STATISTICS.md)
@@ -149,6 +132,7 @@ summary files separately.
 
 ## Contributing
 
+The source is on GitHub at [ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET).
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the repository layout, build and test
 commands, reference validation, and benchmarking. [AGENTS.md](AGENTS.md) provides
 repository guidance for coding agents. CI is configured to build, test, and verify

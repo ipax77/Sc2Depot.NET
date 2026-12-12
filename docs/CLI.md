@@ -4,33 +4,25 @@
 game summaries, plain-BSN `.s2mh` map headers, `.s2mi` map information and `.s2qh` matchmaker headers to JSON.
 It requires the .NET 10 runtime; building and installing with `dotnet tool`
 requires the .NET 10 SDK.
-Version `1.0.0` is prepared locally and has not been published. The
-[published preview](https://www.nuget.org/packages/Sc2Depot.Cli/0.1.0-preview.1)
-remains `0.1.0-preview.1` and exports S2GS only.
 
 Part of [Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET). The installed
 command is `sc2depot`. This guide describes 1.0, including S2MH/S2MI/S2QH export
 and S2QL resolution. See the [stable compatibility policy](https://github.com/ipax77/Sc2Depot.NET/blob/main/docs/COMPATIBILITY.md).
 
-## Install the prepared package
+## Install from NuGet
 
-Until publication, build and validate with `tools/cli-smoke/verify.ps1`, then use
-the printed local feed directory (replace the example path):
-
-```powershell
-dotnet tool install Sc2Depot.Cli --version 1.0.0 --tool-path ./artifacts/sc2depot --add-source ./artifacts/cli-smoke/<run>/feed
-./artifacts/sc2depot/sc2depot --help
-```
-
-After the separate publication decision, the registry install/update commands are:
+Install [Sc2Depot.Cli 1.0.0](https://www.nuget.org/packages/Sc2Depot.Cli/1.0.0) as a global tool.
 
 ```powershell
 dotnet tool install --global Sc2Depot.Cli --version 1.0.0
-dotnet tool update --global Sc2Depot.Cli --version 1.0.0
+sc2depot --help
 ```
 
-These registry commands will not work before 1.0.0 is available. To install the
-older S2GS-only preview now, select `--version 0.1.0-preview.1` instead.
+If you already installed the global tool, update it instead.
+
+```powershell
+dotnet tool update --global Sc2Depot.Cli --version 1.0.0
+```
 
 The tool package bundles the library and embedded schema; installing the library
 package separately is unnecessary.
@@ -145,7 +137,7 @@ All formats share the following scalar conventions:
 
 Clocks are not converted to dates or seconds, and localization references are
 not resolved or downloaded. Embedded map filenames are not localized titles.
-This source build follows the bundled library's support
+The CLI follows the bundled library's support
 limits: pinned build-96921 schema, offline parsing, and no inferred player names
 or game-specific interpretation. Existing JSON properties and scalar conventions
 are stable in formatVersion 1. Additive properties are permitted in minor releases;

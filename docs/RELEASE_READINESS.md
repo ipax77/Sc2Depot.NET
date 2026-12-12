@@ -1,18 +1,11 @@
-# Release readiness: 1.0.0 (unpublished)
+# Sc2Depot.NET 1.0.0 release notes and policy
 
 ## Status and identity
 
-Both projects now build local `1.0.0` packages: library/namespace `Sc2Depot`,
-tool package `Sc2Depot.Cli`, command `sc2depot`. Maintainer: `ipax77`;
-license: MIT; target: .NET 10; canonical source:
-[ipax77/Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET).
-
-The maintainer requested 1.0 preparation on 3 December 2026 and explicitly
-excluded publication. **1.0.0 has not been published by this preparation pass.**
-The previously published packages are
-[Sc2Depot 0.1.0-preview.1](https://www.nuget.org/packages/Sc2Depot/0.1.0-preview.1)
-and [Sc2Depot.Cli 0.1.0-preview.1](https://www.nuget.org/packages/Sc2Depot.Cli/0.1.0-preview.1).
-Local checks must never replace those immutable registry versions.
+The [v1.0 release](https://github.com/ipax77/Sc2Depot.NET/tree/v1.0) is available on NuGet as
+[Sc2Depot 1.0.0](https://www.nuget.org/packages/Sc2Depot/1.0.0) (namespace `Sc2Depot`)
+and [Sc2Depot.Cli 1.0.0](https://www.nuget.org/packages/Sc2Depot.Cli/1.0.0) (command `sc2depot`).
+Both packages target .NET 10 and use the MIT license. The maintainer is `ipax77`.
 
 The [1.x compatibility policy](COMPATIBILITY.md) freezes the public API and
 documents CLI/JSON evolution, behavior guarantees and evidence limits. See the
@@ -81,14 +74,15 @@ See S17 in the [roadmap](roadmap.md). No performance improvement is claimed.
 
 The prior source commit `b097cc8` passed
 [Windows/Linux CI run 47183830350](https://github.com/ipax77/Sc2Depot.NET/actions/runs/47183830350).
-That run predates the 1.0 preparation and does not validate this changed candidate.
-Before a later manual publication, the maintainer must:
+That run predates the 1.0 preparation. Before publishing a new version, the
+maintainer must complete the following steps.
 
 1. Review the final diff, API/JSON contract changes and release notes.
 2. Push/commit the reviewed candidate and confirm Windows/Linux hosted CI for
    that exact commit, including package and benchmark smoke checks.
-3. Confirm registry ownership/access and that `1.0.0` is unused for both packages;
-   review the exact locally validated artifacts and select the release tag/channel.
+3. Confirm registry ownership and access, and check that the proposed version is
+   unused for both packages. Review the exact locally validated artifacts and
+   select the release tag and channel.
 4. Make a separate publication decision. CI and all preparation commands only
    build/check artifacts; they do not push packages or create releases.
 
