@@ -56,6 +56,36 @@ and [GameSummary.load_player_stats](https://github.com/ggtracker/sc2reader/blob/
 Exact sources and license are preserved offline; see the
 [fixture provenance and interpretation limits](../samples/build-order/README.md).
 
+## Repeated build orders, 29 December 2026
+
+[Talv's issue #7 update](https://github.com/sc2-arcade-watcher/sc2-file-format-docs/issues/7#issuecomment-8188460376)
+reports four recent summaries with a complete or partial second result.
+We checked one [EU depot example](https://eu-s2-depot.classic.blizzard.com/63cac4c567b9c9796f62cfb8644fa16f2245cb71c053e0ca894449a12b6ec016.s2gs)
+on Canyon of Tribulation. Its 25,597 bytes matched the SHA-256 in the URL.
+Strict byte and stream parsing agreed on 36 roots covering 193,130 inflated
+bytes. Zero-based roots 3–18 contain 151 instances, root 19 contains an empty
+`m_instanceList`, and roots 20–35 repeat the same 151 keys in order.
+
+Of the 151 pairs, 146 have identical instance bytes, including all 43 EVENT
+pairs. The five differences are VALUE keys in namespace 999 with IDs 9 and
+19–22. The pinned sc2reader wire decoder and ElementTree agreed with Sc2Depot
+on all 448 build samples, their positions, packed values, clocks and labels.
+The enUS S2ML files were verified against slots 1 and 3 for events and slot 6
+for the title. This was a local check using the public file and cached tables.
+Neither the fixture set nor the pinned Python reference was changed.
+
+| Summary | Original slots | All entries per slot | [First result](LOCALIZATION_AND_VIEWS.md#selecting-the-first-result) per slot |
+| --- | --- | --- | --- |
+| [2012 melee](../samples/release-readiness/README.md) | 10, 11 | 64, 64 | 64, 64 |
+| [2019 co-op](../samples/build-order/README.md) | 0, 1 | 64, 64 | 64, 64 |
+| 2026 EU example | 0–5 | 128, 64, 64, 64, 64, 64 | 64, 32, 32, 32, 32, 32 |
+
+The 2012 file has no empty list. Both chunks for `{999, 16777328}` contribute
+to slot 10 (32 + 1). The 2019 file ends with an empty list. The EU example
+shows why a cap of 64 would still leave duplicates in five slots. We have
+yet to check a partial second result or compare the stored events with a
+replay of this match. The counts describe what survived in the files.
+
 ## Local map-header corpus (S10)
 
 Read-only inspection on 3 December 2026 found 11,080 `.s2mh` files in the local

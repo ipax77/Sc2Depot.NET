@@ -11,6 +11,11 @@ S10 separately preserves [four map headers](map-headers/README.md) with complete
 Python structural baselines. S11 source builds add the
 [public map-header reader](../docs/MAP_HEADERS.md), checked against those unchanged baselines.
 
+The [Void Thrashing co-op comparison](../docs/VOID_THRASHING.md#game-files)
+includes the original replay and cached S2GS for a separate investigation of
+missing SCV build-order entries. The linked note records their hashes and
+provenance. This pair is separate from the automated fixture inventory.
+
 Five real Direct Strike summaries were downloaded anonymously on 3 December
 2026. Each `.s2gs` is stored under its complete lowercase SHA-256, unchanged from
 Blizzard's depot. The adjacent `.match.json` is the response body from SC2 Arcade's

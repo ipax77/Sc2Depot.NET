@@ -160,6 +160,33 @@ Negative clocks keep arithmetic-shift behavior rather than being silently clampe
 level, preserving source order for ties. This is an explicit library ordering
 policy; unusual missing-data ordering need not match the Python presentation.
 
+### Selecting the first result
+
+`BuildOrders` includes samples from **every** instance-list root. A file can
+contain a second copy of the result after an empty list. To display just the
+first result, filter by the original root index. This keeps continuation chunks
+within that result, including repeated keys in older files.
+
+```csharp
+int end = 3; // Instance-list roots start after data, definitions and players.
+while (end < summary.Roots.Count &&
+       summary.Roots[end].GetField("m_instanceList")?.Items is not { Count: 0 })
+{
+    end++;
+}
+
+var firstResult = summary.Statistics.CreateViews().BuildOrders
+    .SelectMany(order => order.OrderedEntries)
+    .Where(entry => entry.Instance.RootIndex < end);
+```
+
+Only a present, empty list ends this selection. If none occurs, all entries
+survive. Filter `OrderedEntries` by root index because sequence sorting can
+interleave the two copies. Each entry retains its original `Series.Slot`.
+This caller-side interpretation follows [Talv's report](https://github.com/sc2-arcade-watcher/sc2-file-format-docs/issues/7#issuecomment-8188460376).
+See the [three-file comparison](SOURCES.md#repeated-build-orders-29-december-2026)
+for the observed counts and limits.
+
 ## Evidence and remaining work
 
 Four real S2ML files were retrieved on 3 December 2026 using handles from one
