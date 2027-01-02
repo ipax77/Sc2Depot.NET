@@ -31,7 +31,7 @@ public sealed class CliTests
     [TestMethod]
     [DataRow("--help", "Usage: sc2depot")]
     [DataRow("-h", "Usage: sc2depot")]
-    [DataRow("--version", "1.0.0")]
+    [DataRow("--version", "1.1.0")]
     public void InformationalOptionsSucceed(string argument, string expected)
     {
         using StringWriter output = new(CultureInfo.InvariantCulture);

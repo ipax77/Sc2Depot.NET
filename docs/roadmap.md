@@ -430,6 +430,27 @@ slice rather than expanding this document into a specification.
     access/version availability and the separate publication decision remain
     publication gates. No package or release was published.
 
+- [x] **S18 — Generic S2GS lobby attributes**
+  - Expose [lobby attributes](TYPED_SUMMARIES.md#lobby-attributes) on first
+    access. Preserve definitions and working-set instances in wire order, link
+    unique handles and resolve game and slot selections against local tables.
+    Keep unresolved choices, codes, flags and label references available.
+  - Lobby definitions and selections match all seven frozen structural references.
+    Synthetic tests cover special and reordered scopes, unknown variants, missing
+    fields, repeated handles and invalid indices. A real S2ML table resolves
+    both an attribute and its selected option.
+  - A separate local regression check read 60,670 hash-verified Direct Strike
+    summaries. It matched 364,020 human participant records by region, realm
+    and toon ID against a prior raw-field export. Scope, code and normalized
+    enUS label agreed for every choice (118,878 named, 166,962 Select and
+    78,180 Random). The caller used attribute ID 3 in namespaces 172033 and
+    246347. This comparison checks extraction consistency. It cannot establish
+    the final in-game commander. Private inputs stay outside the repository.
+  - Release build and formatting passed with all 534 tests, including 12 new
+    cases and unchanged JSON snapshots. The isolated package and installed CLI
+    checks passed. [ShortRun measurements](BENCHMARKS.md#s18-lobby-attributes)
+    compare parsing before and after the change and with the view requested.
+
 ## Project rename — 3 December 2026
 
 Renamed the solution to `Sc2Depot.NET.slnx`, the library/package namespace to

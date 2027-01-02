@@ -6,22 +6,23 @@ It requires the .NET 10 runtime; building and installing with `dotnet tool`
 requires the .NET 10 SDK.
 
 Part of [Sc2Depot.NET](https://github.com/ipax77/Sc2Depot.NET). The installed
-command is `sc2depot`. This guide describes 1.0, including S2MH/S2MI/S2QH export
-and S2QL resolution. See the [stable compatibility policy](https://github.com/ipax77/Sc2Depot.NET/blob/main/docs/COMPATIBILITY.md).
+command is `sc2depot`. Version 1.1.0 bundles Sc2Depot 1.1.0 and keeps the 1.0
+commands and JSON format. Use `--raw` to inspect S2GS lobby data in the raw roots.
+See the [stable compatibility policy](https://github.com/ipax77/Sc2Depot.NET/blob/main/docs/COMPATIBILITY.md).
 
 ## Install from NuGet
 
-Install [Sc2Depot.Cli 1.0.0](https://www.nuget.org/packages/Sc2Depot.Cli/1.0.0) as a global tool.
+Install the latest stable [Sc2Depot.Cli](https://www.nuget.org/packages/Sc2Depot.Cli) as a global tool.
 
 ```powershell
-dotnet tool install --global Sc2Depot.Cli --version 1.0.0
+dotnet tool install --global Sc2Depot.Cli
 sc2depot --help
 ```
 
 If you already installed the global tool, update it instead.
 
 ```powershell
-dotnet tool update --global Sc2Depot.Cli --version 1.0.0
+dotnet tool update --global Sc2Depot.Cli
 ```
 
 The tool package bundles the library and embedded schema; installing the library

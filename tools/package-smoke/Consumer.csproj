@@ -2,7 +2,7 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <IsPackable>false</IsPackable>
-    <SmokePackageVersion Condition="'$(SmokePackageVersion)' == ''">1.0.0</SmokePackageVersion>
+    <SmokePackageVersion Condition="'$(SmokePackageVersion)' == ''">1.1.0</SmokePackageVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Sc2Depot" Version="[$(SmokePackageVersion)]" />

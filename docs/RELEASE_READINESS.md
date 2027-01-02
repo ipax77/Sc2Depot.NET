@@ -1,6 +1,10 @@
-# Sc2Depot.NET 1.0.0 release notes and policy
+# Sc2Depot.NET release notes and policy
 
 ## Status and identity
+
+The source tree targets 1.1.0 for both packages. Publication is a separate
+manual decision. See the [changelog](https://github.com/ipax77/Sc2Depot.NET/blob/main/CHANGELOG.md)
+for the version history.
 
 The [v1.0 release](https://github.com/ipax77/Sc2Depot.NET/tree/v1.0) is available on NuGet as
 [Sc2Depot 1.0.0](https://www.nuget.org/packages/Sc2Depot/1.0.0) (namespace `Sc2Depot`)
@@ -12,7 +16,14 @@ documents CLI/JSON evolution, behavior guarantees and evidence limits. See the
 [support matrix](SUPPORTED_CASES.md) for tested formats, fixtures and exclusions.
 No universal historical/future game support or throughput guarantee is implied.
 
-## Release notes: 0.1.0-preview.1 to 1.0.0
+## Changes in 1.1.0
+
+The library adds [S2GS lobby attributes](TYPED_SUMMARIES.md#lobby-attributes)
+as a cached view on `GameSummary`. It preserves the 1.0 API and parser defaults.
+The CLI bundles the updated library and keeps the existing command options
+and JSON `formatVersion` 1. The dedicated lobby view is library-only.
+
+## Changes from 0.1.0-preview.1 to 1.0.0
 
 - Retains offline S2GS summaries, S2ML localization, complete raw data, statistics,
   score groups, graphs and build orders from the published preview.
@@ -35,9 +46,9 @@ or API migration. New formats follow their linked contracts: [S2MH](MAP_HEADERS.
 
 ## Package and performance review
 
-The library package must identify `Sc2Depot` / `1.0.0` / `ipax77`, SPDX `MIT`,
+The library package must identify `Sc2Depot` / `1.1.0` / `ipax77`, SPDX `MIT`,
 canonical repository metadata, and the packaged README, with no runtime package
-dependencies. The CLI must identify `Sc2Depot.Cli` / `1.0.0` and install as
+dependencies. The CLI must identify `Sc2Depot.Cli` / `1.1.0` and install as
 `sc2depot`. Both smoke scripts enforce the reviewed version.
 
 Allowlisted package contents include the net10.0 assembly, XML API documentation,
@@ -51,8 +62,8 @@ Existing [benchmarks](BENCHMARKS.md) remain the performance evidence. Full-tree
 fidelity has substantial allocation costs (about 19.53–19.55 MiB per measured
 Direct Strike typed parse). These are cumulative allocations, not peak memory.
 ShortRun variation does not support stable timing thresholds or throughput
-promises. No parsing path changes in this slice require a new parser comparison;
-the benchmark runner is still validated with a Dry smoke job.
+promises. The [lobby benchmarks](BENCHMARKS.md#s18-lobby-attributes) compare
+parsing before and after the change and measure first access to the view.
 
 ## Validation and publication gate
 

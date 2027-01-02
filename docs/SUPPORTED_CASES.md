@@ -1,6 +1,6 @@
-# 1.0 support and evidence
+# 1.1 support and evidence
 
-This matrix defines the scope of the prepared `Sc2Depot` `1.0.0` release for .NET 10.
+This matrix defines the scope of `Sc2Depot` 1.1.0 for .NET 10.
 See [publication status](RELEASE_READINESS.md) and [1.x compatibility](COMPATIBILITY.md).
 It is a tested compatibility statement, not universal support for every SC2
 summary, build, game mode, locale, or operating system.
@@ -10,6 +10,7 @@ summary, build, game mode, locale, or operating system.
 | Container and complete BSN tree | Seven original files: five 2026 Direct Strike, one 2019 co-op, one 2012 WoL-era summary | Every root/value and exact consumption compared with pinned schema output; truncation, corrupt compression, size/resource limits and unknown fields have synthetic tests |
 | Root sequence | Real files with 9, 15, and 17 roots | Three required roots followed by instance roots to EOF; no fixed root count assumption |
 | Map/player/result models | All seven raw trees; loss/win participants, empty slots, six real Watcher roles | Computer and unknown choice/enum cases also tested synthetically; original summary and result-player lists are separate |
+| [Lobby attributes](TYPED_SUMMARIES.md#lobby-attributes) | Definitions and selections checked against seven structural references, plus a Direct Strike S2ML label check | Reordered scopes, ambiguous handles and invalid indices have synthetic coverage. Recorded choices alone cannot establish the commander played. |
 | Statistics | All original definitions, instances, slots and samples | Namespace/ID association, duplicates, partial handles, numeric extremes and nonmonotonic clocks have synthetic tests |
 | Localization | Eight hash-verified English/German S2ML files from two summaries | All original locale slots retained; missing IDs/locales/files, malformed/zero handles, XML bounds and forbidden DTD cases tested; caller controls I/O, hash verification and fallback |
 | Score groups / graphs | Localized Direct Strike score/graphs against pinned reference | No inferred labels, units or duplicate-row aliases; cycles/duplicates remain direct relationships |

@@ -6,7 +6,7 @@ readers for StarCraft II Battle.net depot files. The library supports game
 summaries (`.s2gs`), plain-BSN map headers (`.s2mh`), map information (`.s2mi`),
 and caller-supplied localization tables (`.s2ml`). It also decodes [S2QH matchmaker headers](docs/MATCHMAKER_HEADERS.md)
 with complete raw data and opt-in names/descriptions from caller-supplied `.s2ql` tables.
-Maintained by `ipax77`. Version 1.0.0 adds S2MH, S2MI, S2QH and S2QL support.
+Maintained by `ipax77`. Version 1.1.0 adds S2GS lobby attributes.
 The [1.x compatibility policy](docs/COMPATIBILITY.md) defines the stable contract;
 see [release status and notes](docs/RELEASE_READINESS.md).
 It has no third-party runtime package dependencies and does not require Python,
@@ -39,6 +39,10 @@ statistic samples. Resource limits apply independently of optional schema bounds
 Input/data-limit failures throw `InvalidDataException`; invalid arguments throw
 argument exceptions. Returned data is independent of the source buffer/stream.
 
+`summary.LobbyAttributes` exposes [lobby settings and selections](docs/TYPED_SUMMARIES.md#lobby-attributes).
+Use `FindInstance` with a namespace and ID, then `ForPlayer` for a slot choice.
+Game-wide choices and all slot values are available through `Selections`.
+
 `S2mlStringTable.Parse` reads a bounded XML table from a caller-owned stream.
 `summary.Localization.Resolve` uses caller-selected locales and a caller-supplied
 table resolver. Missing references retain their indices and remain unresolved.
@@ -53,7 +57,7 @@ information, using the embedded `Battlenet_Client` catalog. It exposes metadata,
 header references, raw clocks and all original bytes. Legacy single-byte suffixes
 require explicit opt-in; see [the map-information contract](docs/MAP_INFO.md).
 
-Version 1.0 targets the verified cases described in `docs/SUPPORTED_CASES.md`.
+Version 1.1 targets the verified cases described in `docs/SUPPORTED_CASES.md`.
 S2GS has no known replay-style game-build identifier for automatic schema selection.
 The parser uses schema 96921 for every input; historical/future build compatibility
 is limited to verified evidence. See the [schema compatibility limitations](docs/SUPPORTED_CASES.md#bsn-schema-compatibility).

@@ -48,6 +48,11 @@ public class StructuralDecodingBenchmarks
     [Benchmark]
     public GameSummary ParseTypedSummary() => GameSummaryParser.Parse(container);
 
+    /// <summary>Parses a complete summary and materializes its lobby attributes.</summary>
+    /// <returns>The definitions, working-set instances and recorded selections.</returns>
+    [Benchmark]
+    public SummaryLobbyAttributes ParseSummaryAndLobbyAttributes() => GameSummaryParser.Parse(container).LobbyAttributes;
+
     /// <summary>Parses a complete summary and constructs the optional score/graph/build-order views.</summary>
     /// <returns>The richer views, retaining their underlying source statistics.</returns>
     [Benchmark]
