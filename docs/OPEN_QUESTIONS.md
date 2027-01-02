@@ -1,8 +1,7 @@
 # Open questions
 
-The 1.0 candidate and its validation corpus are implemented. The following
-questions remain for broader game compatibility and production integration.
-The [1.x public compatibility policy](COMPATIBILITY.md) is now defined.
+These questions cover broader game compatibility and production integration
+under the [1.x public compatibility policy](COMPATIBILITY.md).
 
 ## With Talv
 
@@ -28,9 +27,8 @@ The [1.x public compatibility policy](COMPATIBILITY.md) is now defined.
   [schema compatibility limitations](SUPPORTED_CASES.md#bsn-schema-compatibility).
 - Authentic per-field client default values: the pinned schema has none. S04
   preserves absence and accepts explicitly supplied defaults rather than guessing.
-- Publication timing for the prepared 1.0 candidate. The [compatibility policy](COMPATIBILITY.md)
-  now covers the public API, behavior and CLI/JSON; the separate manual
-  [publication gate](RELEASE_READINESS.md#validation-and-publication-gate) remains open.
+- Publication timing for 1.1.0 depends on the manual
+  [publication gate](RELEASE_READINESS.md#validation-and-publication-gate).
 - Which clock units Direct Strike actually records, and how its commander and
   custom-statistic fields map to dsstats concepts.
 - Whether encoding/roundtripping is required or only decoding. Encoding is useful

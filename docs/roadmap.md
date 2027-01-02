@@ -435,7 +435,7 @@ slice rather than expanding this document into a specification.
     access. Preserve definitions and working-set instances in wire order, link
     unique handles and resolve game and slot selections against local tables.
     Keep unresolved choices, codes, flags and label references available.
-  - All seven preserved summaries agree with the frozen structural references.
+  - Lobby definitions and selections match all seven frozen structural references.
     Synthetic tests cover special and reordered scopes, unknown variants, missing
     fields, repeated handles and invalid indices. A real S2ML table resolves
     both an attribute and its selected option.

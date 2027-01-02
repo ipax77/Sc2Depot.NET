@@ -222,7 +222,7 @@ Research context and source attribution live in [Sources](docs/SOURCES.md);
 implementation milestones and their validation evidence live in the
 [roadmap](docs/roadmap.md).
 
-The prepared package version is `1.0.0`; the previously published preview is
-`0.1.0-preview.1`. Packaging and smoke checks do not publish packages. Follow
+Both packages target `1.1.0`. See the [changelog](CHANGELOG.md) for changes
+since `1.0.0`. Packaging and smoke checks do not publish packages. Follow
 the [release policy](docs/RELEASE_READINESS.md) for a release; publication is a
 separate manual decision.

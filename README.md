@@ -25,10 +25,10 @@ or third-party runtime NuGet dependencies.
 - Bounded decompression and decoding, with configurable resource limits.
 - A separate `sc2depot` CLI for JSON export, including optional raw data.
 
-Source builds also expose [lobby attributes](docs/TYPED_SUMMARIES.md#lobby-attributes)
-through `summary.LobbyAttributes`. Read game-wide settings and per-player choices
-with their original codes and optional label references. This API is newer than
-the published 1.0.0 package.
+The [1.1.0 source build](CHANGELOG.md) adds
+[`summary.LobbyAttributes`](docs/TYPED_SUMMARIES.md#lobby-attributes) for game-wide
+settings and per-player choices with their original codes and optional label
+references. The NuGet examples below use the published 1.0.0 packages.
 
 ## Quick start
 
@@ -124,7 +124,7 @@ summary files separately.
 
 ## Documentation
 
-- [1.x compatibility policy](docs/COMPATIBILITY.md) and [1.0 release notes](docs/RELEASE_READINESS.md)
+- [Changelog](CHANGELOG.md), [1.x compatibility policy](docs/COMPATIBILITY.md) and [release status](docs/RELEASE_READINESS.md)
 - [CLI usage and JSON export](docs/CLI.md)
 - [Typed summary API](docs/TYPED_SUMMARIES.md)
 - [Statistics API](docs/STATISTICS.md)

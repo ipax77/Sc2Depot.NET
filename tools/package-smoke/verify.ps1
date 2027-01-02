@@ -40,7 +40,7 @@ try {
     $metadata = $nuspec.package.metadata
     $version = [string] $metadata.version
     Require ([string] $metadata.id -ceq 'Sc2Depot') 'Unexpected package ID.'
-    Require ($version -ceq '1.0.0') 'Update the reviewed release contract before changing versions.'
+    Require ($version -ceq '1.1.0') 'Update the reviewed release contract before changing versions.'
     Require ([string] $metadata.authors -ceq 'ipax77') 'Unexpected authors.'
     Require ([string] $metadata.license.type -ceq 'expression' -and [string] $metadata.license.InnerText -ceq 'MIT') 'Expected SPDX MIT license metadata.'
     Require ([string] $metadata.readme -ceq 'README.md') 'Package README metadata missing.'

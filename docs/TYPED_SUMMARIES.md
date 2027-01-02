@@ -131,7 +131,7 @@ outside the initial typed view remain available through raw access.
 
 ## Lobby attributes
 
-Available in the source build after 1.0.0. The first access to
+Added in 1.1.0. The first access to
 `summary.LobbyAttributes` creates a read-only view and caches it on that summary.
 Enumerate `Definitions` to discover the handles and their local option tables.
 Use `Instances` for the actual working-set values. Both lists retain wire order.
