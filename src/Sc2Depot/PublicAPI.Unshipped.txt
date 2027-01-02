@@ -1,1 +1,46 @@
 #nullable enable
+Sc2Depot.GameSummary.LobbyAttributes.get -> Sc2Depot.SummaryLobbyAttributes!
+Sc2Depot.LobbyAttributeDefinition
+Sc2Depot.LobbyAttributeDefinition.Entries.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.LobbyAttributeEntry!>!
+Sc2Depot.LobbyAttributeDefinition.Index.get -> int
+Sc2Depot.LobbyAttributeDefinition.Key.get -> Sc2Depot.LobbyAttributeKey?
+Sc2Depot.LobbyAttributeDefinition.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.LobbyAttributeDefinition.TextReference.get -> Sc2Depot.SummaryStringReference?
+Sc2Depot.LobbyAttributeEntry
+Sc2Depot.LobbyAttributeEntry.Code.get -> Sc2Depot.FourCC?
+Sc2Depot.LobbyAttributeEntry.Index.get -> int
+Sc2Depot.LobbyAttributeEntry.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.LobbyAttributeEntry.TextReference.get -> Sc2Depot.SummaryStringReference?
+Sc2Depot.LobbyAttributeInstance
+Sc2Depot.LobbyAttributeInstance.Definition.get -> Sc2Depot.LobbyAttributeDefinition?
+Sc2Depot.LobbyAttributeInstance.ForPlayer(Sc2Depot.SummaryPlayer! player) -> Sc2Depot.LobbyAttributeSelection?
+Sc2Depot.LobbyAttributeInstance.Index.get -> int
+Sc2Depot.LobbyAttributeInstance.Key.get -> Sc2Depot.LobbyAttributeKey?
+Sc2Depot.LobbyAttributeInstance.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.LobbyAttributeInstance.Selections.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.LobbyAttributeSelection!>!
+Sc2Depot.LobbyAttributeInstance.Variant.get -> Sc2Depot.SummaryVariant?
+Sc2Depot.LobbyAttributeKey
+Sc2Depot.LobbyAttributeKey.Deconstruct(out System.Numerics.BigInteger Namespace, out System.Numerics.BigInteger Id) -> void
+Sc2Depot.LobbyAttributeKey.Equals(Sc2Depot.LobbyAttributeKey other) -> bool
+Sc2Depot.LobbyAttributeKey.Id.get -> System.Numerics.BigInteger
+Sc2Depot.LobbyAttributeKey.Id.init -> void
+Sc2Depot.LobbyAttributeKey.LobbyAttributeKey() -> void
+Sc2Depot.LobbyAttributeKey.LobbyAttributeKey(System.Numerics.BigInteger Namespace, System.Numerics.BigInteger Id) -> void
+Sc2Depot.LobbyAttributeKey.Namespace.get -> System.Numerics.BigInteger
+Sc2Depot.LobbyAttributeKey.Namespace.init -> void
+Sc2Depot.LobbyAttributeSelection
+Sc2Depot.LobbyAttributeSelection.Baked.get -> bool?
+Sc2Depot.LobbyAttributeSelection.Code.get -> Sc2Depot.FourCC?
+Sc2Depot.LobbyAttributeSelection.Entry.get -> Sc2Depot.LobbyAttributeEntry?
+Sc2Depot.LobbyAttributeSelection.Index.get -> System.Numerics.BigInteger?
+Sc2Depot.LobbyAttributeSelection.Raw.get -> Sc2Depot.SummaryValue!
+Sc2Depot.LobbyAttributeSelection.Scope.get -> int?
+Sc2Depot.SummaryLobbyAttributes
+Sc2Depot.SummaryLobbyAttributes.Definitions.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.LobbyAttributeDefinition!>!
+Sc2Depot.SummaryLobbyAttributes.FindInstance(Sc2Depot.LobbyAttributeKey key) -> Sc2Depot.LobbyAttributeInstance?
+Sc2Depot.SummaryLobbyAttributes.Instances.get -> System.Collections.Generic.IReadOnlyList<Sc2Depot.LobbyAttributeInstance!>!
+override Sc2Depot.LobbyAttributeKey.GetHashCode() -> int
+static Sc2Depot.LobbyAttributeKey.operator !=(Sc2Depot.LobbyAttributeKey left, Sc2Depot.LobbyAttributeKey right) -> bool
+static Sc2Depot.LobbyAttributeKey.operator ==(Sc2Depot.LobbyAttributeKey left, Sc2Depot.LobbyAttributeKey right) -> bool
+~override Sc2Depot.LobbyAttributeKey.Equals(object obj) -> bool
+~override Sc2Depot.LobbyAttributeKey.ToString() -> string

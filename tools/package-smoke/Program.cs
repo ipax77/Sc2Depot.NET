@@ -23,6 +23,11 @@ foreach (JsonElement entry in manifest.RootElement.GetProperty("samples").Enumer
     byte[] bytes = File.ReadAllBytes(Path.Combine(fixtures, entry.GetProperty("file").GetString()!));
     GameSummary result = GameSummaryParser.Parse(bytes);
     Require(result.Roots.Count == 15 && result.Statistics.Definitions.Count == 643, "Direct Strike parsing failed.");
+    LobbyAttributeInstance slot = result.LobbyAttributes.Instances.First(item => item.Variant?.Name == "slot");
+    Require(slot.Key is LobbyAttributeKey key && result.LobbyAttributes.FindInstance(key) == slot,
+        "Packaged lobby lookup failed.");
+    SummaryPlayer participant = result.Players.First(player => player.Role?.Name == "Participant");
+    Require(slot.ForPlayer(participant)?.Code is not null, "Packaged lobby selection failed.");
     using MemoryStream stream = new(bytes);
     Require(GameSummaryParser.Parse(stream).ConsumedBytes == result.ConsumedBytes && stream.CanRead, "Stream API/ownership failed.");
     summaries++;

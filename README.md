@@ -25,6 +25,11 @@ or third-party runtime NuGet dependencies.
 - Bounded decompression and decoding, with configurable resource limits.
 - A separate `sc2depot` CLI for JSON export, including optional raw data.
 
+Source builds also expose [lobby attributes](docs/TYPED_SUMMARIES.md#lobby-attributes)
+through `summary.LobbyAttributes`. Read game-wide settings and per-player choices
+with their original codes and optional label references. This API is newer than
+the published 1.0.0 package.
+
 ## Quick start
 
 The examples below require the .NET 10 SDK. For building from source, see

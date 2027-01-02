@@ -6,10 +6,13 @@ namespace Sc2Depot;
 /// <summary>A typed summary retaining every decoded root and original player position.</summary>
 public sealed class GameSummary
 {
+    private readonly Lazy<SummaryLobbyAttributes> lobbyAttributes;
+
     internal GameSummary(S2gsStructure structure)
     {
         Roots = Array.AsReadOnly(Array.ConvertAll(structure.Roots, root => new SummaryValue(root)));
         SummaryValue data = Roots[0];
+        lobbyAttributes = new(() => new SummaryLobbyAttributes(data));
         Map = data.GetField("m_mapLink") is SummaryValue map ? new(map) : null;
         MapNameReference = data.GetField("m_workingSet")?.GetField("m_name") is SummaryValue name ? new(name) : null;
         Instance = data.GetField("m_instanceHandle") is SummaryValue instance ? new(instance) : null;
@@ -47,6 +50,9 @@ public sealed class GameSummary
 
     /// <summary>Gets statistic definitions, instances, and every sample, associated by namespace and ID.</summary>
     public SummaryStatistics Statistics { get; }
+
+    /// <summary>Gets the lobby definitions and working-set selections, projected once on first access.</summary>
+    public SummaryLobbyAttributes LobbyAttributes => lobbyAttributes.Value;
 
     /// <summary>Gets original locale/file tables and caller-supplied localization support.</summary>
     public SummaryLocalization Localization { get; }

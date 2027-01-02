@@ -1,4 +1,4 @@
-# Typed summary API (S06–S08)
+# Typed summary API (S06–S08, S18)
 
 `GameSummaryParser` is the public, synchronous entry point for one complete S2GS
 container. It runs bounded ZpmC inflation, complete structural decoding, and typed
@@ -76,6 +76,7 @@ instance roots cannot be identified by BSN alone. See the
 | `Players` | Every original summary-player position, object, role, participant result, optional raw race |
 | `ResultPlayers` | The separate result-player object list, in its own original order |
 | `Statistics` | All definitions, instances, slots, and samples, indexed by namespace/ID; see [statistics contract](STATISTICS.md) |
+| `LobbyAttributes` | [Lobby definitions, game-wide and per-slot selections](#lobby-attributes), option codes and text references |
 | `Localization` | Original locale/file slots and caller-supplied resolution; see [S08 contract](LOCALIZATION_AND_VIEWS.md) |
 | `Roots` | Every complete raw root, including definitions and all result-instance lists |
 
@@ -127,6 +128,60 @@ creates lightweight wrappers on demand rather than duplicating the full tree.
 The typed snapshot and raw data remain usable after the input stream is disposed.
 Game-specific player payloads, profile addresses, round lists, and other fields
 outside the initial typed view remain available through raw access.
+
+## Lobby attributes
+
+Available in the source build after 1.0.0. The first access to
+`summary.LobbyAttributes` creates a read-only view and caches it on that summary.
+Enumerate `Definitions` to discover the handles and their local option tables.
+Use `Instances` for the actual working-set values. Both lists retain wire order.
+
+For example, the preserved EU Direct Strike sample uses namespace 172033 and ID 3
+for its commander choice. Supply the handle for the map and version you are reading.
+
+```csharp
+using Sc2Depot;
+
+GameSummary summary = GameSummaryParser.Parse(File.ReadAllBytes("match.s2gs"));
+LobbyAttributeInstance? attribute = summary.LobbyAttributes.FindInstance(new(172033, 3));
+foreach (SummaryPlayer player in summary.Players)
+{
+    if (player.Role?.Name != "Participant" || player.PlayerObject?.Toon is null)
+        continue;
+
+    LobbyAttributeSelection? choice = attribute?.ForPlayer(player);
+    if (choice?.Code is FourCC code)
+        Console.WriteLine($"Player {player.Slot}, scope {choice.Scope}, code {code.Value:X8}");
+}
+```
+
+The example filters for human participants. `ForPlayer` itself accepts any role.
+Pass a player from the same summary. It indexes a `slot` array by
+`player.PlayerObject.Scope.Value` (SLOT1 through SLOT16, encoded as 0–15).
+A missing, special or out-of-range scope returns null. Player list position and
+result-player order are never used as fallbacks. For a `game` instance, read
+`Selections.Single()` directly. Its `Scope` is null and `ForPlayer` returns null.
+
+### Resolving a selection
+
+- The first root holds `m_definitionList` and `m_workingSet.m_instances`.
+  Each instance links to a definition by the complete namespace and ID.
+  `FindInstance` returns null for missing or repeated instances. A missing,
+  incomplete or repeated definition leaves `instance.Definition` null.
+  Inspect the ordered lists and `Raw` for all candidates.
+- Each selection retains its recorded `Index` and `Baked` flag. `Entry` uses that
+  index in the matching definition's `Entries`. An absent, negative or oversized
+  index leaves the selection unresolved. No defaults are substituted. Absent or
+  unknown data variants have empty `Selections` and retain their raw payloads.
+- `Code` preserves the entry's four bytes, including NULs. A missing code or
+  unresolved entry yields null. For labels, pass `attribute.Definition?.TextReference`
+  or `choice.Entry?.TextReference`, when present, to
+  [the S2ML resolver](LOCALIZATION_AND_VIEWS.md#loading-and-resolving-strings).
+  No string files are needed to extract codes.
+
+A recorded option can mean `Select` or `Random`. Neither identifies the commander
+played. Keep those categories separate from named choices and from missing data.
+Map-specific interpretation belongs to the caller. The CLI JSON format is unchanged.
 
 ## Limits and compatibility
 

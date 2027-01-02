@@ -39,6 +39,10 @@ statistic samples. Resource limits apply independently of optional schema bounds
 Input/data-limit failures throw `InvalidDataException`; invalid arguments throw
 argument exceptions. Returned data is independent of the source buffer/stream.
 
+`summary.LobbyAttributes` exposes [lobby settings and selections](docs/TYPED_SUMMARIES.md#lobby-attributes).
+Use `FindInstance` with a namespace and ID, then `ForPlayer` for a slot choice.
+Game-wide choices and all slot values are available through `Selections`.
+
 `S2mlStringTable.Parse` reads a bounded XML table from a caller-owned stream.
 `summary.Localization.Resolve` uses caller-selected locales and a caller-supplied
 table resolver. Missing references retain their indices and remain unresolved.

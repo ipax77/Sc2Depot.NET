@@ -43,6 +43,8 @@ internal static class DepotJson
                 if ((name == "raw" && !((typeInfo.Type == typeof(MapHeader) || typeInfo.Type == typeof(MapInfo) || typeInfo.Type == typeof(MatchmakerHeader)) && includeRaw))
                     || (typeInfo.Type == typeof(MapInfo) && name == "inputBytes" && !includeRaw)
                     || (typeInfo.Type == typeof(SummaryStatistics) && name == "byKey")
+                    // Lobby attributes are an opt-in library view. Preserve the formatVersion 1 export.
+                    || (typeInfo.Type == typeof(GameSummary) && name == "lobbyAttributes")
                     || (typeInfo.Type == typeof(GameSummary) && name == "roots" && !includeRaw))
                 {
                     typeInfo.Properties.RemoveAt(index);

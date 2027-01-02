@@ -1,6 +1,6 @@
 # Parser benchmarks
 
-The recorded measurements predate the rename to `Sc2Depot.NET`. Original report
+The earliest recorded measurements predate the rename to `Sc2Depot.NET`. Original report
 filenames below retain `Sc2GameSummary`; commands use the current `Sc2Depot`
 project paths. These are historical measurements, not new performance claims.
 
@@ -457,4 +457,27 @@ paths are unchanged; resolution is opt-in. Reports are ignored under
 
 ```powershell
 dotnet run --project benchmarks/Sc2Depot.Benchmarks -c Release --no-build -- --filter '*LocalizationBenchmarks*' --job Short --artifacts artifacts/benchmarks/s16-after
+```
+
+## S18 lobby attributes
+
+BenchmarkDotNet 0.15.8 ShortRun on Windows 11, i9-12900K, .NET SDK 10.0.405
+and runtime 10.0.16. One launch, three warmups and three measurements per
+fixture. The table shows ranges across the five Direct Strike summaries.
+All workloads parse a complete container with a warm schema and no file I/O.
+
+| Workload | Range of means | Managed allocation per parse |
+| --- | ---: | ---: |
+| ParseTypedSummary at `ee5399d` | 11.75–12.56 ms | 19.53–19.55 MiB |
+| ParseTypedSummary with lazy lobby property | 12.30–14.15 ms | 19.53–19.55 MiB |
+| ParseSummaryAndLobbyAttributes | 12.22–18.11 ms | 20.12–20.19 MiB |
+
+Reading the property once adds 0.57–0.64 MiB per summary in these samples.
+The getter caches the projection. Timing intervals are wide and overlap,
+so these runs cannot establish a reliable throughput difference. Local reports
+are under `artifacts/benchmarks/lobby-before` and `lobby-after`. For the baseline
+use only the first filter at `ee5399d`.
+
+```powershell
+dotnet run --project benchmarks/Sc2Depot.Benchmarks --configuration Release --no-build -- --filter '*StructuralDecodingBenchmarks.ParseTypedSummary*' '*StructuralDecodingBenchmarks.ParseSummaryAndLobbyAttributes*' --job Short --artifacts artifacts/benchmarks/lobby-after
 ```
