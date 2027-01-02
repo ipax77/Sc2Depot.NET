@@ -2,7 +2,7 @@
 
 This changelog covers both `Sc2Depot` and `Sc2Depot.Cli`.
 
-## 1.1.0 (unreleased)
+## 1.1.0
 
 ### Library
 
